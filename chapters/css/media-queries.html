@@ -1,0 +1,147 @@
+<h3>Media Queries</h3>
+<p>Media queries allow you to apply different styles based on device characteristics like screen size, orientation, and more.</p>
+
+<h4>Basic Media Queries</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Max width */
+@media (max-width: 768px) {
+  body { font-size: 14px; }
+}
+
+/* Min width */
+@media (min-width: 1200px) {
+  body { font-size: 18px; }
+}
+
+/* Range */
+@media (min-width: 480px) and (max-width: 768px) {
+  body { font-size: 16px; }
+}</code></pre>
+
+<h4>Common Breakpoints</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Mobile */
+@media (min-width: 320px) and (max-width: 480px) { }
+
+/* Tablet */
+@media (min-width: 481px) and (max-width: 768px) { }
+
+/* Tablet landscape */
+@media (min-width: 769px) and (max-width: 1024px) { }
+
+/* Desktop */
+@media (min-width: 1025px) { }</code></pre>
+
+<h4>Orientation</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Portrait (height > width) */
+@media (orientation: portrait) {
+  body { width: 100%; }
+}
+
+/* Landscape (width > height) */
+@media (orientation: landscape) {
+  body { width: 100%; }
+}</code></pre>
+
+<h4>Other Media Features</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  body { background: #1a1a1a; color: white; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* High DPI screens */
+@media (min-resolution: 192dpi) {
+  img { max-width: 100%; }
+}
+
+/* Hover capability */
+@media (hover: hover) {
+  a:hover { text-decoration: underline; }
+}</code></pre>
+
+<h4>Mobile-First Example</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Mobile first */
+body {
+  font-size: 14px;
+  padding: 10px;
+}
+
+.container {
+  display: block;
+  width: 100%;
+}
+
+/* Enhance for tablet */
+@media (min-width: 768px) {
+  body { font-size: 16px; padding: 20px; }
+  .container { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+/* Enhance for desktop */
+@media (min-width: 1200px) {
+  body { font-size: 18px; padding: 40px; }
+  .container { grid-template-columns: 1fr 1fr 1fr; }
+}</code></pre>
+
+<p>Media queries are essential for creating responsive, adaptive websites!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Media Queries</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Media Queries</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Css</h4>
+  <ul>
+    <li>Selectors and combinators</li>
+    <li>Box model (content, padding, border, margin)</li>
+    <li>Specificity and the cascade</li>
+    <li>Layout systems: Flexbox and Grid</li>
+    <li>Responsive design and media queries</li>
+    <li>Typography, colors, and design tokens</li>
+    <li>Custom properties (CSS variables)</li>
+    <li>Transitions, animations and performance</li>
+    <li>Accessibility and contrast</li>
+    <li>Best practices and architecture</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

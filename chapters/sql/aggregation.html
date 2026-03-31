@@ -1,0 +1,100 @@
+<h3>Aggregation and Grouping</h3>
+<p>Aggregate functions calculate values across multiple rows. GROUP BY helps you analyze data by categories.</p>
+
+<h4>Aggregate Functions</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* COUNT - number of rows */
+SELECT COUNT(*) FROM users;
+SELECT COUNT(email) FROM users WHERE active = TRUE;
+
+/* SUM - total of numeric values */
+SELECT SUM(salary) FROM employees;
+
+/* AVG - average of numeric values */
+SELECT AVG(salary) FROM employees;
+
+/* MIN - smallest value */
+SELECT MIN(salary) FROM employees;
+
+/* MAX - largest value */
+SELECT MAX(salary) FROM employees;</code></pre>
+
+<h4>GROUP BY</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Count users by city */
+SELECT city, COUNT(*) as user_count
+FROM users
+GROUP BY city;
+
+/* Sum sales by department */
+SELECT department, SUM(amount) as total_sales
+FROM sales
+GROUP BY department;</code></pre>
+
+<h4>HAVING - Filter Groups</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Departments with more than 10 employees */
+SELECT department, COUNT(*) as emp_count
+FROM employees
+GROUP BY department
+HAVING COUNT(*) > 10;</code></pre>
+
+<h4>ORDER BY with Aggregates</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Top departments by sales */
+SELECT department, SUM(amount) as total
+FROM sales
+GROUP BY department
+ORDER BY total DESC;</code></pre>
+
+<p>Aggregates and grouping unlock powerful data analysis!</p>
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Aggregation</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Aggregation</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Sql</h4>
+  <ul>
+    <li>Normalization and schema design</li>
+    <li>Joins and relational queries</li>
+    <li>Indexes and performance</li>
+    <li>Transactions and isolation levels</li>
+    <li>Aggregation and GROUP BY</li>
+    <li>CTEs and subqueries</li>
+    <li>Query optimization and EXPLAIN</li>
+    <li>Constraints and data integrity</li>
+    <li>Views and materialized views</li>
+    <li>Window functions and analytics</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

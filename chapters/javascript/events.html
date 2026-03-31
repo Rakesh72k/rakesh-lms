@@ -1,0 +1,145 @@
+<h3>Events</h3>
+<p>Events are actions that happen on a page—clicks, typing, scrolling, etc. JavaScript responds to these events.</p>
+
+<h4>Adding Event Listeners</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Option 1: addEventListener (recommended)
+button.addEventListener('click', function() {
+  console.log('Clicked!');
+});
+
+// Option 2: Inline (avoid in real code)
+&lt;button onclick="handleClick()"&gt;Click&lt;/button&gt;
+
+// Option 3: Property (avoid)
+button.onclick = function() {
+  console.log('Clicked!');
+};</code></pre>
+
+<h4>Common Events</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Mouse events
+element.addEventListener('click', handler); // Click
+element.addEventListener('dblclick', handler); // Double click
+element.addEventListener('mouseover', handler); // Hover over
+element.addEventListener('mouseout', handler); // Hover away
+element.addEventListener('mousemove', handler); // Move mouse
+
+// Keyboard events
+element.addEventListener('keydown', handler); // Key pressed
+element.addEventListener('keyup', handler); // Key released
+element.addEventListener('keypress', handler); // Key typed
+
+// Form events
+input.addEventListener('focus', handler); // Focus
+input.addEventListener('blur', handler); // Lose focus
+input.addEventListener('change', handler); // Value changed
+form.addEventListener('submit', handler); // Submit
+
+// Other events
+element.addEventListener('scroll', handler); // Scroll
+window.addEventListener('resize', handler); // Window resized
+element.addEventListener('load', handler); // Fully loaded</code></pre>
+
+<h4>Event Objects</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>button.addEventListener('click', function(event) {
+  console.log(event.type); // 'click'
+  console.log(event.target); // The element clicked
+  console.log(event.currentTarget); // The element with listener
+  console.log(event.clientX); // Mouse X position
+  console.log(event.clientY); // Mouse Y position
+  console.log(event.key); // Key pressed (for keyboard events)
+});</code></pre>
+
+<h4>Preventing Default Behavior</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Prevent form submission
+form.addEventListener('submit', function(event) {
+  event.preventDefault();
+  // Handle form submission with JavaScript
+});
+
+// Prevent link navigation
+link.addEventListener('click', function(event) {
+  event.preventDefault();
+  // Handle custom logic
+});</code></pre>
+
+<h4>Event Delegation</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Listen on parent, check target
+document.addEventListener('click', function(event) {
+  if (event.target.classList.contains('button')) {
+    console.log('Button clicked!');
+  }
+});
+
+// More efficient than adding listener to each button</code></pre>
+
+<h4>Removing Event Listeners</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>function handleClick() {
+  console.log('Clicked!');
+}
+
+button.addEventListener('click', handleClick);
+
+// Remove listener
+button.removeEventListener('click', handleClick);</code></pre>
+
+<p>Events are the interactive layer of JavaScript. Mastering events makes your sites responsive and engaging!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Events</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Events</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Javascript</h4>
+  <ul>
+    <li>Variables, types and basic operators</li>
+    <li>Control flow: conditionals and loops</li>
+    <li>Functions and scope</li>
+    <li>Objects and arrays</li>
+    <li>DOM manipulation and events</li>
+    <li>Asynchronous JS: callbacks, promises, async/await</li>
+    <li>Fetch/API calls and JSON</li>
+    <li>Error handling and debugging</li>
+    <li>Modules and bundling basics</li>
+    <li>Performance and memory considerations</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

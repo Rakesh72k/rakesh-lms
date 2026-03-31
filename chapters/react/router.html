@@ -1,0 +1,207 @@
+<h3>React Router for Navigation</h3>
+
+<p>React Router enables client-side routing, allowing users to navigate between pages without full page reloads. It's the standard for building single-page applications with multiple views.</p>
+
+<h4>Basic Routing Setup</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>import { BrowserRouter, Routes, Route } from 'react-router-dom';
+
+function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+        &lt;Route path="/about" element={&lt;About /&gt;} /&gt;
+        &lt;Route path="/contact" element={&lt;Contact /&gt;} /&gt;
+        &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt; {/* Catch-all */}
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}</code></pre>
+
+<h4>Dynamic Routes</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Create route with parameter */
+&lt;Route path="/users/:id" element={&lt;UserDetail /&gt;} /&gt;
+
+/* Access parameter in component */
+import { useParams } from 'react-router-dom';
+
+function UserDetail() {
+  const { id } = useParams();
+  
+  return &lt;div&gt;User ID: {id}&lt;/div&gt;;
+}
+
+/* Route pattern - /users/123
+UserDetail component receives id="123" */</code></pre>
+
+<h4>Navigation</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>import { Link, useNavigate } from 'react-router-dom';
+
+function Navigation() {
+  /* Using Link component */
+  return (
+    &lt;nav&gt;
+      &lt;Link to="/"&gt;Home&lt;/Link&gt;
+      &lt;Link to="/about"&gt;About&lt;/Link&gt;
+      &lt;Link to="/users/5"&gt;User 5&lt;/Link&gt;
+    &lt;/nav&gt;
+  );
+}
+
+function Dashboard() {
+  const navigate = useNavigate();
+  
+  const handleEdit = (userId) => {
+    /* Navigate programmatically */
+    navigate(\`/users/\${userId}/edit\`);
+  };
+  
+  return &lt;button onClick={() => handleEdit(5)}&gt;Edit User&lt;/button&gt;;
+}</code></pre>
+
+<h4>Route Parameters and Query Strings</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>import { useParams, useSearchParams } from 'react-router-dom';
+
+function SearchResults() {
+  const [searchParams] = useSearchParams();
+  
+  /* Access query: ?sort=date&filter=active */
+  const sort = searchParams.get('sort');
+  const filter = searchParams.get('filter');
+  
+  return (
+    &lt;div&gt;
+      Sorted by: {sort}, Filter: {filter}
+    &lt;/div&gt;
+  );
+}
+
+function UserList() {
+  return (
+    &lt;&gt;
+      {/* Generate links with query params */}
+      &lt;Link to="?sort=date&filter=active"&gt;Active (by date)&lt;/Link&gt;
+      &lt;Link to="?sort=name&filter=inactive"&gt;Inactive (by name)&lt;/Link&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+
+<h4>Nested Routes</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>function App() {
+  return (
+    &lt;Routes&gt;
+      &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+      &lt;Route path="/admin" element={&lt;AdminLayout /&gt;}&gt;
+        &lt;Route path="dashboard" element={&lt;AdminDashboard /&gt;} /&gt;
+        &lt;Route path="users" element={&lt;AdminUsers /&gt;} /&gt;
+        &lt;Route path="settings" element={&lt;AdminSettings /&gt;} /&gt;
+      &lt;/Route&gt;
+    &lt;/Routes&gt;
+  );
+}
+
+function AdminLayout() {
+  return (
+    &lt;div className="admin"&gt;
+      &lt;Sidebar /&gt;
+      &lt;div className="admin-content"&gt;
+        &lt;Outlet /&gt; {/* Child routes render here */}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+<h4>Protected Routes</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>import { Navigate } from 'react-router-dom';
+
+function ProtectedRoute({ isAuthenticated, children }) {
+  return isAuthenticated ? children : &lt;Navigate to="/login" /&gt;;
+}
+
+function App({ isLoggedIn }) {
+  return (
+    &lt;Routes&gt;
+      &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+      &lt;Route path="/login" element={&lt;Login /&gt;} /&gt;
+      &lt;Route 
+        path="/dashboard" 
+        element={
+          &lt;ProtectedRoute isAuthenticated={isLoggedIn}&gt;
+            &lt;Dashboard /&gt;
+          &lt;/ProtectedRoute&gt;
+        } 
+      /&gt;
+    &lt;/Routes&gt;
+  );
+}</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Keep routes organized and hierarchical</li>
+  <li>Use URL parameters for data IDs</li>
+  <li>Use query params for filters and pagination</li>
+  <li>Always implement 404/catch-all routes</li>
+  <li>Protect sensitive routes with authentication check</li>
+  <li>Use descriptive route paths</li>
+  <li>Implement breadcrumbs for navigation</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Router</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Router</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — React</h4>
+  <ul>
+    <li>Components and props</li>
+    <li>State management and hooks</li>
+    <li>Lifecycle and effects (useEffect)</li>
+    <li>Context and providers</li>
+    <li>Performance: memoization and code-splitting</li>
+    <li>Routing and navigation</li>
+    <li>Forms and controlled components</li>
+    <li>Testing React components</li>
+    <li>State management patterns (Redux, Zustand)</li>
+    <li>Accessibility in React</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

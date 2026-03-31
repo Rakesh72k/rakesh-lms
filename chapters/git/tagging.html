@@ -1,0 +1,131 @@
+<h3>Tagging and Releases in Git</h3>
+
+<p>Tags mark important points in history like releases. They're immutable references to specific commits, useful for version control and deployments.</p>
+
+<h4>Creating Tags</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Lightweight tag (just a reference) */
+git tag v1.0.0
+
+/* Annotated tag (stored as object with metadata) */
+git tag -a v1.0.0 -m "Release version 1.0.0"
+
+/* Tag previous commit */
+git tag v1.0.0 abc123
+
+/* List tags */
+git tag
+git tag -l "v1.*"  /* Filter tags */
+
+/* Show tag details */
+git show v1.0.0</code></pre>
+
+<h4>Pushing Tags</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Tags don't push by default */
+git push origin v1.0.0
+
+/* Push all tags */
+git push origin --tags
+
+/* Delete tag locally */
+git tag -d v1.0.0
+
+/* Delete tag on server */
+git push origin :v1.0.0
+/* or modern way */
+git push origin --delete v1.0.0</code></pre>
+
+<h4>Semantic Versioning</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* MAJOR.MINOR.PATCH */
+v1.2.3
+
+/* MAJOR: Breaking changes */
+/* MINOR: New features (backward compatible) */
+/* PATCH: Bug fixes */
+
+v1.0.0  /* First release */
+v1.1.0  /* Added feature */
+v1.1.1  /* Bug fix */
+v2.0.0  /* Breaking changes */
+
+/* Pre-releases */
+v2.0.0-beta.1
+v2.0.0-rc.1</code></pre>
+
+<h4>Release Workflows</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Standard release process */
+1. Create release branch: git checkout -b release/v1.0.0
+2. Update version numbers in code
+3. Commit: git commit -m "Release v1.0.0"
+4. Tag: git tag -a v1.0.0 -m "Release v1.0.0"
+5. Merge back: git checkout main && git merge release/v1.0.0
+6. Push: git push origin main --tags
+
+/* Create GitHub release from tag */
+git push origin main --tags  /* Tags appear on GitHub */
+/* Then create release notes on GitHub UI */</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Use semantic versioning</li>
+  <li>Tag releases for reproducibility</li>
+  <li>Annotated tags for releases (with messages)</li>
+  <li>Build/deploy from tags, not branches</li>
+  <li>Document changes in release notes</li>
+  <li>Never modify tags after pushing (immutable!)</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Tagging</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Tagging</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Git</h4>
+  <ul>
+    <li>Repository basics and commits</li>
+    <li>Branching strategies</li>
+    <li>Merging vs rebasing</li>
+    <li>Resolving conflicts</li>
+    <li>Pull requests and code review</li>
+    <li>Hooks and automation</li>
+    <li>Stash and temporary changes</li>
+    <li>Submodules and subtrees</li>
+    <li>Tags and releases</li>
+    <li>Workflows and CI integration</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

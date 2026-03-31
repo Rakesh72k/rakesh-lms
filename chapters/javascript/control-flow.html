@@ -1,0 +1,156 @@
+<h3>Control Flow</h3>
+<p>Control flow statements allow you to make decisions and repeat code based on conditions.</p>
+
+<h4>If and Else</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let age = 18;
+
+if (age >= 18) {
+  console.log('You are an adult');
+} else {
+  console.log('You are a minor');
+}
+
+// If-else if-else
+let score = 85;
+
+if (score >= 90) {
+  console.log('Grade: A');
+} else if (score >= 80) {
+  console.log('Grade: B');
+} else if (score >= 70) {
+  console.log('Grade: C');
+} else {
+  console.log('Grade: F');
+}</code></pre>
+
+<h4>Switch Statement</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let day = 3;
+
+switch (day) {
+  case 1:
+    console.log('Monday');
+    break;
+  case 2:
+    console.log('Tuesday');
+    break;
+  case 3:
+    console.log('Wednesday');
+    break;
+  default:
+    console.log('Other day');
+}</code></pre>
+
+<h4>For Loop</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Basic for loop
+for (let i = 0; i < 5; i++) {
+  console.log(i);
+}
+
+// Loop through array
+let colors = ['red', 'green', 'blue'];
+for (let i = 0; i < colors.length; i++) {
+  console.log(colors[i]);
+}</code></pre>
+
+<h4>While and Do-While</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// While loop
+let count = 0;
+while (count < 5) {
+  console.log(count);
+  count++;
+}
+
+// Do-while loop (executes at least once)
+let i = 0;
+do {
+  console.log(i);
+  i++;
+} while (i < 5);</code></pre>
+
+<h4>For-of and For-in</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// For-of (modern, iterate values)
+let fruits = ['apple', 'banana', 'cherry'];
+for (let fruit of fruits) {
+  console.log(fruit);
+}
+
+// For-in (iterate keys/properties)
+let obj = { name: 'John', age: 30 };
+for (let key in obj) {
+  console.log(key, obj[key]);
+}</code></pre>
+
+<h4>Break and Continue</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Break (exit loop)
+for (let i = 0; i < 10; i++) {
+  if (i === 5) break;
+  console.log(i);
+}
+
+// Continue (skip iteration)
+for (let i = 0; i < 10; i++) {
+  if (i === 5) continue;
+  console.log(i);
+}</code></pre>
+
+<p>Control flow is essential for writing logic and automating repetitive tasks!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Control Flow</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Control Flow</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Javascript</h4>
+  <ul>
+    <li>Variables, types and basic operators</li>
+    <li>Control flow: conditionals and loops</li>
+    <li>Functions and scope</li>
+    <li>Objects and arrays</li>
+    <li>DOM manipulation and events</li>
+    <li>Asynchronous JS: callbacks, promises, async/await</li>
+    <li>Fetch/API calls and JSON</li>
+    <li>Error handling and debugging</li>
+    <li>Modules and bundling basics</li>
+    <li>Performance and memory considerations</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

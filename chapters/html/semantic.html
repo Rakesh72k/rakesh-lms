@@ -1,0 +1,218 @@
+<h3>Semantic HTML5</h3>
+<p>Semantic HTML uses meaningful element names that clearly describe the content they contain. Instead of using generic &lt;div&gt; tags for everything, semantic HTML uses specific elements like &lt;article&gt;, &lt;nav&gt;, and &lt;section&gt; that convey meaning to both machines and humans.</p>
+
+<h4>The Power of Semantics</h4>
+<p>Semantics means "meaning." In HTML, semantic elements carry meaning about the type of content they contain. This matters for:</p>
+
+<ul>
+  <li><strong>Search Engines (SEO):</strong> Google better understands your content structure</li>
+  <li><strong>Assistive Technologies:</strong> Screen readers can navigate intelligently</li>
+  <li><strong>Developers:</strong> Code is more readable and maintainable</li>
+  <li><strong>Browsers:</strong> Better rendering and default styling</li>
+  <li><strong>Accessibility:</strong> Users with disabilities can navigate effectively</li>
+</ul>
+
+<h4>Non-Semantic vs Semantic</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>&lt;!-- Non-semantic (bad) - no meaning --&gt;
+&lt;div id="header"&gt;
+  &lt;div id="navigation"&gt;
+    &lt;div id="logo"&gt;Company&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Semantic (good) - clear meaning --&gt;
+&lt;header&gt;
+  &lt;nav&gt;
+    &lt;h1&gt;Company&lt;/h1&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+
+<h4>Key Semantic HTML5 Elements</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>&lt;header&gt; - Introductory content or navigation for a page/section
+  Best for: Page header, logo, main navigation
+  
+&lt;nav&gt; - Navigation links (primary, secondary, breadcrumbs)
+  Best for: Main menu, sidebar navigation, pagination
+  
+&lt;main&gt; - Main content (one per page, not in header/footer)
+  Best for: Primary content area
+  
+&lt;article&gt; - Independent, self-contained content
+  Best for: Blog posts, news articles, comments, forum posts
+  
+&lt;section&gt; - Thematic grouping of related content
+  Best for: Chapters, tabbed content, chapters of a thesis
+  
+&lt;aside&gt; - Content related but separate from main content
+  Best for: Sidebars, pull quotes, related links, advertising
+  
+&lt;footer&gt; - Introductory/navigational info for page/section
+  Best for: Copyright, footer navigation, contact info
+  
+&lt;figure&gt; - Self-contained illustration/diagram/photo
+  Best for: Screenshots, diagrams, charts with captions
+  
+&lt;figcaption&gt; - Caption for figure element
+  Best for: Describing the figure content</code></pre>
+
+<h4>The HTML5 Page Structure</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Blog Post Title&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;header&gt;
+    &lt;h1&gt;MyBlog&lt;/h1&gt;
+    &lt;nav&gt;
+      &lt;a href="/"&gt;Home&lt;/a&gt;
+      &lt;a href="/about"&gt;About&lt;/a&gt;
+      &lt;a href="/contact"&gt;Contact&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;article&gt;
+      &lt;h2&gt;Article Title&lt;/h2&gt;
+      &lt;p&gt;By Author | Published March 4, 2026&lt;/p&gt;
+      
+      &lt;figure&gt;
+        &lt;img src="featured.jpg" alt="Featured image"&gt;
+        &lt;figcaption&gt;Image description&lt;/figcaption&gt;
+      &lt;/figure&gt;
+
+      &lt;p&gt;Article content...&lt;/p&gt;
+
+      &lt;section&gt;
+        &lt;h3&gt;Related Concept&lt;/h3&gt;
+        &lt;p&gt;Section content...&lt;/p&gt;
+      &lt;/section&gt;
+    &lt;/article&gt;
+
+    &lt;aside&gt;
+      &lt;h3&gt;Related Articles&lt;/h3&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Related Post 1&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Related Post 2&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 MyBlog. All rights reserved.&lt;/p&gt;
+    &lt;nav&gt;
+      &lt;a href="/privacy"&gt;Privacy&lt;/a&gt;
+      &lt;a href="/terms"&gt;Terms&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<h4>Text-Level Semantic Elements</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>&lt;strong&gt;...&lt;/strong&gt; - Strong importance vs &lt;b&gt; (just bold)
+&lt;em&gt;...&lt;/em&gt; - Emphasis vs &lt;i&gt; (just italic)
+&lt;mark&gt;...&lt;/mark&gt; - Highlighted/marked text
+&lt;code&gt;...&lt;/code&gt; - Computer code
+&lt;kbd&gt;...&lt;/kbd&gt; - Keyboard input
+&lt;var&gt;...&lt;/var&gt; - Mathematical or code variable
+&lt;time datetime="2026-03-04"&gt;March 4, 2026&lt;/time&gt;
+&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;
+&lt;q cite="url"&gt;Quote&lt;/q&gt;
+&lt;blockquote cite="url"&gt;Longer quote&lt;/blockquote&gt;</code></pre>
+
+<h4>Examples of Semantic Usage</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>&lt;!-- Article with multiple sections --&gt;
+&lt;article&gt;
+  &lt;header&gt;
+    &lt;h2&gt;Article Title&lt;/h2&gt;
+    &lt;p&gt;&lt;time datetime="2026-03-04"&gt;March 4, 2026&lt;/time&gt;&lt;/p&gt;
+  &lt;/header&gt;
+  
+  &lt;section&gt;
+    &lt;h3&gt;Introduction&lt;/h3&gt;
+    &lt;p&gt;...&lt;/p&gt;
+  &lt;/section&gt;
+  
+  &lt;section&gt;
+    &lt;h3&gt;Main Points&lt;/h3&gt;
+    &lt;p&gt;...&lt;/p&gt;
+  &lt;/section&gt;
+  
+  &lt;footer&gt;
+    &lt;p&gt;Tags: &lt;a href="#"&gt;HTML&lt;/a&gt;, &lt;a href="#"&gt;Semantic&lt;/a&gt;&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/article&gt;</code></pre>
+
+<h4>Benefits of Semantic HTML</h4>
+
+<ul>
+  <li><strong>Better SEO:</strong> Search engines understand your content better, improving rankings</li>
+  <li><strong>Accessibility:</strong> Screen readers and assistive tech navigate more effectively</li>
+  <li><strong>Readability:</strong> Code is self-documenting, easier to maintain</li>
+  <li><strong>Semantics:</strong> Machines understand what your content is</li>
+  <li><strong>Styling:</strong> Browsers apply default, sensible styling</li>
+  <li><strong>Future-Proof:</strong> Better prepared for new technologies</li>
+</ul>
+
+<p>Using semantic HTML from the start is a hallmark of professional web development. It shows you understand that HTML is about meaning, not just markup!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Semantic</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Semantic</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Html</h4>
+  <ul>
+    <li>Document structure and semantics</li>
+    <li>Head, meta tags, and SEO basics</li>
+    <li>Forms and input elements</li>
+    <li>Media: images, audio, video, and formats</li>
+    <li>Links, anchors, and navigation</li>
+    <li>Accessibility (ARIA, landmarks, semantic tags)</li>
+    <li>Tables and lists (when to use)</li>
+    <li>Document flow: block vs inline</li>
+    <li>Validation and DOCTYPE</li>
+    <li>Progressive enhancement principles</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

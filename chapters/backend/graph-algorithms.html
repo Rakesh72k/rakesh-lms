@@ -1,0 +1,99 @@
+<h3>Graph Algorithms</h3>
+
+<p><strong>Chapter Overview:</strong> Shortest path, cycle detection, topological sorting. Essential for networks, maps, and dependency resolution.</p>
+
+<h4>Dijkstra's Algorithm (Shortest Path)</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>class DijkstraPath {
+  findShortest(graph: Map<string, Array<[string, number]>>, start: string) {
+    const distances = new Map<string, number>();
+    const visited = new Set<string>();
+
+    for (const [vertex] of graph) {
+      distances.set(vertex, Infinity);
+    }
+    distances.set(start, 0);
+
+    while (visited.size < graph.size) {
+      let current = "";
+      let minDist = Infinity;
+
+      for (const [vertex, dist] of distances) {
+        if (!visited.has(vertex) && dist < minDist) {
+          current = vertex;
+          minDist = dist;
+        }
+      }
+
+      visited.add(current);
+      const neighbors = graph.get(current) || [];
+
+      for (const [neighbor, weight] of neighbors) {
+        const newDist = distances.get(current)! + weight;
+        if (newDist < distances.get(neighbor)!) {
+          distances.set(neighbor, newDist);
+        }
+      }
+    }
+
+    return distances;
+  }
+}
+
+/* Find shortest path from A to all other nodes */
+const graph = new Map<string, Array<[string, number]>>();
+graph.set("A", [["B", 4], ["C", 2]]);
+graph.set("B", [["A", 4], ["C", 1]]);
+graph.set("C", [["A", 2], ["B", 1]]);
+
+const dijkstra = new DijkstraPath();
+console.log(dijkstra.findShortest(graph, "A"));  /* Distances from A */</code></pre>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Graph Algorithms</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Graph Algorithms</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Backend</h4>
+  <ul>
+    <li>API design and REST principles</li>
+    <li>Data modeling and database design</li>
+    <li>Authentication and authorization</li>
+    <li>Security best practices (input validation, sanitization)</li>
+    <li>Caching and performance optimization</li>
+    <li>Scaling strategies and microservices</li>
+    <li>Error handling and observability (logs, metrics)</li>
+    <li>Deployment and containers (Docker/Kubernetes)</li>
+    <li>Testing and CI/CD</li>
+    <li>Backup and recovery strategies</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

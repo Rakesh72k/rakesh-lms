@@ -1,0 +1,172 @@
+<h3>Indexes and Performance in SQL</h3>
+
+<p>Indexes are database structures that dramatically speed up data retrieval by organizing data for faster searches. Without indexes, the database must scan every single row to find what you need—a process called a "full table scan." Indexes are like the index in a book: instead of reading every page to find a topic, you look it up in the index and jump directly to the relevant pages.</p>
+
+<h4>What is an Index?</h4>
+
+<p>An index is a separate data structure that stores sorted values from one or more columns along with pointers to the actual rows. When you query a column that has an index, the database uses the index to quickly locate the rows instead of scanning the entire table.</p>
+
+<p><strong>Without Index (Full Table Scan):</strong></p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Table has 1 million users, searching by email */
+SELECT * FROM users WHERE email = 'john@example.com';
+/* Scans ALL 1 million rows - SLOW */
+
+/* Time: Could take 5-10 seconds */</code></pre>
+
+<p><strong>With Index (Fast Lookup):</strong></p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>CREATE INDEX idx_email ON users(email);
+
+SELECT * FROM users WHERE email = 'john@example.com';
+/* Uses index - finds instantly */
+
+/* Time: Could take 10-50 milliseconds */</code></pre>
+
+<h4>Types of Indexes</h4>
+
+<table>
+  <tr>
+    <th>Index Type</th>
+    <th>Purpose</th>
+    <th>Example</th>
+  </tr>
+  <tr>
+    <td><strong>PRIMARY KEY</strong></td>
+    <td>Unique identifier, automatically indexed</td>
+    <td>User ID</td>
+  </tr>
+  <tr>
+    <td><strong>UNIQUE INDEX</strong></td>
+    <td>Ensures uniqueness, faster lookups</td>
+    <td>Email (must be unique)</td>
+  </tr>
+  <tr>
+    <td><strong>COMPOSITE INDEX</strong></td>
+    <td>Index on multiple columns</td>
+    <td>(last_name, first_name)</td>
+  </tr>
+  <tr>
+    <td><strong>FULL-TEXT INDEX</strong></td>
+    <td>Fast text searching</td>
+    <td>Product descriptions</td>
+  </tr>
+  <tr>
+    <td><strong>SPATIAL INDEX</strong></td>
+    <td>Geographic queries</td>
+    <td>Latitude/longitude coordinates</td>
+  </tr>
+</table>
+
+<h4>Creating Indexes</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Single column index */
+CREATE INDEX idx_user_email ON users(email);
+
+/* Composite index (multiple columns) */
+CREATE INDEX idx_order_date_status ON orders(order_date, status);
+
+/* Unique index */
+CREATE UNIQUE INDEX idx_unique_email ON users(email);
+
+/* Using index in queries */
+SELECT * FROM users WHERE email = 'john@example.com';
+SELECT * FROM orders WHERE user_id = 5 AND status = 'completed';
+</code></pre>
+
+<h4>When to Use Indexes</h4>
+
+<ul>
+  <li><strong>WHERE clauses:</strong> Columns frequently used in WHERE conditions</li>
+  <li><strong>JOIN conditions:</strong> Foreign key columns used in joins</li>
+  <li><strong>ORDER BY:</strong> Columns used for sorting</li>
+  <li><strong>Large tables:</strong> Tables with thousands or millions of rows</li>
+</ul>
+
+<h4>Index Trade-offs</h4>
+
+<table>
+  <tr>
+    <th>Advantage</th>
+    <th>Disadvantage</th>
+  </tr>
+  <tr>
+    <td>Faster SELECT queries</td>
+    <td>Slower INSERT/UPDATE/DELETE</td>
+  </tr>
+  <tr>
+    <td>Faster searches</td>
+    <td>Uses extra disk space</td>
+  </tr>
+  <tr>
+    <td>Improves performance</td>
+    <td>Needs maintenance</td>
+  </tr>
+</table>
+
+<h4>Common Mistakes</h4>
+
+<ul>
+  <li><strong>Too many indexes:</strong> Slows down writes</li>
+  <li><strong>Indexing rarely used columns:</strong> Wastes space</li>
+  <li><strong>Not indexing high-traffic queries:</strong> Leaves performance on the table</li>
+  <li><strong>Using wrong column order in composite indexes:</strong> Index won't help all queries</li>
+</ul>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Index columns used in WHERE, JOIN, and ORDER BY</li>
+  <li>Start with indexes on foreign keys and primary keys</li>
+  <li>Monitor query performance and add indexes as needed</li>
+  <li>Regularly analyze and remove unused indexes</li>
+  <li>Use EXPLAIN to see if queries use indexes</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Indexes</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Indexes</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Sql</h4>
+  <ul>
+    <li>Normalization and schema design</li>
+    <li>Joins and relational queries</li>
+    <li>Indexes and performance</li>
+    <li>Transactions and isolation levels</li>
+    <li>Aggregation and GROUP BY</li>
+    <li>CTEs and subqueries</li>
+    <li>Query optimization and EXPLAIN</li>
+    <li>Constraints and data integrity</li>
+    <li>Views and materialized views</li>
+    <li>Window functions and analytics</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

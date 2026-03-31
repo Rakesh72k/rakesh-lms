@@ -1,0 +1,193 @@
+<h3>Common Table Expressions (CTEs) in SQL</h3>
+
+<p>CTEs (WITH clauses) let you define temporary named result sets that you can reference in a query. They make complex queries more readable by breaking them into named, reusable pieces—like defining variables in programming.</p>
+
+<h4>What is a CTE?</h4>
+
+<p>A CTE is a temporary table created for the duration of a single query. Use the WITH keyword:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Simple CTE */
+WITH expensive_products AS (
+  SELECT * FROM products WHERE price > 100
+)
+SELECT * FROM expensive_products;</code></pre>
+
+<h4>CTE Syntax</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>WITH cte_name AS (
+  /* Your SELECT query here */
+  SELECT columns FROM table WHERE condition
+)
+/* Now use the CTE like a table */
+SELECT * FROM cte_name;</code></pre>
+
+<h4>Multiple CTEs Example</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Two CTEs used together */
+WITH high_revenue_customers AS (
+  SELECT customer_id, SUM(amount) as total_spent
+  FROM orders
+  GROUP BY customer_id
+  HAVING SUM(amount) > 1000
+),
+recent_orders AS (
+  SELECT * FROM orders
+  WHERE order_date > DATE_SUB(NOW(), INTERVAL 30 DAY)
+)
+SELECT
+  c.customer_id,
+  c.total_spent,
+  COUNT(r.order_id) as recent_order_count
+FROM high_revenue_customers c
+LEFT JOIN recent_orders r ON c.customer_id = r.customer_id
+GROUP BY c.customer_id;</code></pre>
+
+<h4>Recursive CTEs</h4>
+
+<p>Recursive CTEs reference themselves to traverse hierarchical data:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Find all descendants in org chart */
+WITH RECURSIVE org_chart AS (
+  /* Base case: start with CEO */
+  SELECT employee_id, name, manager_id, 1 as level
+  FROM employees
+  WHERE manager_id IS NULL
+  
+  UNION ALL
+  
+  /* Recursive case: find people reporting to them */
+  SELECT e.employee_id, e.name, e.manager_id, oc.level + 1
+  FROM employees e
+  INNER JOIN org_chart oc ON e.manager_id = oc.employee_id
+)
+SELECT * FROM org_chart;</code></pre>
+
+<h4>CTE vs Subqueries</h4>
+
+<table>
+  <tr>
+    <th>Feature</th>
+    <th>Subquery</th>
+    <th>CTE</th>
+  </tr>
+  <tr>
+    <td>Readability</td>
+    <td>Nested, harder to read</td>
+    <td>Top-first, clearer logic</td>
+  </tr>
+  <tr>
+    <td>Reusability</td>
+    <td>Repeat if used multiple times</td>
+    <td>Define once, use multiple times</td>
+  </tr>
+  <tr>
+    <td>Complexity</td>
+    <td>Gets messy quickly</td>
+    <td>Stays organized</td>
+  </tr>
+  <tr>
+    <td>Performance</td>
+    <td>Similar</td>
+    <td>Similar</td>
+  </tr>
+</table>
+
+<h4>When to Use CTEs</h4>
+
+<ul>
+  <li>Breaking complex queries into parts</li>
+  <li>Recursive hierarchical queries</li>
+  <li>Making queries more readable</li>
+  <li>Reusing the same logic multiple times</li>
+  <li>Simplifying debugging</li>
+</ul>
+
+<h4>Real-World Example</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Sales analysis with CTEs */
+WITH monthly_sales AS (
+  SELECT
+    DATE_TRUNC('month', order_date) as month,
+    category,
+    SUM(amount) as total
+  FROM orders
+  GROUP BY DATE_TRUNC('month', order_date), category
+),
+category_avg AS (
+  SELECT
+    category,
+    AVG(total) as avg_sales
+  FROM monthly_sales
+  GROUP BY category
+)
+SELECT
+  m.month,
+  m.category,
+  m.total,
+  c.avg_sales,
+  m.total - c.avg_sales as variance
+FROM monthly_sales m
+JOIN category_avg c ON m.category = c.category
+ORDER BY m.month, m.category;</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Use descriptive CTE names</li>
+  <li>Define CTEs at the top of query</li>
+  <li>Keep CTEs focused and single-purpose</li>
+  <li>Use recursion carefully (can impact performance)</li>
+  <li>Add comments explaining complex CTEs</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Cte</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Cte</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Sql</h4>
+  <ul>
+    <li>Normalization and schema design</li>
+    <li>Joins and relational queries</li>
+    <li>Indexes and performance</li>
+    <li>Transactions and isolation levels</li>
+    <li>Aggregation and GROUP BY</li>
+    <li>CTEs and subqueries</li>
+    <li>Query optimization and EXPLAIN</li>
+    <li>Constraints and data integrity</li>
+    <li>Views and materialized views</li>
+    <li>Window functions and analytics</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

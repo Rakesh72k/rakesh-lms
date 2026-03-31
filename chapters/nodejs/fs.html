@@ -1,0 +1,229 @@
+<h3>File System Operations in Node.js</h3>
+
+<p>The File System (fs) module lets you read, write, and manipulate files and directories on the server. This is essential for tasks like logging, uploading files, processing data, and managing application data.</p>
+
+<h4>Reading Files</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Synchronous reading (blocks) - avoid for large files */
+const fs = require('fs');
+const data = fs.readFileSync('file.txt', 'utf8');
+console.log(data);
+
+/* Asynchronous reading (non-blocking) - recommended */
+fs.readFile('file.txt', 'utf8', (err, data) => {
+  if (err) throw err;
+  console.log(data);
+});
+
+/* With promises */
+const fs = require('fs').promises;
+
+async function readFile() {
+  try {
+    const data = await fs.readFile('file.txt', 'utf8');
+    console.log(data);
+  } catch (err) {
+    console.error('Read error:', err);
+  }
+}</code></pre>
+
+<h4>Writing Files</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Overwrite file (create if missing) */
+fs.writeFile('output.txt', 'Hello World', (err) => {
+  if (err) throw err;
+  console.log('File written!');
+});
+
+/* Append to file */
+fs.appendFile('log.txt', 'New log entry\n', (err) => {
+  if (err) throw err;
+});
+
+/* Async version */
+async function writeFile() {
+  try {
+    await fs.writeFile('output.txt', 'Hello World');
+  } catch (err) {
+    console.error(err);
+  }
+}</code></pre>
+
+<h4>Working with Directories</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* List directory contents */
+fs.readdir('.', (err, files) => {
+  if (err) throw err;
+  console.log(files); /* Array of filenames */
+});
+
+/* Create directory */
+fs.mkdir('uploads', (err) => {
+  if (err && err.code !== 'EEXIST') throw err;
+  console.log('Directory created/already exists');
+});
+
+/* Recursive directory creation */
+fs.mkdir('uploads/temp/files', { recursive: true }, (err) => {
+  if (err) throw err;
+});
+
+/* Delete directory */
+fs.rmdir('uploads', (err) => {
+  if (err) throw err;
+});</code></pre>
+
+<h4>File Statistics</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Get file info */
+fs.stat('file.txt', (err, stats) => {
+  if (err) throw err;
+  
+  console.log(stats.size);           /* File size in bytes */
+  console.log(stats.isFile());       /* Is it a file? */
+  console.log(stats.isDirectory()); /* Is it a directory? */
+  console.log(stats.mtime);         /* Last modified time */
+  console.log(stats.atime);         /* Last accessed time */
+});
+
+/* Check if file exists */
+fs.exists('file.txt', (exists) => {
+  if (exists) {
+    console.log('File exists');
+  }
+});</code></pre>
+
+<h4>Deleting and Renaming</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Delete file */
+fs.unlink('file.txt', (err) => {
+  if (err) throw err;
+  console.log('File deleted');
+});
+
+/* Rename/move file */
+fs.rename('oldname.txt', 'newname.txt', (err) => {
+  if (err) throw err;
+  console.log('Renamed');
+});
+
+/* Copy file */
+fs.copyFile('source.txt', 'destination.txt', (err) => {
+  if (err) throw err;
+});</code></pre>
+
+<h4>Streams for Large Files</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Reading large file efficiently with streams */
+const stream = fs.createReadStream('largefile.txt');
+
+stream.on('data', (chunk) => {
+  console.log('Received chunk:', chunk.length, 'bytes');
+});
+
+stream.on('end', () => {
+  console.log('Reading complete');
+});
+
+stream.on('error', (err) => {
+  console.error('Read error:', err);
+});
+
+/* Pipe streams */
+fs.createReadStream('input.txt')
+  .pipe(fs.createWriteStream('output.txt'));</code></pre>
+
+<h4>Common Patterns</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Upload file handler */
+app.post('/upload', (req, res) => {
+  const file = req.files.document;
+  const uploadPath = './uploads/' + file.name;
+  
+  file.mv(uploadPath, (err) => {
+    if (err) return res.status(500).send(err);
+    res.send('File uploaded!');
+  });
+});
+
+/* Serve static file */
+app.get('/download/:filename', (req, res) => {
+  const file = `./files/${req.params.filename}`;
+  res.download(file);
+});
+
+/* Read config file */
+async function loadConfig() {
+  try {
+    const config = await fs.readFile('config.json', 'utf8');
+    return JSON.parse(config);
+  } catch (err) {
+    console.error('Config load error:', err);
+    return {};
+  }
+}</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Always use async/promises, never sync (except during startup)</li>
+  <li>Use streams for large files</li>
+  <li>Always handle errors</li>
+  <li>Check file permissions before access</li>
+  <li>Validate file paths (prevent directory traversal attacks)</li>
+  <li>Use absolute paths or resolve relative to app root</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Fs</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Fs</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Nodejs</h4>
+  <ul>
+    <li>Event loop and asynchronous patterns</li>
+    <li>Modules (CommonJS/ESM) and package management</li>
+    <li>Streams and buffers</li>
+    <li>File system and process APIs</li>
+    <li>Express and HTTP servers</li>
+    <li>Middleware and routing</li>
+    <li>Error handling and logging</li>
+    <li>Testing and debugging</li>
+    <li>Performance and clustering</li>
+    <li>Deployment and environment management</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

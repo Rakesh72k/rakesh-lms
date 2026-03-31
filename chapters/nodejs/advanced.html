@@ -1,0 +1,260 @@
+<h3>Advanced Node.js Patterns</h3>
+
+<p>Advanced patterns and techniques used by experienced Node.js developers for building scalable, maintainable applications. These patterns solve common problems elegantly.</p>
+
+<h4>Pub/Sub (Publish-Subscribe) Pattern</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* EventEmitter for in-process pub/sub */
+const EventEmitter = require('events');
+const emitter = new EventEmitter();
+
+/* Subscriber */
+emitter.on('userCreated', (user) => {
+  console.log('Sending welcome email to', user.email);
+});
+
+emitter.on('userCreated', (user) => {
+  console.log('Adding user to newsletter');
+});
+
+/* Publisher */
+app.post('/users', (req, res) => {
+  const user = createUser(req.body);
+  emitter.emit('userCreated', user); /* Notify subscribers */
+  res.json(user);
+});
+
+/* Redis for distributed pub/sub */
+const redis = require('redis');
+const subscriber = redis.createClient();
+const publisher = redis.createClient();
+
+subscriber.subscribe('user.created');
+subscriber.on('message', (channel, message) => {
+  const user = JSON.parse(message);
+  console.log('User created:', user);
+});
+
+publisher.publish('user.created', JSON.stringify(user));</code></pre>
+
+<h4>Dependency Injection</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* BAD: Hard dependency */
+const Database = require('./database');
+
+function getUserService() {
+  const db = new Database(); /* Creates own instance */
+  return {
+    getUser(id) { return db.query(...); }
+  };
+}
+
+/* GOOD: Injected dependency */
+function getUserService(db) {
+  /* db is provided, not created */
+  return {
+    getUser(id) { return db.query(...); }
+  };
+}
+
+/* Usage */
+const db = new Database();
+const userService = getUserService(db);
+
+/* Makes testing easier */
+const mockDb = { query: jest.fn() };
+const testUserService = getUserService(mockDb);</code></pre>
+
+<h4>Factory Pattern</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Factory for creating objects */
+function connectionFactory(type) {
+  if (type === 'postgres') {
+    return new PostgresConnection();
+  } else if (type === 'mysql') {
+    return new MySQLConnection();
+  } else if (type === 'mongodb') {
+    return new MongoConnection();
+  }
+}
+
+/* Use factory */
+const conn = connectionFactory(process.env.DB_TYPE);
+conn.connect();</code></pre>
+
+<h4>Decorator Pattern</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Wrap function with additional behavior */
+function withErrorHandling(fn) {
+  return async (...args) => {
+    try {
+      return await fn(...args);
+    } catch (error) {
+      console.error('Function error:', error);
+      throw error;
+    }
+  };
+}
+
+async function getUser(id) {
+  return User.findById(id);
+}
+
+/* Decorate function */
+const safeGetUser = withErrorHandling(getUser);
+
+/* Logging decorator */
+function withLogging(fn) {
+  return async (...args) => {
+    console.log('Calling', fn.name, 'with', args);
+    const start = Date.now();
+    const result = await fn(...args);
+    console.log('Completed in', Date.now() - start, 'ms');
+    return result;
+  };
+}
+
+const loggedGetUser = withLogging(getUser);</code></pre>
+
+<h4>Middleware Pattern (Chain of Responsibility)</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Chain middleware functions */
+class Request {
+  constructor(data) {
+    this.data = data;
+  }
+}
+
+function loggingMiddleware(req, next) {
+  console.log('Processing:', req.data);
+  next(req);
+}
+
+function validationMiddleware(req, next) {
+  if (req.data.id < 1) {
+    console.error('Invalid data');
+    return;
+  }
+  next(req);
+}
+
+function processingMiddleware(req, next) {
+  console.log('Processing complete');
+  next(req);
+}
+
+/* Create chain */
+function createMiddlewareChain(...middlewares) {
+  return (req) => {
+    let index = -1;
+    
+    function dispatch(i) {
+      if (i <= index) return;
+      index = i;
+      
+      const middleware = middlewares[i];
+      if (middleware) {
+        middleware(req, (r) => dispatch(i + 1));
+      }
+    }
+    
+    dispatch(0);
+  };
+}
+
+const chain = createMiddlewareChain(
+  loggingMiddleware,
+  validationMiddleware,
+  processingMiddleware
+);
+
+chain(new Request({ id: 5 }));</code></pre>
+
+<h4>Singleton Pattern</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Ensure only one instance exists */
+class Database {
+  constructor() {
+    if (Database.instance) {
+      return Database.instance;
+    }
+    
+    this.connection = this.connect();
+    Database.instance = this;
+  }
+  
+  connect() {
+    console.log('Connecting to database...');
+    return {};
+  }
+}
+
+const db1 = new Database();
+const db2 = new Database();
+
+console.log(db1 === db2); /* true - same instance */</code></pre>
+
+<h4>Summary of Patterns</h4>
+
+<ul>
+  <li>Use pub/sub for decoupled event handling</li>
+  <li>Inject dependencies for testability</li>
+  <li>Use factories for complex object creation</li>
+  <li>Decorate functions for cross-cutting concerns</li>
+  <li>Chain middleware for request processing</li>
+  <li>Use singletons for shared resources</li>
+  <li>Choose patterns based on problem, not dogma</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Advanced</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Advanced</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Nodejs</h4>
+  <ul>
+    <li>Event loop and asynchronous patterns</li>
+    <li>Modules (CommonJS/ESM) and package management</li>
+    <li>Streams and buffers</li>
+    <li>File system and process APIs</li>
+    <li>Express and HTTP servers</li>
+    <li>Middleware and routing</li>
+    <li>Error handling and logging</li>
+    <li>Testing and debugging</li>
+    <li>Performance and clustering</li>
+    <li>Deployment and environment management</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

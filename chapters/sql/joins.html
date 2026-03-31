@@ -1,0 +1,116 @@
+<h3>SQL Joins</h3>
+<p>Joins combine data from multiple tables. This is one of SQL's most powerful features for working with related data.</p>
+
+<h4>Why Joins Matter</h4>
+
+<p>Relational databases split data across tables to avoid duplication. Joins bring that data back together:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Users table */
+UserID | Name  | DepartmentID
+-------|-------|---------------
+1      | John  | 10
+2      | Jane  | 20
+3      | Bob   | 10
+
+/* Departments table */
+DepartmentID | DeptName
+-------------|----------
+10           | Sales
+20           | Engineering</code></pre>
+
+<h4>INNER JOIN</h4>
+
+<p>Returns only matching records from both tables:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT users.name, departments.deptname
+FROM users
+INNER JOIN departments
+ON users.departmentid = departments.departmentid;</code></pre>
+
+<h4>LEFT JOIN</h4>
+
+<p>Returns all from left table, matching from right:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT users.name, departments.deptname
+FROM users
+LEFT JOIN departments
+ON users.departmentid = departments.departmentid;</code></pre>
+
+<h4>RIGHT JOIN</h4>
+
+<p>Returns all from right table, matching from left:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT users.name, departments.deptname
+FROM users
+RIGHT JOIN departments
+ON users.departmentid = departments.departmentid;</code></pre>
+
+<h4>FULL OUTER JOIN</h4>
+
+<p>Returns all records from both tables:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT users.name, departments.deptname
+FROM users
+FULL OUTER JOIN departments
+ON users.departmentid = departments.departmentid;</code></pre>
+
+<h4>Multiple Joins</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT users.name, departments.deptname, projects.projectname
+FROM users
+INNER JOIN departments ON users.departmentid = departments.departmentid
+INNER JOIN projects ON departments.departmentid = projects.departmentid;</code></pre>
+
+<p>Joins are essential for data retrieval in relational databases!</p>
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Joins</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Joins</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Sql</h4>
+  <ul>
+    <li>Normalization and schema design</li>
+    <li>Joins and relational queries</li>
+    <li>Indexes and performance</li>
+    <li>Transactions and isolation levels</li>
+    <li>Aggregation and GROUP BY</li>
+    <li>CTEs and subqueries</li>
+    <li>Query optimization and EXPLAIN</li>
+    <li>Constraints and data integrity</li>
+    <li>Views and materialized views</li>
+    <li>Window functions and analytics</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

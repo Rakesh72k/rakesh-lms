@@ -1,0 +1,195 @@
+<h3>SQL Security and SQL Injection</h3>
+
+<p>SQL security is critical because databases store sensitive data. The most common vulnerability is SQL injection, where attackers insert malicious SQL code into queries. Understanding security best practices protects your application from data breaches.</p>
+
+<h4>What is SQL Injection?</h4>
+
+<p>SQL injection occurs when user input is directly inserted into SQL queries without validation:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* VULNERABLE CODE */
+username = request.getParameter("username");
+password = request.getParameter("password");
+
+/* Creates query from user input */
+query = "SELECT * FROM users WHERE username = '" + username + "' AND password = '" + password + "'";
+
+/* Attacker enters: admin' --
+/* Query becomes: SELECT * FROM users WHERE username = 'admin' --' AND password = '???'
+/* The -- comments out the password check! */
+
+/* Result: Attacker logs in as admin without password! */</code></pre>
+
+<h4>SQL Injection Examples</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Example 1: Bypassing authentication */
+Input: ' OR '1'='1
+Query: SELECT * FROM users WHERE username = '' OR '1'='1' AND password = '...'
+Result: Returns all users (1=1 always true)
+
+/* Example 2: Data exfiltration */
+Input: ' UNION SELECT credit_card, expiry, cvv FROM credit_cards --
+Query: Appends unrelated table data to results
+
+/* Example 3: Data deletion */
+Input: '; DROP TABLE users; --
+Query: Deletes entire users table!
+</code></pre>
+
+<h4>SQL Injection Prevention</h4>
+
+<table>
+  <tr>
+    <th>Method</th>
+    <th>How It Works</th>
+    <th>Strength</th>
+  </tr>
+  <tr>
+    <td>Prepared Statements</td>
+    <td>Separate SQL from data using placeholders</td>
+    <td>Excellent - prevents injection</td>
+  </tr>
+  <tr>
+    <td>Input Validation</td>
+    <td>Check that input matches expected format</td>
+    <td>Good - defense in depth</td>
+  </tr>
+  <tr>
+    <td>Escaping</td>
+    <td>Escape special characters</td>
+    <td>Fair - not always sufficient</td>
+  </tr>
+  <tr>
+    <td>Parameterized Queries</td>
+    <td>Like prepared statements (same thing)</td>
+    <td>Excellent</td>
+  </tr>
+</table>
+
+<h4>Prepared Statements (SAFE)</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* SAFE: Using prepared statements */
+/* SQL and user data are separate */
+
+// Node.js with parameterized query
+con.query('SELECT * FROM users WHERE username = ? AND password = ?', 
+  [username, password], 
+  function(err, result) {
+    /* User data cannot alter SQL structure */
+  }
+);
+
+// Python
+cursor.execute("SELECT * FROM users WHERE username = %s AND password = %s",
+  (username, password))
+
+// Java
+String query = "SELECT * FROM users WHERE username = ? AND password = ?";
+PreparedStatement stmt = connection.prepareStatement(query);
+stmt.setString(1, username);
+stmt.setString(2, password);</code></pre>
+
+<h4>Input Validation</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Validate input before using */
+
+/* Email validation */
+if (!email.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
+  throw new Error("Invalid email format");
+}
+
+/* Username validation */
+if (!username.matches("^[a-zA-Z0-9_]{3,20}$")) {
+  throw new Error("Username can only contain letters, numbers, underscore (3-20 chars)");
+}
+
+/* ID validation */
+if (!id.matches("^[0-9]+$") || id > 1000000) {
+  throw new Error("Invalid ID");
+}</code></pre>
+
+<h4>Database-Level Security</h4>
+
+<ul>
+  <li><strong>Principle of Least Privilege:</strong> Users only have permissions they need</li>
+  <li><strong>Separate Read/Write accounts:</strong> Read-only queries use limited permissions</li>
+  <li><strong>Remove default accounts:</strong> Delete default admin accounts</li>
+  <li><strong>Encrypt sensitive data:</strong> Passwords, credit cards, SSNs</li>
+  <li><strong>Use SSL/TLS:</strong> Encrypt database connections</li>
+  <li><strong>Audit logs:</strong> Track who accesses what data</li>
+</ul>
+
+<h4>Security Best Practices</h4>
+
+<ul>
+  <li>ALWAYS use prepared statements/parameterized queries</li>
+  <li>NEVER concatenate user input into SQL strings</li>
+  <li>Validate all user input on server side</li>
+  <li>Use least privilege principle for database users</li>
+  <li>Keep database software updated</li>
+  <li>Use firewalls to restrict database access</li>
+  <li>Encrypt sensitive data in database</li>
+  <li>Regularly test for vulnerabilities</li>
+</ul>
+
+<h4>Security Checklist</h4>
+
+<ul>
+  <li>☐ Use prepared statements everywhere</li>
+  <li>☐ Validate all user input</li>
+  <li>☐ Never display SQL errors to users</li>
+  <li>☐ Use strong passwords</li>
+  <li>☐ Limit database user permissions</li>
+  <li>☐ Encrypt database connections</li>
+  <li>☐ Regular security audits</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Security</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Security</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Sql</h4>
+  <ul>
+    <li>Normalization and schema design</li>
+    <li>Joins and relational queries</li>
+    <li>Indexes and performance</li>
+    <li>Transactions and isolation levels</li>
+    <li>Aggregation and GROUP BY</li>
+    <li>CTEs and subqueries</li>
+    <li>Query optimization and EXPLAIN</li>
+    <li>Constraints and data integrity</li>
+    <li>Views and materialized views</li>
+    <li>Window functions and analytics</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

@@ -1,0 +1,217 @@
+<h3>Advanced React Patterns</h3>
+
+<p>Advanced patterns used by experienced React developers to build scalable, maintainable applications with clean architecture and reusable patterns.</p>
+
+<h4>Render Props Pattern</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Component that provides state to children */
+class DataProvider extends React.Component {
+  state = { data: null, loading: true };
+  
+  componentDidMount() {
+    fetch('/api/data')
+      .then(res => res.json())
+      .then(data => this.setState({ data, loading: false }))
+      .catch(error => this.setState({ error, loading: false }));
+  }
+  
+  render() {
+    /* Pass state to render prop function */
+    return this.props.children(this.state);
+  }
+}
+
+/* Usage */
+&lt;DataProvider&gt;
+  {({ data, loading, error }) => (
+    loading ? &lt;div&gt;Loading...&lt;/div&gt; :
+    error ? &lt;div&gt;Error: {error.message}&lt;/div&gt; :
+    &lt;UserList users={data} /&gt;
+  )}
+&lt;/DataProvider&gt;</code></pre>
+
+<h4>Custom Hooks Pattern</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Reusable hook for fetching data */
+function useFetch(url) {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  
+  useEffect(() => {
+    fetch(url)
+      .then(res => res.json())
+      .then(data => { setData(data); setLoading(false); })
+      .catch(err => { setError(err); setLoading(false); });
+  }, [url]);
+  
+  return { data, loading, error };
+}
+
+/* Usage in multiple components */
+function UserProfile() {
+  const { data: user, loading } = useFetch('/api/user');
+  return &lt;&gt;{loading ? &lt;div&gt;Loading...&lt;/div&gt; : &lt;div&gt;{user.name}&lt;/div&gt;}&lt;/&gt;;
+}
+
+function Posts() {
+  const { data: posts } = useFetch('/api/posts');
+  return &lt;&gt;{posts?.map(p => &lt;div key={p.id}&gt;{p.title}&lt;/div&gt;)}&lt;/&gt;;
+}</code></pre>
+
+<h4>Compound Components Pattern</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Parent component controls children */
+function Form({ children }) {
+  const [values, setValues] = useState({});
+  
+  return (
+    &lt;form&gt;
+      {React.Children.map(children, child =>
+        React.cloneElement(child, { values, setValues })
+      )}
+    &lt;/form&gt;
+  );
+}
+
+function FormInput({ name, values, setValues }) {
+  return (
+    &lt;input
+      name={name}
+      value={values[name] || ''}
+      onChange={(e) => setValues(prev => ({ ...prev, [name]: e.target.value }))}
+    /&gt;
+  );
+}
+
+function FormButton({ children }) {
+  return &lt;button type="submit"&gt;{children}&lt;/button&gt;;
+}
+
+/* Usage - Form controls its children */
+&lt;Form&gt;
+  &lt;FormInput name="email" /&gt;
+  &lt;FormInput name="password" /&gt;
+  &lt;FormButton&gt;Submit&lt;/FormButton&gt;
+&lt;/Form&gt;</code></pre>
+
+<h4>Provider Pattern</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* State management at component level */
+const DataContext = createContext();
+
+function DataProvider({ children }) {
+  const [state, setState] = useState({});
+  
+  const updateState = (key, value) => {
+    setState(prev => ({ ...prev, [key]: value }));
+  };
+  
+  return (
+    &lt;DataContext.Provider value={{ state, updateState }}&gt;
+      {children}
+    &lt;/DataContext.Provider&gt;
+  );
+}
+
+/* Use anywhere inside provider */
+function Component() {
+  const { state, updateState } = useContext(DataContext);
+  return (
+    &lt;&gt;
+      &lt;div&gt;{state.name}&lt;/div&gt;
+      &lt;button onClick={() => updateState('name', 'John')}&gt;Update&lt;/button&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+
+<h4>HOC (Higher-Order Component) Pattern</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Function that wraps a component */
+function withAuth(Component) {
+  return function ProtectedComponent(props) {
+    const [isAuthenticated, setIsAuthenticated] = useState(false);
+    
+    useEffect(() => {
+      /* Check auth status */
+      checkAuth().then(setIsAuthenticated);
+    }, []);
+    
+    if (!isAuthenticated) {
+      return &lt;Navigate to="/login" /&gt;;
+    }
+    
+    return &lt;Component {...props} /&gt;;
+  };
+}
+
+function Dashboard() {
+  return &lt;div&gt;Dashboard&lt;/div&gt;;
+}
+
+/* Wrap component to add auth */
+export default withAuth(Dashboard);</code></pre>
+
+<h4>Best Practices Summary</h4>
+
+<ul>
+  <li>Use custom hooks to extract logic</li>
+  <li>Prefer hooks over HOCs</li>
+  <li>Use Context for global state</li>
+  <li>Compound components for flexible APIs</li>
+  <li>Render props for data provision</li>
+  <li>Keep components focused and reusable</li>
+  <li>Separate concerns (UI vs logic)</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Advanced</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Advanced</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — React</h4>
+  <ul>
+    <li>Components and props</li>
+    <li>State management and hooks</li>
+    <li>Lifecycle and effects (useEffect)</li>
+    <li>Context and providers</li>
+    <li>Performance: memoization and code-splitting</li>
+    <li>Routing and navigation</li>
+    <li>Forms and controlled components</li>
+    <li>Testing React components</li>
+    <li>State management patterns (Redux, Zustand)</li>
+    <li>Accessibility in React</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

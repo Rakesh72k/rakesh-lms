@@ -1,0 +1,190 @@
+<h3>Window Functions in SQL</h3>
+
+<p>Window functions perform calculations across a set of table rows related to the current row. Unlike aggregate functions that collapse rows into one result, window functions keep all rows while adding calculated values. They're perfect for running totals, rankings, and comparisons.</p>
+
+<h4>What are Window Functions?</h4>
+
+<p>A window function applies a function over a "window" of rows, keeping individual rows visible:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Aggregate (collapses rows) */
+SELECT SUM(salary) FROM employees;
+/* Result: 500000 (single row) */
+
+/* Window function (keeps all rows) */
+SELECT 
+  employee_id, 
+  name, 
+  salary,
+  SUM(salary) OVER () as total_salary
+FROM employees;
+/* Result: All employees with total_salary on each row */</code></pre>
+
+<h4>Common Window Functions</h4>
+
+<table>
+  <tr>
+    <th>Function</th>
+    <th>Purpose</th>
+    <th>Example</th>
+  </tr>
+  <tr>
+    <td>ROW_NUMBER()</td>
+    <td>Number rows sequentially</td>
+    <td>Rank employees by salary</td>
+  </tr>
+  <tr>
+    <td>RANK()</td>
+    <td>Rank with ties handled</td>
+    <td>Top 3 performers (ties get same rank)</td>
+  </tr>
+  <tr>
+    <td>SUM/AVG/COUNT</td>
+    <td>Aggregate over window</td>
+    <td>Running total</td>
+  </tr>
+  <tr>
+    <td>LAG/LEAD</td>
+    <td>Access previous/next row</td>
+    <td>Compare current to previous month</td>
+  </tr>
+  <tr>
+    <td>FIRST_VALUE/LAST_VALUE</td>
+    <td>First/last in window</td>
+    <td>Highest and lowest values</td>
+  </tr>
+</table>
+
+<h4>ROW_NUMBER() Example</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Rank employees by salary in each department */
+SELECT
+  department,
+  employee_name,
+  salary,
+  ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC) as rank
+FROM employees;
+
+/* Result:
+  Sales     | John   | 60000 | 1
+  Sales     | Jane   | 55000 | 2
+  Tech      | Bob    | 75000 | 1
+  Tech      | Alice  | 70000 | 2
+*/</code></pre>
+
+<h4>Running Total Example</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Calculate running total of sales */
+SELECT
+  order_date,
+  amount,
+  SUM(amount) OVER (ORDER BY order_date) as running_total
+FROM orders;
+
+/* Result:
+  2024-01-01 | 100  | 100
+  2024-01-02 | 50   | 150
+  2024-01-03 | 75   | 225
+  2024-01-04 | 200  | 425
+*/</code></pre>
+
+<h4>LAG/LEAD Example</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Compare current month to previous month */
+SELECT
+  month,
+  revenue,
+  LAG(revenue) OVER (ORDER BY month) as prev_month,
+  revenue - LAG(revenue) OVER (ORDER BY month) as change
+FROM monthly_sales;
+
+/* Result:
+  2024-01 | 10000 | NULL  | NULL
+  2024-02 | 12000 | 10000 | 2000
+  2024-03 | 11500 | 12000 | -500
+*/</code></pre>
+
+<h4>PARTITION BY Clause</h4>
+
+<p>PARTITION BY divides data into groups and calculates separately for each:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Running total per department */
+SELECT
+  department,
+  order_date,
+  amount,
+  SUM(amount) OVER (
+    PARTITION BY department 
+    ORDER BY order_date
+  ) as dept_running_total
+FROM orders;</code></pre>
+
+<h4>When to Use Window Functions</h4>
+
+<ul>
+  <li>Running totals or moving averages</li>
+  <li>Ranking within groups</li>
+  <li>Comparing to previous/next rows</li>
+  <li>Finding min/max in groups</li>
+  <li>Period-over-period comparisons</li>
+</ul>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Use window functions for complex analytics</li>
+  <li>Always specify ORDER BY for deterministic results</li>
+  <li>PARTITION BY to group data logically</li>
+  <li>Consider performance on large datasets</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Window Functions</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Window Functions</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Sql</h4>
+  <ul>
+    <li>Normalization and schema design</li>
+    <li>Joins and relational queries</li>
+    <li>Indexes and performance</li>
+    <li>Transactions and isolation levels</li>
+    <li>Aggregation and GROUP BY</li>
+    <li>CTEs and subqueries</li>
+    <li>Query optimization and EXPLAIN</li>
+    <li>Constraints and data integrity</li>
+    <li>Views and materialized views</li>
+    <li>Window functions and analytics</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

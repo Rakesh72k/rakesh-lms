@@ -1,0 +1,149 @@
+<h3>Advanced Git Commands</h3>
+
+<p>Advanced Git commands for experienced developers: reflog, bisect, improve workflows, and solve complex problems.</p>
+
+<h4>Git Reflog (Reference Log)</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Shows all head movements (commits, resets, checkouts) */
+git reflog
+
+/* Output:
+abc1234 HEAD@{0}: commit: Added new feature
+def5678 HEAD@{1}: checkout: switched to main
+ghi9012 HEAD@{2}: reset: going back 3 commits
+*/
+
+/* Recover deleted commits */
+git checkout abc1234  /* Go back to that state */
+
+/* After reset */
+git reflog
+git reset --hard abc1234  /* Recover commits that were reset */</code></pre>
+
+<h4>Git Bisect (Binary Search)</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Find which commit introduced a bug */
+git bisect start
+git bisect bad      /* Current commit has bug */
+git bisect good v1.0  /* v1.0 was good */
+
+/* Git checks out middle commit */
+/* Test if it has bug */
+git bisect bad      /* This one has bug */
+git bisect good     /* This one is fine */
+/* ... continues narrowing down ... */
+
+git bisect reset    /* Exit bisect mode */
+
+/* Found: Commit abc123 introduced the bug */</code></pre>
+
+<h4>Git Blame</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Show who changed each line */
+git blame myfile.js
+
+/* Output:
+abc123def (John   2023-01-15 10:30) function test() {
+def456ghi (Jane   2023-02-20 14:45)   return true;
+ghi789jkl (John   2023-01-15 10:31) }
+*/
+
+/* Find who removed a line */
+git blame -L10,20 myfile.js
+
+/* With email */
+git blame --show-email myfile.js</code></pre>
+
+<h4>Git Stash</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Temporarily save changes */
+git stash
+
+/* List stashes */
+git stash list
+# stash@{0}: WIP on feature: abc123 Work in progress
+# stash@{1}: WIP on main: def456 Previous work
+
+/* Apply stash */
+git stash apply        /* Keep stash */
+git stash pop          /* Apply and remove stash */
+git stash apply stash@{1}
+
+/* Drop stash */
+git stash drop stash@{0}</code></pre>
+
+<h4>Git Notes</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Add notes to commits (not part of commit) */
+git notes add -m "Important: This broke in production"
+
+/* View notes */
+git log --notes
+
+/* Edit notes */
+git notes edit abc123
+
+/* Remove notes */
+git notes remove abc123</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Use reflog to recover from mistakes</li>
+  <li>Use bisect for debugging</li>
+  <li>Use blame to find context for changes</li>
+  <li>Don't rewrite shared history</li>
+  <li>Document why with git notes for complex changes</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Advanced</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Advanced</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Git</h4>
+  <ul>
+    <li>Repository basics and commits</li>
+    <li>Branching strategies</li>
+    <li>Merging vs rebasing</li>
+    <li>Resolving conflicts</li>
+    <li>Pull requests and code review</li>
+    <li>Hooks and automation</li>
+    <li>Stash and temporary changes</li>
+    <li>Submodules and subtrees</li>
+    <li>Tags and releases</li>
+    <li>Workflows and CI integration</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

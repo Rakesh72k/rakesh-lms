@@ -1,0 +1,137 @@
+<h3>Shadows and Effects</h3>
+<p>Shadows and effects add depth and visual polish to your website.</p>
+
+<h4>Box Shadow</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Simple shadow */
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+/* Multiple values: offsetX, offsetY, blur, spread, color */
+box-shadow: 2px 2px 8px 1px rgba(0, 0, 0, 0.2);
+
+/* Multiple shadows */
+box-shadow: 
+  0 1px 3px rgba(0, 0, 0, 0.12),
+  0 1px 2px rgba(0, 0, 0, 0.24);
+
+/* Inner shadow */
+box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+
+/* Glowing effect */
+box-shadow: 0 0 10px 5px rgba(255, 107, 53, 0.5);</code></pre>
+
+<h4>Text Shadow</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Simple text shadow */
+text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+
+/* Multiple shadows */
+text-shadow: 
+  1px 1px 0 #000,
+  2px 2px 0 #000,
+  3px 3px 0 #000;
+
+/* Glow effect */
+text-shadow: 0 0 10px rgba(255, 107, 53, 0.8);</code></pre>
+
+<h4>Filter Effects</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>img {
+  filter: blur(5px);
+  filter: brightness(1.2);
+  filter: contrast(1.5);
+  filter: grayscale(100%);
+  filter: hue-rotate(90deg);
+  filter: invert(100%);
+  filter: opacity(0.5);
+  filter: saturate(200%);
+  filter: sepia(100%);
+  
+  /* Multiple filters */
+  filter: blur(2px) grayscale(50%);
+}</code></pre>
+
+<h4>Opacity and Visibility</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* 0 to 1 (0 = invisible) */
+div {
+  opacity: 0.7;
+}
+
+/* Alternative to opacity */
+div {
+  background-color: rgba(255, 255, 255, 0.8);
+}</code></pre>
+
+<h4>Backdrop Filter</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.glass-panel {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}</code></pre>
+
+<h4>Mix Blend Mode</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>img {
+  mix-blend-mode: multiply;
+  mix-blend-mode: screen;
+  mix-blend-mode: overlay;
+  mix-blend-mode: color-dodge;
+}</code></pre>
+
+<p>Shadows and effects create depth and visual hierarchy in your designs!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Effects</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Effects</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Css</h4>
+  <ul>
+    <li>Selectors and combinators</li>
+    <li>Box model (content, padding, border, margin)</li>
+    <li>Specificity and the cascade</li>
+    <li>Layout systems: Flexbox and Grid</li>
+    <li>Responsive design and media queries</li>
+    <li>Typography, colors, and design tokens</li>
+    <li>Custom properties (CSS variables)</li>
+    <li>Transitions, animations and performance</li>
+    <li>Accessibility and contrast</li>
+    <li>Best practices and architecture</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

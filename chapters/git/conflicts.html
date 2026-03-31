@@ -1,0 +1,135 @@
+<h3>Merge Conflicts in Git</h3>
+
+<p>Merge conflicts occur when Git can't automatically merge changes because two branches modified the same lines. Learning to resolve them is essential for any developer.</p>
+
+<h4>When Conflicts Occur</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Two branches with conflicting changes */
+main: [line 5: database = 'production']
+feature-x: [line 5: database = 'staging']
+
+/* Git can't decide which version to keep */
+git merge feature-x
+CONFLICT (content merge): Merge conflict in config.js</code></pre>
+
+<h4>Identifying Conflicts</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Conflicted file shows both versions */
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+database: 'production',  /* Current branch */
+=======
+database: 'staging',     /* Incoming branch */
+&gt;&gt;&gt;&gt;&gt;&gt; feature-x
+
+/* Check status */
+git status
+# Both added/modified: config.js</code></pre>
+
+<h4>Resolving Conflicts</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Manually edit and choose correct version */
+/* Edit config.js, select which version to keep */
+database: 'production', /* Kept this version */
+
+/* Mark as resolved */
+git add config.js
+
+/* Complete merge */
+git commit -m "Merge feature-x: resolve conflicts"
+
+/* Entire flow */
+git merge feature-x              /* Conflict occurs */
+/* Edit conflicted files manually */
+git add .                        /* Stage resolved files */
+git commit -m "Resolve conflicts"</code></pre>
+
+<h4>Conflict Resolution Tools</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* View conflicts */
+git diff
+git diff --name-only --diff-filter=U  /* Show only conflicted files */
+
+/* Abort merge if needed */
+git merge --abort
+
+/* Use visual merge tool */
+git mergetool
+
+/* Accept ours (keep current branch) */
+git checkout --ours config.js
+git add config.js
+
+/* Accept theirs (keep incoming branch) */
+git checkout --theirs config.js
+git add config.js</code></pre>
+
+<h4>Preventing Conflicts</h4>
+
+<ul>
+  <li>Keep branches short-lived (merge frequently)</li>
+  <li>Communicate with team about changes</li>
+  <li>Separate concerns in different files</li>
+  <li>Use feature branches for independent work</li>
+  <li>Pull latest changes before starting work</li>
+</ul>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Read entire conflict carefully before resolving</li>
+  <li>Test after resolving conflicts</li>
+  <li>Don't blindly accept one side</li>
+  <li>Ask team if unsure which version to keep</li>
+  <li>Keep merge commits clean</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Conflicts</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Conflicts</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Git</h4>
+  <ul>
+    <li>Repository basics and commits</li>
+    <li>Branching strategies</li>
+    <li>Merging vs rebasing</li>
+    <li>Resolving conflicts</li>
+    <li>Pull requests and code review</li>
+    <li>Hooks and automation</li>
+    <li>Stash and temporary changes</li>
+    <li>Submodules and subtrees</li>
+    <li>Tags and releases</li>
+    <li>Workflows and CI integration</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

@@ -1,0 +1,179 @@
+<h3>Closures and Scope</h3>
+<p>Scope determines where variables are accessible. Closures allow functions to access variables from their parent scope.</p>
+
+<h4>Variable Scope</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Global scope
+let globalVar = 'global';
+
+function myFunction() {
+  // Function scope
+  let functionVar = 'function';
+  
+  if (true) {
+    // Block scope (let/const)
+    let blockVar = 'block';
+  }
+  // blockVar is not accessible here
+}
+
+// globalVar is accessible here</code></pre>
+
+<h4>Let vs Const vs Var</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// var - function scope (avoid)
+function test() {
+  if (true) {
+    var x = 1;
+  }
+  console.log(x); // 1 (accessible)
+}
+
+// let - block scope (preferred)
+function test() {
+  if (true) {
+    let x = 1;
+  }
+  console.log(x); // Error: x is not defined
+}
+
+// const - block scope, cannot reassign
+const PI = 3.14159;
+PI = 3.14; // Error</code></pre>
+
+<h4>Closures</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Function returning function
+function makeAdder(x) {
+  return function(y) {
+    return x + y; // Accesses x from parent scope
+  };
+}
+
+const addFive = makeAdder(5);
+console.log(addFive(3)); // 8
+
+// Data privacy
+function createCounter() {
+  let count = 0;
+  return {
+    increment: () => ++count,
+    decrement: () => --count,
+    getCount: () => count
+  };
+}
+
+const counter = createCounter();
+counter.increment();
+counter.increment();
+console.log(counter.getCount()); // 2</code></pre>
+
+<h4>Lexical Scope</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Scope is determined by code structure, not execution
+let x = 'global';
+
+function outer() {
+  let x = 'outer';
+  
+  function inner() {
+    let x = 'inner';
+    console.log(x); // 'inner'
+  }
+  
+  inner();
+  console.log(x); // 'outer'
+}
+
+outer();
+console.log(x); // 'global'</code></pre>
+
+<h4>Common Closure Patterns</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Module pattern
+const calculator = (function() {
+  let result = 0;
+  
+  return {
+    add: (n) => result += n,
+    subtract: (n) => result -= n,
+    getResult: () => result
+  };
+})();
+
+// Callback with closure
+let callbacks = [];
+for (let i = 0; i < 3; i++) {
+  callbacks.push(() => console.log(i)); // i is captured
+}
+callbacks[0](); // 0
+callbacks[1](); // 1</code></pre>
+
+<h4>Memory Considerations</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Closures keep variables in memory
+function createBigData() {
+  let bigData = new Array(1000000);
+  
+  return function() {
+    console.log(bigData.length); // bigData stays in memory
+  };
+}
+
+// This returns a function that holds reference to bigData</code></pre>
+
+<p>Understanding scope and closures is essential for writing clean, maintainable JavaScript!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Scope</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Scope</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Javascript</h4>
+  <ul>
+    <li>Variables, types and basic operators</li>
+    <li>Control flow: conditionals and loops</li>
+    <li>Functions and scope</li>
+    <li>Objects and arrays</li>
+    <li>DOM manipulation and events</li>
+    <li>Asynchronous JS: callbacks, promises, async/await</li>
+    <li>Fetch/API calls and JSON</li>
+    <li>Error handling and debugging</li>
+    <li>Modules and bundling basics</li>
+    <li>Performance and memory considerations</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

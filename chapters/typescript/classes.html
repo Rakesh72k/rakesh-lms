@@ -1,0 +1,207 @@
+<h3>Classes and Object-Oriented Programming in TypeScript</h3>
+
+<p><strong>Chapter Overview:</strong> TypeScript adds full OOP support to JavaScript with classes, inheritance, access modifiers, and abstract classes. This chapter covers creating and extending classes, controlling visibility with public/private/protected, and real-world patterns.</p>
+
+<hr>
+
+<h4>Basic Class Syntax</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>class User {
+  id: number;
+  name: string;
+  email: string;
+
+  constructor(id: number, name: string, email: string) {
+    this.id = id;
+    this.name = name;
+    this.email = email;
+  }
+
+  getFullEmail(): string {
+    return `${this.name} <${this.email}>`;
+  }
+}
+
+const user = new User(1, "Alice", "alice@example.com");
+console.log(user.getFullEmail());  /* Alice <alice@example.com> */</code></pre>
+
+<h4>Access Modifiers: public, private, protected</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>class BankAccount {
+  public accountNumber: string;  /* Accessible everywhere */
+  private balance: number;  /* Only inside this class */
+  protected accountType: string;  /* In this class + subclasses */
+
+  constructor(accountNumber: string, balance: number) {
+    this.accountNumber = accountNumber;
+    this.balance = balance;
+    this.accountType = "checking";
+  }
+
+  /* Public method: anyone can call */
+  public deposit(amount: number): void {
+    this.balance += amount;
+  }
+
+  /* Private method: only this class */
+  private calculateFee(): number {
+    return this.balance * 0.01;
+  }
+
+  getBalance(): number {  /* Default is public */
+    return this.balance;
+  }
+}
+
+const account = new BankAccount("123456", 1000);
+account.deposit(500);  /* Valid */
+console.log(account.balance);  /* ERROR: balance is private */</code></pre>
+
+<h4>Inheritance with extends</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>class Animal {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  speak(): void {
+    console.log(`${this.name} makes a sound`);
+  }
+}
+
+class Dog extends Animal {
+  breed: string;
+
+  constructor(name: string, breed: string) {
+    super(name);  /* Call parent constructor */
+    this.breed = breed;
+  }
+
+  speak(): void {  /* Override parent method */
+    console.log(`${this.name} barks`);
+  }
+}
+
+const dog = new Dog("Rex", "Golden Retriever");
+dog.speak();  /* Rex barks */</code></pre>
+
+<h4>Abstract Classes</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>abstract class Shape {
+  abstract getArea(): number;  /* Subclasses must implement */
+
+  printArea(): void {
+    console.log(`Area: ${this.getArea()}`);
+  }
+}
+
+class Circle extends Shape {
+  radius: number;
+
+  constructor(radius: number) {
+    super();
+    this.radius = radius;
+  }
+
+  getArea(): number {
+    return Math.PI * this.radius * this.radius;
+  }
+}
+
+const circle = new Circle(5);
+circle.printArea();  /* Area: 78.53981... */</code></pre>
+
+<h4>Real-World Example: Plugin System</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>abstract class Plugin {
+  abstract name: string;
+  abstract version: string;
+  abstract execute(): void;
+}
+
+class AuthPlugin extends Plugin {
+  name = "Authentication";
+  version = "1.0.0";
+
+  execute(): void {
+    console.log("Running authentication checks...");
+  }
+}
+
+class LoggingPlugin extends Plugin {
+  name = "Logging";
+  version = "2.1.0";
+
+  execute(): void {
+    console.log("Logging user activity...");
+  }
+}
+
+const plugins: Plugin[] = [
+  new AuthPlugin(),
+  new LoggingPlugin()
+];
+
+plugins.forEach(plugin => {
+  console.log(`${plugin.name} v${plugin.version}`);
+  plugin.execute();
+});</code></pre>
+
+<h4>Summary</h4>
+
+<p>Classes provide OOP structure. Use access modifiers to control visibility. Inheritance allows code reuse. Abstract classes enforce contracts for subclasses.</p>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Classes</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Classes</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Typescript</h4>
+  <ul>
+    <li>Basic types and annotations</li>
+    <li>Interfaces and type aliases</li>
+    <li>Generics and reusable types</li>
+    <li>Union, intersection, and mapped types</li>
+    <li>Type guards and narrowing</li>
+    <li>Utility types and mapped helpers</li>
+    <li>Configuration (tsconfig) and compiler options</li>
+    <li>Integrating with JS projects</li>
+    <li>Advanced patterns and decorators</li>
+    <li>Tooling and editor integration</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

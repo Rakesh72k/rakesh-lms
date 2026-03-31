@@ -1,0 +1,233 @@
+<h3>Routing and Controllers in Node.js</h3>
+
+<p>Routing defines how your application responds to requests for different URLs and HTTP methods. Controllers contain the business logic that handles those requests. Together, they form the backbone of RESTful API development.</p>
+
+<h4>Basic Routing</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* HTTP methods and paths */
+app.get('/users', (req, res) => {
+  /* GET request to /users */
+  res.send('Get all users');
+});
+
+app.post('/users', (req, res) => {
+  /* POST request to /users */
+  res.send('Create user');
+});
+
+app.put('/users/:id', (req, res) => {
+  /* PUT request to /users/123 */
+  res.send(`Update user ${req.params.id}`);
+});
+
+app.delete('/users/:id', (req, res) => {
+  /* DELETE request to /users/123 */
+  res.send(`Delete user ${req.params.id}`);
+});</code></pre>
+
+<h4>Route Parameters</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* URL parameters */
+app.get('/users/:id', (req, res) => {
+  const id = req.params.id; /* Access parameter */
+  res.send(`User: ${id}`);
+});
+
+/* Multiple parameters */
+app.get('/users/:userId/posts/:postId', (req, res) => {
+  res.send(`User ${req.params.userId}, Post ${req.params.postId}`);
+});
+
+/* Query string */
+app.get('/search', (req, res) => {
+  const q = req.query.q; /* /search?q=nodejs */
+  res.send(`Search: ${q}`);
+});
+
+/* Request body */
+app.post('/users', (req, res) => {
+  const name = req.body.name; /* From POST body */
+  res.send(`Created user: ${name}`);
+});</code></pre>
+
+<h4>Controllers</h4>
+
+<p>Move business logic from route handlers into controller functions:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* BAD: Logic in route handler */
+app.get('/users/:id', (req, res) => {
+  const id = req.params.id;
+  const user = users.find(u => u.id === id);
+  /* More validation, database calls, transformations */
+  res.json(user);
+});
+
+/* GOOD: Separated controller */
+function getUser(req, res) {
+  const id = req.params.id;
+  const user = users.find(u => u.id === id);
+  if (!user) {
+    return res.status(404).json({ error: 'User not found' });
+  }
+  res.json(user);
+}
+
+app.get('/users/:id', getUser);</code></pre>
+
+<h4>Controllers Module</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* controllers/userController.js */
+exports.getAllUsers = (req, res) => {
+  res.json({ users: [] });
+};
+
+exports.getUserById = (req, res) => {
+  const { id } = req.params;
+  res.json({ id, name: 'John' });
+};
+
+exports.createUser = (req, res) => {
+  const { name, email } = req.body;
+  res.status(201).json({ id: 1, name, email });
+};
+
+exports.updateUser = (req, res) => {
+  const { id } = req.params;
+  res.json({ id, updated: true });
+};
+
+exports.deleteUser = (req, res) => {
+  const { id } = req.params;
+  res.status(204).send();
+};
+
+/* routes/users.js */
+const express = require('express');
+const router = express.Router();
+const { getAllUsers, getUserById, createUser, updateUser, deleteUser } = require('../controllers/userController');
+
+router.get('/', getAllUsers);
+router.get('/:id', getUserById);
+router.post('/', createUser);
+router.put('/:id', updateUser);
+router.delete('/:id', deleteUser);
+
+module.exports = router;
+
+/* app.js */
+const userRoutes = require('./routes/users');
+app.use('/api/users', userRoutes);</code></pre>
+
+<h4>Nested Routing</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* routes/users.js */
+const router = express.Router();
+
+router.get('/', getAllUsers);
+router.get('/:id', getUserById);
+
+/* routes/posts.js */
+const router = express.Router({ mergeParams: true });
+
+router.get('/', getUserPosts);  /* /users/5/posts */
+router.post('/', createPost);   /* POST /users/5/posts */
+
+/* app.js */
+app.use('/api/users', userRoutes);
+app.use('/api/users/:userId/posts', postRoutes);</code></pre>
+
+<h4>Router Methods</h4>
+
+<table>
+  <tr>
+    <th>Method</th>
+    <th>Purpose</th>
+  </tr>
+  <tr>
+    <td>router.get()</td>
+    <td>Handle GET requests</td>
+  </tr>
+  <tr>
+    <td>router.post()</td>
+    <td>Handle POST requests</td>
+  </tr>
+  <tr>
+    <td>router.put()</td>
+    <td>Handle PUT (full update)</td>
+  </tr>
+  <tr>
+    <td>router.patch()</td>
+    <td>Handle PATCH (partial update)</td>
+  </tr>
+  <tr>
+    <td>router.delete()</td>
+    <td>Handle DELETE requests</td>
+  </tr>
+  <tr>
+    <td>router.all()</td>
+    <td>Handle all HTTP methods</td>
+  </tr>
+</table>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Use RESTful naming conventions</li>
+  <li>Separate routing from business logic</li>
+  <li>Keep controllers focused on single responsibility</li>
+  <li>Use middleware for cross-cutting concerns</li>
+  <li>Return appropriate HTTP status codes</li>
+  <li>Version your API routes (/api/v1/users)</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Routing</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Routing</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Nodejs</h4>
+  <ul>
+    <li>Event loop and asynchronous patterns</li>
+    <li>Modules (CommonJS/ESM) and package management</li>
+    <li>Streams and buffers</li>
+    <li>File system and process APIs</li>
+    <li>Express and HTTP servers</li>
+    <li>Middleware and routing</li>
+    <li>Error handling and logging</li>
+    <li>Testing and debugging</li>
+    <li>Performance and clustering</li>
+    <li>Deployment and environment management</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

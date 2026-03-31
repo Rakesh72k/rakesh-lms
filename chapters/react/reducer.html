@@ -1,0 +1,234 @@
+<h3>useReducer Hook in React</h3>
+
+<p>The `useReducer` hook manages complex state logic, especially when you have multiple related state values. It's like `useState` but for more complex state machines.</p>
+
+<h4>When to Use useReducer</h4>
+
+<p>Use `useReducer` instead of `useState` when:</p>
+<ul>
+  <li>You have multiple related state values</li>
+  <li>State updates depend on previous state</li>
+  <li>You want to optimize performance (pass dispatch down)</li>
+  <li>State logic is complex with many cases</li>
+</ul>
+
+<h4>Basic useReducer Pattern</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>import { useReducer } from 'react';
+
+/* Define reducer function */
+const initialState = { count: 0 };
+
+function reducer(state, action) {
+  switch(action.type) {
+    case 'INCREMENT':
+      return { count: state.count + 1 };
+    case 'DECREMENT':
+      return { count: state.count - 1 };
+    case 'RESET':
+      return initialState;
+    default:
+      return state;
+  }
+}
+
+function Counter() {
+  const [state, dispatch] = useReducer(reducer, initialState);
+  
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Count: {state.count}&lt;/p&gt;
+      &lt;button onClick={() => dispatch({ type: 'INCREMENT' })}&gt;+&lt;/button&gt;
+      &lt;button onClick={() => dispatch({ type: 'DECREMENT' })}&gt;-&lt;/button&gt;
+      &lt;button onClick={() => dispatch({ type: 'RESET' })}&gt;Reset&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+<h4>Complex State Management</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>const initialState = {
+  user: null,
+  loading: false,
+  error: null
+};
+
+function authReducer(state, action) {
+  switch(action.type) {
+    case 'LOGIN_START':
+      return { ...state, loading: true, error: null };
+    
+    case 'LOGIN_SUCCESS':
+      return { user: action.payload, loading: false, error: null };
+    
+    case 'LOGIN_ERROR':
+      return { user: null, loading: false, error: action.payload };
+    
+    case 'LOGOUT':
+      return initialState;
+    
+    default:
+      return state;
+  }
+}
+
+function Auth() {
+  const [state, dispatch] = useReducer(authReducer, initialState);
+  
+  const login = async (email, password) => {
+    dispatch({ type: 'LOGIN_START' });
+    try {
+      const response = await fetch('/api/login', {
+        method: 'POST',
+        body: JSON.stringify({ email, password })
+      });
+      const user = await response.json();
+      dispatch({ type: 'LOGIN_SUCCESS', payload: user });
+    } catch (err) {
+      dispatch({ type: 'LOGIN_ERROR', payload: err.message });
+    }
+  };
+  
+  if (state.loading) return &lt;div&gt;Loading...&lt;/div&gt;;
+  if (state.error) return &lt;div&gt;Error: {state.error}&lt;/div&gt;;
+  if (state.user) return &lt;div&gt;Welcome {state.user.name}&lt;/div&gt;;
+  
+  return &lt;button onClick={() => login('test@example.com', 'pass')}&gt;Login&lt;/button&gt;;
+}</code></pre>
+
+<h4>Reducer with Payload</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>const initialState = {
+  todos: [],
+  filter: 'all'
+};
+
+function todoReducer(state, action) {
+  switch(action.type) {
+    case 'ADD_TODO':
+      return {
+        ...state,
+        todos: [...state.todos, {
+          id: Date.now(),
+          text: action.payload,
+          completed: false
+        }]
+      };
+    
+    case 'TOGGLE_TODO':
+      return {
+        ...state,
+        todos: state.todos.map(todo =>
+          todo.id === action.payload
+            ? { ...todo, completed: !todo.completed }
+            : todo
+        )
+      };
+    
+    case 'DELETE_TODO':
+      return {
+        ...state,
+        todos: state.todos.filter(todo => todo.id !== action.payload)
+      };
+    
+    case 'SET_FILTER':
+      return { ...state, filter: action.payload };
+    
+    default:
+      return state;
+  }
+}
+
+function TodoApp() {
+  const [state, dispatch] = useReducer(todoReducer, initialState);
+  const [input, setInput] = useState('');
+  
+  const handleAdd = () => {
+    dispatch({ type: 'ADD_TODO', payload: input });
+    setInput('');
+  };
+  
+  return (
+    &lt;&gt;
+      &lt;input value={input} onChange={(e) => setInput(e.target.value)} /&gt;
+      &lt;button onClick={handleAdd}&gt;Add&lt;/button&gt;
+      
+      &lt;ul&gt;
+        {state.todos.map(todo => (
+          &lt;li key={todo.id}&gt;
+            &lt;input
+              type="checkbox"
+              checked={todo.completed}
+              onChange={() => dispatch({ type: 'TOGGLE_TODO', payload: todo.id })}
+            /&gt;
+            {todo.text}
+            &lt;button onClick={() => dispatch({ type: 'DELETE_TODO', payload: todo.id })}&gt;
+              Delete
+            &lt;/button&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Keep reducer pure (no side effects)</li>
+  <li>Define initial state outside component</li>
+  <li>Use action types as constants</li>
+  <li>Always return new state object</li>
+  <li>Include payload for complex data</li>
+  <li>Use for complex related state</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Reducer</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Reducer</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — React</h4>
+  <ul>
+    <li>Components and props</li>
+    <li>State management and hooks</li>
+    <li>Lifecycle and effects (useEffect)</li>
+    <li>Context and providers</li>
+    <li>Performance: memoization and code-splitting</li>
+    <li>Routing and navigation</li>
+    <li>Forms and controlled components</li>
+    <li>Testing React components</li>
+    <li>State management patterns (Redux, Zustand)</li>
+    <li>Accessibility in React</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

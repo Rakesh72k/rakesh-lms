@@ -1,0 +1,216 @@
+<h3>React Performance Optimization</h3>
+
+<p>React applications can become slow as they grow. Performance optimization techniques help ensure your app remains responsive even with complex UIs and large datasets.</p>
+
+<h4>React.memo - Prevent Unnecessary Re-renders</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Without memo - rerenders even when props don't change */
+function UserCard({ user, onDelete }) {
+  console.log('UserCard rendered');
+  return (
+    &lt;div&gt;
+      &lt;p&gt;{user.name}&lt;/p&gt;
+      &lt;button onClick={() => onDelete(user.id)}&gt;Delete&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+/* With memo - only rerenders if props change */
+const MemoizedUserCard = React.memo(UserCard);
+
+/* Function reference changes every render, forcing rerender */
+function App() {
+  const [users, setUsers] = useState([...]);
+  
+  return (
+    &lt;&gt;
+      {users.map(user => (
+        &lt;MemoizedUserCard 
+          key={user.id} 
+          user={user}
+          onDelete={(id) => setUsers(users.filter(u => u.id !== id))}
+        /&gt;
+      ))}
+    &lt;/&gt;
+  );
+}</code></pre>
+
+<h4>useCallback - Memoize Functions</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>import { useCallback } from 'react';
+
+function App() {
+  const [users, setUsers] = useState([...]);
+  
+  /* Without useCallback - new function every render */
+  /*const handleDelete = (id) => {
+    setUsers(users.filter(u => u.id !== id));
+  };*/
+  
+  /* With useCallback - stable function reference */
+  const handleDelete = useCallback((id) => {
+    setUsers(prev => prev.filter(u => u.id !== id));
+  }, []);
+  
+  return (
+    &lt;&gt;
+      {users.map(user => (
+        &lt;MemoizedUserCard 
+          key={user.id} 
+          user={user}
+          onDelete={handleDelete}  /* Stable reference */
+        /&gt;
+      ))}
+    &lt;/&gt;
+  );
+}</code></pre>
+
+<h4>useMemo - Memoize Values</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>import { useMemo } from 'react';
+
+function UserList({ users, sortBy }) {
+  /* Expensive computation */
+  const sortedUsers = useMemo(() => {
+    console.log('Sorting users...');
+    return [...users].sort((a, b) => {
+      if (sortBy === 'name') {
+        return a.name.localeCompare(b.name);
+      } else if (sortBy === 'age') {
+        return a.age - b.age;
+      }
+      return 0;
+    });
+  }, [users, sortBy]);
+  
+  return (
+    &lt;ul&gt;
+      {sortedUsers.map(user => (
+        &lt;li key={user.id}&gt;{user.name} - {user.age}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+
+<h4>Code Splitting with React.lazy</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>import { lazy, Suspense } from 'react';
+
+/* Load component only when needed */
+const HeavyComponent = lazy(() => import('./HeavyComponent'));
+const AdminPanel = lazy(() => import('./AdminPanel'));
+
+function App() {
+  return (
+    &lt;Routes&gt;
+      &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+      &lt;Route 
+        path="/admin" 
+        element={
+          &lt;Suspense fallback={&lt;div&gt;Loading admin...&lt;/div&gt;}&gt;
+            &lt;AdminPanel /&gt;
+          &lt;/Suspense&gt;
+        } 
+      /&gt;
+      &lt;Route 
+        path="/heavy" 
+        element={
+          &lt;Suspense fallback={&lt;div&gt;Loading...&lt;/div&gt;}&gt;
+            &lt;HeavyComponent /&gt;
+          &lt;/Suspense&gt;
+        } 
+      /&gt;
+    &lt;/Routes&gt;
+  );
+}</code></pre>
+
+<h4>Virtual Lists for Large Data</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Install react-window */
+npm install react-window
+
+import { FixedSizeList } from 'react-window';
+
+function LargeUserList({ users }) {
+  const Row = ({ index, style }) => (
+    &lt;div style={style}&gt;
+      {users[index].name}
+    &lt;/div&gt;
+  );
+  
+  return (
+    &lt;FixedSizeList
+      height={600}
+      itemCount={users.length}
+      itemSize={35}
+      width="100%"
+    &gt;
+      {Row}
+    &lt;/FixedSizeList&gt;
+  );
+}</code></pre>
+
+<h4>Performance Best Practices</h4>
+
+<ul>
+  <li>Use React.memo for expensive components</li>
+  <li>Memoize callbacks with useCallback</li>
+  <li>Memoize computed values with useMemo</li>
+  <li>Use code splitting for large components</li>
+  <li>Implement virtual lists for huge datasets</li>
+  <li>Use Profiler to identify slow components</li>
+  <li>Avoid creating objects/functions in render</li>
+  <li>Minimize bundle size with tree shaking</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Performance</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Performance</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — React</h4>
+  <ul>
+    <li>Components and props</li>
+    <li>State management and hooks</li>
+    <li>Lifecycle and effects (useEffect)</li>
+    <li>Context and providers</li>
+    <li>Performance: memoization and code-splitting</li>
+    <li>Routing and navigation</li>
+    <li>Forms and controlled components</li>
+    <li>Testing React components</li>
+    <li>State management patterns (Redux, Zustand)</li>
+    <li>Accessibility in React</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

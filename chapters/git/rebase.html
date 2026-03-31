@@ -1,0 +1,162 @@
+<h3>Rebasing and Cherry-picking in Git</h3>
+
+<p>Rebasing and cherry-picking are advanced branching techniques. Rebasing replays commits onto a new base, while cherry-picking applies specific commits to another branch.</p>
+
+<h4>What is Rebasing?</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Before rebase */
+main: A - B - C
+feature: D - E
+
+/* After: git rebase main */
+main: A - B - C
+feature:       D' - E'
+
+/* Commits are replayed on top of main */</code></pre>
+
+<h4>Rebasing Workflow</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Create branch from old commit */
+git checkout -b feature
+git commit -m "Feature work"
+
+/* Meanwhile, main got new commits */
+git log main
+# A - B - C - D - E
+
+/* Rebase feature onto latest main */
+git rebase main
+
+/* Conflicts may occur during rebase */
+/* Edit conflicted files */
+git add .
+git rebase --continue
+
+/* If something goes wrong */
+git rebase --abort</code></pre>
+
+<h4>Rebase vs Merge</h4>
+
+<table>
+  <tr>
+    <th>Feature</th>
+    <th>Merge</th>
+    <th>Rebase</th>
+  </tr>
+  <tr>
+    <td>History</td>
+    <td>Non-linear, creates merge commit</td>
+    <td>Linear, fast-forward</td>
+  </tr>
+  <tr>
+    <td>Understanding</td>
+    <td>Easier (see branching)</td>
+    <td>Harder (rewrites history)</td>
+  </tr>
+  <tr>
+    <td>Shared branches</td>
+    <td>Safe</td>
+    <td>NEVER rebase shared branches</td>
+  </tr>
+  <tr>
+    <td>Use case</td>
+    <td>Public/shared branches</td>
+    <td>Local/personal branches</td>
+  </tr>
+</table>
+
+<h4>Cherry-picking Commits</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Apply specific commit to current branch */
+git log other-branch
+# A - B - C (special fix) - D
+
+/* Get commit hash of C: abc123 */
+git cherry-pick abc123
+
+/* Now your branch has C's changes */
+git log
+# Y - Z - C'
+
+/* Cherry-pick multiple commits */
+git cherry-pick abc123 def456 ghi789
+
+/* Cherry-pick range */
+git cherry-pick abc123..ghi789  /* abc123 to ghi789 */</code></pre>
+
+<h4>Interactive Rebase</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Reorder, squash, or edit commits */
+git rebase -i HEAD~3  /* Rebase last 3 commits */
+
+/* Opens editor with options:
+pick   abc123 First commit
+pick   def456 Second commit
+squash ghi789 Third commit
+
+Commands:
+p pick     - use commit
+r reword   - edit commit message
+s squash   - meld into previous
+f fixup    - discard message */</code></pre>
+
+<h4>Summary</h4>
+
+<ul>
+  <li>Rebasing creates cleaner linear history</li>
+  <li>Never rebase pushed commits (shared branches)</li>
+  <li>Cherry-pick for selective commits</li>
+  <li>Rebase for local cleanup before push</li>
+  <li>Use with caution and clear team guidelines</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Rebase</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Rebase</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Git</h4>
+  <ul>
+    <li>Repository basics and commits</li>
+    <li>Branching strategies</li>
+    <li>Merging vs rebasing</li>
+    <li>Resolving conflicts</li>
+    <li>Pull requests and code review</li>
+    <li>Hooks and automation</li>
+    <li>Stash and temporary changes</li>
+    <li>Submodules and subtrees</li>
+    <li>Tags and releases</li>
+    <li>Workflows and CI integration</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

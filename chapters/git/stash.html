@@ -1,0 +1,134 @@
+<h3>Stashing and Cleaning in Git</h3>
+
+<p>Workspace management is critical for Git workflows. Stashing temporarily saves work, while cleaning removes unwanted files.</p>
+
+<h4>Git Stash Workflow</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Save current changes temporarily */
+git stash
+
+/* Verify workspace is clean */
+git status
+# nothing to commit, working tree clean
+
+/* Switch branches or pull updates */
+git checkout main
+git pull origin main
+
+/* Return to your branch */
+git checkout feature
+
+/* Apply saved changes */
+git stash pop
+
+/* Or review before applying */
+git stash show
+git stash apply</code></pre>
+
+<h4>Advanced Stashing</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Stash only specific files */
+git stash push file1.js file2.js
+
+/* Stash with descriptive message */
+git stash save "In-progress: fixing login bug"
+
+/* Stash including untracked files */
+git stash -u
+
+/* Create branch from stash */
+git stash branch feature-from-stash
+
+/* Partial stash with interactive mode */
+git stash -p  /* Choose which hunks to stash */</code></pre>
+
+<h4>Git Clean</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Preview what will be deleted */
+git clean -d -n
+
+/* Remove untracked files */
+git clean -fd  /* -f: force, -d: directories */
+
+/* Don't remove ignored files */
+git clean -fd -x  /* -x: also remove ignored files */
+
+/* Remove specific files/patterns */
+git clean -fd -- "*.log"</code></pre>
+
+<h4>Workspace Management</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Check workspace status */
+git status
+git status -u  /* Show untracked files */
+
+/* Determine what's stashed */
+git stash list
+git stash show stash@{0}
+git stash diff stash@{0}
+
+/* Find lost commits */
+git reflog
+git fsck --lost-found</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Use stash for temporary work pauses</li>
+  <li>Name stashes descriptively</li>
+  <li>Apply and delete stashes regularly</li>
+  <li>Clean workspace before major operations</li>
+  <li>Review files before cleaning</li>
+  <li>Keep workspace organized</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Stash</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Stash</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Git</h4>
+  <ul>
+    <li>Repository basics and commits</li>
+    <li>Branching strategies</li>
+    <li>Merging vs rebasing</li>
+    <li>Resolving conflicts</li>
+    <li>Pull requests and code review</li>
+    <li>Hooks and automation</li>
+    <li>Stash and temporary changes</li>
+    <li>Submodules and subtrees</li>
+    <li>Tags and releases</li>
+    <li>Workflows and CI integration</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

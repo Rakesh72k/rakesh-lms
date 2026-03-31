@@ -1,0 +1,157 @@
+<h3>CSS Variables</h3>
+<p>CSS Variables (Custom Properties) allow you to define reusable values, making your stylesheets more maintainable and flexible.</p>
+
+<h4>Defining Variables</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>:root {
+  --primary-color: #0066cc;
+  --secondary-color: #ff6b35;
+  --spacing-unit: 8px;
+  --border-radius: 6px;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Local scope */
+.button {
+  --padding: 12px;
+}</code></pre>
+
+<h4>Using Variables</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>body {
+  background-color: var(--primary-color);
+}
+
+h1 {
+  color: var(--primary-color);
+  margin: calc(var(--spacing-unit) * 2);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+
+button {
+  background-color: var(--secondary-color);
+  padding: var(--padding);
+}</code></pre>
+
+<h4>Fallback Values</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Use fallback if variable doesn't exist */
+h1 {
+  color: var(--primary-color, blue);
+  /* Uses blue if --primary-color is not defined */
+}</code></pre>
+
+<h4>Dynamic Variables with JavaScript</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* CSS */
+:root {
+  --text-color: #000;
+  --bg-color: #fff;
+}
+
+/* JavaScript */
+document.documentElement.style.setProperty('--text-color', '#fff');
+document.documentElement.style.setProperty('--bg-color', '#000');</code></pre>
+
+<h4>Theme Example</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>:root {
+  --primary: #0066cc;
+  --text: #1a1a1a;
+  --bg: #ffffff;
+}
+
+html.dark-mode {
+  --primary: #0099ff;
+  --text: #ecf0f1;
+  --bg: #1a1a2e;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: var(--primary);
+}</code></pre>
+
+<h4>Advanced Features</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Calc with variables */
+.container {
+  width: calc(100% - var(--spacing-unit) * 2);
+  padding: calc(var(--spacing-unit) * 3);
+}
+
+/* Media query variables */
+@media (max-width: 768px) {
+  :root {
+    --padding: 10px;
+    --font-size: 14px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --padding: 20px;
+    --font-size: 18px;
+  }
+}</code></pre>
+
+<p>CSS Variables make your stylesheets DRY and easier to maintain!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Variables</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Variables</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Css</h4>
+  <ul>
+    <li>Selectors and combinators</li>
+    <li>Box model (content, padding, border, margin)</li>
+    <li>Specificity and the cascade</li>
+    <li>Layout systems: Flexbox and Grid</li>
+    <li>Responsive design and media queries</li>
+    <li>Typography, colors, and design tokens</li>
+    <li>Custom properties (CSS variables)</li>
+    <li>Transitions, animations and performance</li>
+    <li>Accessibility and contrast</li>
+    <li>Best practices and architecture</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

@@ -1,0 +1,430 @@
+<h3>Variables and Data Types</h3>
+<p>Variables are containers for storing values. Understanding variables and data types is fundamental to JavaScript - they're the foundation of every program you'll write.</p>
+
+<h4>What is a Variable?</h4>
+
+<p>A variable is a named container that holds a value:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Declaring a variable */
+let age = 25;
+
+/* Breaking it down: */
+let       /* keyword: create a variable */
+age       /* name: how you reference it */
+=         /* assignment operator */
+25;       /* value: what it stores */</code></pre>
+
+<h4>Declaring Variables: let, const, and var</h4>
+
+<h5>let (Modern, Recommended)</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* let creates a variable with block scope */
+let name = 'John';
+name = 'Jane';  /* Can be reassigned */
+
+if (true) {
+  let local = 'Inside if block';
+  console.log(local);  /* Works */
+}
+
+console.log(local);  /* ReferenceError - doesn't exist here */
+
+/* Good for: Most variable declarations */</code></pre>
+
+<h5>const (Even Better)</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* const creates a variable that cannot be reassigned */
+const PI = 3.14159;
+PI = 3.14;  /* TypeError - cannot reassign */
+
+/* But objects/arrays can be modified */
+const person = { name: 'John' };
+person.name = 'Jane';  /* This works! */
+person = {};  /* This doesn't work */
+
+/* Good for: Values that shouldn't change */
+/* Modern JavaScript prefers const by default */</code></pre>
+
+<h5>var (Legacy, Avoid)</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* var has function scope (problematic) */
+var oldStyle = 'Avoid using this';
+
+if (true) {
+  var x = 10;
+}
+
+console.log(x);  /* Works - var leaks to outer scope */
+
+/* Problems with var: */
+/* - Function scope instead of block scope */
+/* - Can be redeclared */
+/* - Hoisting confusion */
+/* - Don't use in modern code! */</code></pre>
+
+<h5>Best Practice</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Use const by default */
+const maxUsers = 100;
+
+/* Use let if you need to reassign */
+let counter = 0;
+counter++;
+
+/* Never use var in modern code */</code></pre>
+
+<h4>Scope</h4>
+
+<p>Scope determines where a variable is accessible:</p>
+
+<h5>Global Scope</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Accessible everywhere */
+let globalVar = 'I am global';
+
+function myFunction() {
+  console.log(globalVar);  /* Works! */
+}
+
+myFunction();  /* Prints: I am global */</code></pre>
+
+<h5>Block Scope</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Only accessible within the block */
+{
+  let blockVar = 'Inside block';
+  console.log(blockVar);  /* Works */
+}
+
+console.log(blockVar);  /* Error! Not accessible */
+
+/* if/for/while create blocks */
+if (true) {
+  let ifVar = 'Inside if';
+}</code></pre>
+
+<h5>Function Scope</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>function myFunction() {
+  let functionVar = 'Inside function';
+  console.log(functionVar);  /* Works */
+}
+
+myFunction();
+console.log(functionVar);  /* Error! */</code></pre>
+
+<h4>Data Types</h4>
+
+<p>JavaScript has 8 primitive types:</p>
+
+<h5>1. String</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let single = 'Hello';
+let double = "World";
+let backtick = `Template literal`;
+
+/* Concatenation */
+let message = 'Hello' + ' ' + 'World';  /* Old way */
+let modern = `Hello ${name}`;  /* Modern way */</code></pre>
+
+<h5>2. Number</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let integer = 42;
+let decimal = 3.14;
+let negative = -10;
+let veryLarge = 1e10;  /* Scientific notation */
+let infinity = Infinity;
+let notANumber = NaN;  /* Not a Number (still type "number"!) */
+
+/* Operations */
+let sum = 10 + 5;
+let product = 10 * 5;
+let remainder = 10 % 3;
+let power = 2 ** 8;</code></pre>
+
+<h5>3. Boolean</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let isActive = true;
+let hasPermission = false;
+
+/* Used in conditions */
+if (isActive) {
+  console.log('User is active');
+}</code></pre>
+
+<h5>4. Null</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let empty = null;  /* Explicitly no value */
+
+/* Use for: No value intentionally set */
+let user = null;  /* No user yet */</code></pre>
+
+<h5>5. Undefined</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let notSet;  /* Declared but not assigned */
+console.log(notSet);  /* undefined */
+
+/* Return value if no return statement */
+function noReturn() { }
+let result = noReturn();  /* undefined */</code></pre>
+
+<h5>6. Object</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let person = {
+  name: 'John',
+  age: 25,
+  email: 'john@example.com'
+};
+
+/* Access properties */
+console.log(person.name);  /* 'John' */
+console.log(person['age']);  /* 25 */
+
+/* Modify properties */
+person.age = 26;
+person.city = 'New York';  /* Add new property */</code></pre>
+
+<h5>7. Array</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let fruits = ['apple', 'banana', 'orange'];
+
+/* Access elements */
+console.log(fruits[0]);  /* 'apple' */
+console.log(fruits.length);  /* 3 */
+
+/* Modify elements */
+fruits[0] = 'mango';
+
+/* Methods */
+fruits.push('grape');  /* Add to end */
+fruits.pop();  /* Remove from end */
+fruits[1];  /* Access by index */</code></pre>
+
+<h5>8. Symbol</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let id = Symbol('unique');
+let id2 = Symbol('unique');
+
+console.log(id === id2);  /* false - each symbol is unique */
+
+/* Use for: Unique identifiers */</code></pre>
+
+<h4>Type Checking with typeof</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>typeof 42;          /* "number" */
+typeof 'hello';     /* "string" */
+typeof true;        /* "boolean" */
+typeof {};          /* "object" */
+typeof [];          /* "object" (quirk!) */
+typeof undefined;   /* "undefined" */
+typeof null;        /* "object" (another quirk!) */
+typeof Symbol();    /* "symbol" */
+
+/* For arrays, use Array.isArray() */
+Array.isArray([]);  /* true */
+Array.isArray({});  /* false */</code></pre>
+
+<h4>Type Conversion</h4>
+
+<h5>String to Number</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>Number('42');          /* 42 */
+Number('3.14');        /* 3.14 */
+parseInt('42px');      /* 42 (stops at non-digit) */
+parseFloat('3.14');    /* 3.14 */
+
+Number('hello');       /* NaN */</code></pre>
+
+<h5>Number to String</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>String(42);            /* '42' */
+(42).toString();       /* '42' */
+(42).toString(16);     /* '2a' - hexadecimal */</code></pre>
+
+<h5>To Boolean</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>Boolean(1);            /* true */
+Boolean(0);            /* false */
+Boolean('');           /* false (empty string) */
+Boolean('text');       /* true (non-empty string) */
+Boolean(null);         /* false */
+Boolean(undefined);    /* false */
+Boolean([]);           /* true (arrays are truthy!) */
+Boolean({});           /* true (objects are truthy!) */</code></pre>
+
+<h4>Truthy and Falsy Values</h4>
+
+<p>In JavaScript, every value can be evaluated as true or false:</p>
+
+<h5>Falsy Values (5 total)</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>false;
+0;
+'';       /* Empty string */
+null;
+undefined;
+
+/* Everything else is truthy */</code></pre>
+
+<h5>Truthy Values</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>'hello';  /* Any non-empty string */
+42;       /* Any number except 0 */
+true;
+[];       /* Arrays are truthy */
+{};       /* Objects are truthy */</code></pre>
+
+<h5>Practical Use</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Instead of: if (x === true) { } */
+if (x) { }  /* If x is truthy */
+
+/* Instead of: if (x === false) { } */
+if (!x) { }  /* If x is falsy */
+
+/* Check if string is empty */
+if (name) { }  /* name exists and is not empty */
+
+/* Check if array has items */
+if (items.length > 0) { }  /* or */
+if (items.length) { }  /* truthy if not empty */</code></pre>
+
+<h4>Template Literals</h4>
+
+<p>Modern way to create strings with interpolation:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let name = 'Alice';
+let age = 30;
+
+/* Old way (concatenation) */
+let old = 'My name is ' + name + ' and I am ' + age + ' years old.';
+
+/* New way (template literals) */
+let modern = `My name is ${name} and I am ${age} years old.`;
+
+/* Expressions inside ${ } */
+let result = `Sum: ${10 + 5}`;  /* "Sum: 15" */
+
+/* Multi-line strings */
+let html = `
+  &lt;div&gt;
+    &lt;h1&gt;${name}&lt;/h1&gt;
+    &lt;p&gt;Age: ${age}&lt;/p&gt;
+  &lt;/div&gt;
+`;
+
+/* Much easier to read and maintain! */</code></pre>
+
+<h4>Variable Naming Conventions</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Good - descriptive, camelCase */
+let userName = 'John';
+let isActive = true;
+let maxRetries = 3;
+
+/* Bad - unclear */
+let x = 'John';  /* What is x? */
+let data = true;  /* What kind of data? */
+let n = 3;  /* What is n? */
+
+/* Constants - ALL_CAPS_SNAKE_CASE */
+const MAX_USERS = 100;
+const API_BASE_URL = 'https://api.example.com';
+const DEFAULT_TIMEOUT = 5000;</code></pre>
+
+<h4>Common Variable Patterns</h4>
+
+<table>
+  <tr>
+    <th>Pattern</th>
+    <th>Example</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>Counters</td>
+    <td>let count = 0; count++;</td>
+    <td>Track occurrences</td>
+  </tr>
+  <tr>
+    <td>Flags</td>
+    <td>let isValid = true;</td>
+    <td>Boolean states</td>
+  </tr>
+  <tr>
+    <td>Accumulator</td>
+    <td>let total = 0; total += item;</td>
+    <td>Sum values</td>
+  </tr>
+  <tr>
+    <td>Configuration</td>
+    <td>const config = {...};</td>
+    <td>Settings object</td>
+  </tr>
+</table>
+
+<h4>Hoisting (Important Concept)</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* let and const don't hoist (dead zone) */
+console.log(x);  /* ReferenceError */
+let x = 10;
+
+/* var hoists (dangerous!) */
+console.log(y);  /* undefined (not an error!) */
+var y = 10;
+
+/* This is why you should use let/const */</code></pre>
+
+<p>Variables and data types are the foundation of JavaScript. Master these concepts, and everything else becomes easier!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Variables</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Variables</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Javascript</h4>
+  <ul>
+    <li>Variables, types and basic operators</li>
+    <li>Control flow: conditionals and loops</li>
+    <li>Functions and scope</li>
+    <li>Objects and arrays</li>
+    <li>DOM manipulation and events</li>
+    <li>Asynchronous JS: callbacks, promises, async/await</li>
+    <li>Fetch/API calls and JSON</li>
+    <li>Error handling and debugging</li>
+    <li>Modules and bundling basics</li>
+    <li>Performance and memory considerations</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

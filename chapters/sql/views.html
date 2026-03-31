@@ -1,0 +1,185 @@
+<h3>Views and Stored Procedures in SQL</h3>
+
+<p>Views and stored procedures are advanced SQL features that help organize code, improve security, and simplify database operations. A view is like a "saved query" that acts like a virtual table. A stored procedure is like a "function" that the database can execute.</p>
+
+<h4>What is a View?</h4>
+
+<p>A view is a saved SELECT query that behaves like a table. Instead of writing the same complex query repeatedly, you create a view once and use it like a regular table.</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Complex query - written many times */
+SELECT u.id, u.name, u.email, COUNT(o.id) as order_count
+FROM users u
+LEFT JOIN orders o ON u.id = o.user_id
+GROUP BY u.id, u.name, u.email;
+
+/* Create view instead */
+CREATE VIEW user_order_summary AS
+SELECT u.id, u.name, u.email, COUNT(o.id) as order_count
+FROM users u
+LEFT JOIN orders o ON u.id = o.user_id
+GROUP BY u.id, u.name, u.email;
+
+/* Now use it like a table */
+SELECT * FROM user_order_summary;
+SELECT * FROM user_order_summary WHERE order_count > 5;</code></pre>
+
+<h4>Types of Views</h4>
+
+<table>
+  <tr>
+    <th>View Type</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>Simple View</td>
+    <td>Built from single table, can INSERT/UPDATE/DELETE</td>
+  </tr>
+  <tr>
+    <td>Complex View</td>
+    <td>Multiple tables/joins, read-only usually</td>
+  </tr>
+  <tr>
+    <td>Materialized View</td>
+    <td>Stores results physically for performance</td>
+  </tr>
+</table>
+
+<h4>What is a Stored Procedure?</h4>
+
+<p>A stored procedure is pre-written SQL code that the database executes. It's like a function in other programming languages.</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Create stored procedure */
+CREATE PROCEDURE GenerateMonthlyReport()
+BEGIN
+  INSERT INTO monthly_reports
+  SELECT
+    DATE_TRUNC('month', order_date) as month,
+    SUM(total) as revenue,
+    COUNT(DISTINCT user_id) as customers
+  FROM orders
+  GROUP BY DATE_TRUNC('month', order_date);
+END;
+
+/* Execute procedure */
+CALL GenerateMonthlyReport();</code></pre>
+
+<h4>Stored Procedures with Parameters</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Procedure that takes parameters */
+CREATE PROCEDURE GetUserOrders(
+  IN user_id INT,
+  IN year_filter INT
+)
+BEGIN
+  SELECT 
+    order_id, 
+    order_date, 
+    total
+  FROM orders
+  WHERE user_id = user_id
+    AND YEAR(order_date) = year_filter
+  ORDER BY order_date DESC;
+END;
+
+/* Call with parameters */
+CALL GetUserOrders(5, 2024);</code></pre>
+
+<h4>Advantages of Views &amp; Procedures</h4>
+
+<ul>
+  <li><strong>Simplify complex queries:</strong> Reuse without rewriting</li>
+  <li><strong>Security:</strong> Hide sensitive columns by showing only what users need</li>
+  <li><strong>Maintenance:</strong> Update logic once, used everywhere</li>
+  <li><strong>Performance:</strong> Stored procedures run server-side (no data transfer)</li>
+  <li><strong>Consistency:</strong> Business logic enforced at database level</li>
+</ul>
+
+<h4>View vs Stored Procedure</h4>
+
+<table>
+  <tr>
+    <th>Feature</th>
+    <th>View</th>
+    <th>Stored Procedure</th>
+  </tr>
+  <tr>
+    <td>Purpose</td>
+    <td>Reusable query, virtual table</td>
+    <td>Reusable code, business logic</td>
+  </tr>
+  <tr>
+    <td>SELECT/INSERT</td>
+    <td>Yes, like a table</td>
+    <td>Can do anything</td>
+  </tr>
+  <tr>
+    <td>Returns</td>
+    <td>Result set</td>
+    <td>Result set or values</td>
+  </tr>
+  <tr>
+    <td>Parameters</td>
+    <td>No parameters</td>
+    <td>Yes, can have many</td>
+  </tr>
+</table>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Use views to simplify complex queries</li>
+  <li>Use procedures for business logic and data modifications</li>
+  <li>Keep procedures focused and single-purpose</li>
+  <li>Document what views and procedures do</li>
+  <li>Limit who has permission to modify them</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Views</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Views</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Sql</h4>
+  <ul>
+    <li>Normalization and schema design</li>
+    <li>Joins and relational queries</li>
+    <li>Indexes and performance</li>
+    <li>Transactions and isolation levels</li>
+    <li>Aggregation and GROUP BY</li>
+    <li>CTEs and subqueries</li>
+    <li>Query optimization and EXPLAIN</li>
+    <li>Constraints and data integrity</li>
+    <li>Views and materialized views</li>
+    <li>Window functions and analytics</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

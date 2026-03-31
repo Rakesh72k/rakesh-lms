@@ -1,0 +1,575 @@
+<h3>SQL Basics: The Comprehensive Guide to Data Manipulation</h3>
+<p>This chapter covers the fundamental SQL operations that form the backbone of data work. Understanding SELECT, WHERE, ORDER BY, and data manipulation deeply will enable you to handle 90% of real-world database tasks. These aren't just simple commands—they're powerful tools for extracting exactly what you need from massive datasets.</p>
+
+<h4>SELECT: Retrieving Data (Deep Understanding)</h4>
+
+<p><strong>What SELECT Does:</strong> SELECT is how you ask the database "Show me data". It's the most commonly used SQL command and the entry point to data discovery.</p>
+
+<p><strong>Basic Syntax & Step-by-Step Execution:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Simple SELECT - get all columns from a table */
+SELECT * FROM users;
+
+/* How the database processes this:
+   1. Find the table called "users"
+   2. Get all columns (*) 
+   3. Get all rows
+   4. Return the results
+   
+   Result might be:
+   ID | Name      | Email            | Age
+   ---|-----------|-----------------|-----
+   1  | Alice     | alice@example.co | 28
+   2  | Bob       | bob@example.com  | 35
+   3  | Charlie   | charlie@ex.com   | 22
+*/
+
+/* Select specific columns - more efficient */
+SELECT name, email FROM users;
+
+/* Result (only these 2 columns):
+   Name    | Email
+   --------|------------------
+   Alice   | alice@example.com
+   Bob     | bob@example.com
+   Charlie | charlie@ex.com
+*/
+
+/* Select with aliases - rename columns in output */
+SELECT 
+  name AS customer_name,
+  email AS contact_email,
+  age AS customer_age
+FROM users;
+
+/* Result shows column names as you specified:
+   customer_name | contact_email        | customer_age
+   --------------|----------------------|------------
+   Alice         | alice@example.com    | 28
+   Bob           | bob@example.com      | 35
+*/</code></pre>
+
+<p><strong>Why This Matters:</strong> Selecting specific columns instead of * is more efficient, especially on tables with many columns. The database has to read and transfer less data.</p>
+
+<h4>WHERE: Filtering Data (The Real Power)</h4>
+
+<p><strong>Why WHERE is Critical:</strong> SELECT * would return millions of rows. WHERE lets you ask specific questions: "Show me only the active users", "Show me orders over $100", "Show me products sold last week".</p>
+
+<p><strong>Basic Filtering:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Exact match */
+SELECT * FROM users WHERE age = 28;
+
+/* Result: Only Alice (age = 28)
+   ID | Name  | Email           | Age
+   ---|-------|-----------------|-----
+   1  | Alice | alice@ex.com    | 28
+*/
+
+/* Not equal */
+SELECT * FROM users WHERE status != 'inactive';
+
+/* Comparison operators */
+SELECT * FROM products WHERE price > 100;      /* More than $100 */
+SELECT * FROM products WHERE price >= 100;     /* $100 or more */
+SELECT * FROM products WHERE price < 50;       /* Less than $50 */
+SELECT * FROM products WHERE price <= 50;      /* $50 or less */
+
+/* Text comparison */
+SELECT * FROM users WHERE name = 'Alice';
+SELECT * FROM users WHERE email = 'bob@example.com';</code></pre>
+
+<p><strong>Combining Conditions: AND & OR</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* AND: Both conditions must be true */
+SELECT * FROM users 
+WHERE age > 25 AND status = 'active';
+
+/* Result: People over 25 who are ALSO active
+   This is restrictive - fewer rows returned
+*/
+
+/* OR: At least one condition must be true */
+SELECT * FROM users 
+WHERE name = 'Alice' OR name = 'Bob';
+
+/* Result: Either Alice OR Bob (or both)
+   This is permissive - more rows returned
+*/
+
+/* Combining AND & OR */
+SELECT * FROM orders
+WHERE (status = 'pending' OR status = 'processing')
+  AND total > 100;
+
+/* Result: Orders that are either pending OR processing,
+   AND have a total over $100
+   
+   Parentheses matter for grouping logic!
+*/
+
+/* NOT: Reverse a condition */
+SELECT * FROM users WHERE NOT status = 'inactive';
+/* Equivalent to: WHERE status != 'inactive' */</code></pre>
+
+<h4>Comparison Operators Reference Table</h4>
+
+<table>
+  <tr>
+    <th>Operator</th>
+    <th>Meaning</th>
+    <th>Example</th>
+    <th>Explanation</th>
+  </tr>
+  <tr>
+    <td>=</td>
+    <td>Equals</td>
+    <td>WHERE status = 'active'</td>
+    <td>Find rows where status is exactly "active"</td>
+  </tr>
+  <tr>
+    <td>!=  or  &lt;&gt;</td>
+    <td>Not equal</td>
+    <td>WHERE age != 18</td>
+    <td>Find rows where age is NOT 18 (anything except 18)</td>
+  </tr>
+  <tr>
+    <td>&gt;</td>
+    <td>Greater than</td>
+    <td>WHERE price > 100</td>
+    <td>Find prices strictly greater than 100 (101, 102, ...)</td>
+  </tr>
+  <tr>
+    <td>&gt;=</td>
+    <td>Greater than or equal</td>
+    <td>WHERE score >= 80</td>
+    <td>Find scores 80 or higher (includes 80)</td>
+  </tr>
+  <tr>
+    <td>&lt;</td>
+    <td>Less than</td>
+    <td>WHERE quantity < 10</td>
+    <td>Find quantities strictly less than 10 (1-9)</td>
+  </tr>
+  <tr>
+    <td>&lt;=</td>
+    <td>Less than or equal</td>
+    <td>WHERE age <= 21</td>
+    <td>Find ages 21 or younger (includes 21)</td>
+  </tr>
+  <tr>
+    <td>IN</td>
+    <td>Match any value in a list</td>
+    <td>WHERE status IN ('active', 'pending')</td>
+    <td>Find rows where status is active OR pending</td>
+  </tr>
+  <tr>
+    <td>BETWEEN</td>
+    <td>Within a range</td>
+    <td>WHERE age BETWEEN 18 AND 65</td>
+    <td>Find ages 18 through 65 (inclusive)</td>
+  </tr>
+</table>
+
+<h4>Sorting Results: ORDER BY</h4>
+
+<p><strong>Default vs Sorted Results:</strong> Without ORDER BY, results come in random order (actually, they come in physical storage order, which looks random). ORDER BY lets you control the sequence.</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Sort by one column, ascending (default) */
+SELECT * FROM users ORDER BY age;
+
+/* Result: Users sorted youngest to oldest
+   ID | Name    | Age
+   ---|---------|-----
+   3  | Charlie | 22
+   1  | Alice   | 28
+   2  | Bob     | 35
+*/
+
+/* Descending order: oldest to youngest */
+SELECT * FROM users ORDER BY age DESC;
+
+/* Result:
+   ID | Name    | Age
+   ---|---------|-----
+   2  | Bob     | 35
+   1  | Alice   | 28
+   3  | Charlie | 22
+*/
+
+/* Sort by multiple columns */
+SELECT * FROM orders
+ORDER BY customer_id ASC, order_date DESC;
+
+/* Result: Grouped by customer, within each group sorted by date newest first
+   This is useful for seeing each customer's recent orders together
+*/</code></pre>
+
+<h4>Limiting Results: LIMIT & OFFSET</h4>
+
+<p><strong>Why LIMIT Matters:</strong> When you have a million rows, you don't want to return all of them. LIMIT tells the database "give me just X rows".</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Get only the first 10 rows */
+SELECT * FROM users LIMIT 10;
+
+/* Result: First 10 users only */
+
+/* Get rows 11-20 (skip first 10, take next 10) */
+SELECT * FROM users LIMIT 10 OFFSET 10;
+
+/* Common use: Pagination */
+/* Page 1: LIMIT 20 OFFSET 0   (rows 1-20) */
+/* Page 2: LIMIT 20 OFFSET 20  (rows 21-40) */
+/* Page 3: LIMIT 20 OFFSET 40  (rows 41-60) */
+
+/* Find the 5 most expensive products */
+SELECT * FROM products
+ORDER BY price DESC
+LIMIT 5;</code></pre>
+
+<h4>INSERT: Adding New Data</h4>
+
+<p><strong>Understanding INSERT:</strong> INSERT adds brand new rows to a table. You specify which table, which columns, and what values to insert.</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Insert a single row - specify all columns */
+INSERT INTO users (id, name, email, age, status)
+VALUES (4, 'Diana', 'diana@example.com', 31, 'active');
+
+/* Result: New row added to users table
+   ID | Name  | Email              | Age | Status
+   ---|-------|------------------|-----|--------
+   1  | Alice | alice@example.com | 28  | active
+   2  | Bob   | bob@example.com   | 35  | active
+   3  | Charlie | charlie@ex.com  | 22  | inactive
+   4  | Diana | diana@example.com | 31  | active
+*/
+
+/* Insert without specifying ID (if it auto-increments) */
+INSERT INTO users (name, email, age, status)
+VALUES ('Eve', 'eve@example.com', 26, 'active');
+
+/* Database auto-generates ID (5 in this case) */
+
+/* Insert multiple rows efficiently */
+INSERT INTO users (name, email, age, status) VALUES
+('Frank', 'frank@example.com', 40, 'active'),
+('Grace', 'grace@example.com', 29, 'inactive'),
+('Henry', 'henry@example.com', 33, 'active');
+
+/* All three inserted in one statement - faster than three separate inserts */</code></pre>
+
+<h4>UPDATE: Modifying Existing Data</h4>
+
+<p><strong>Understanding UPDATE:</strong> UPDATE changes existing rows. You specify what columns to change, what new values to set, and which rows to affect (using WHERE).</p>
+
+<p><strong>CRITICAL WARNING:</strong> Always use WHERE with UPDATE. Without WHERE, you update ALL rows!</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* ⚠️ UPDATE ALL ROWS - DANGEROUS! */
+UPDATE users SET age = 25;  /* Every user now age 25! Oops! */
+
+/* ✅ Update specific row */
+UPDATE users SET age = 26 WHERE id = 1;
+
+/* Result: Only Alice's age updated to 26
+   ID | Name  | Email           | Age
+   ---|-------|-----------------|-----
+   1  | Alice | alice@ex.com    | 26  (was 28)
+   2  | Bob   | bob@example.com | 35
+*/
+
+/* Update multiple columns */
+UPDATE users 
+SET age = 30, status = 'inactive'
+WHERE name = 'Bob';
+
+/* Result: Bob is now 30 and inactive */
+
+/* Update based on calculation */
+UPDATE products SET price = price * 1.1
+WHERE category = 'electronics';
+
+/* Result: All electronics 10% more expensive */
+
+/* Beware: This updates multiple rows! */
+UPDATE users SET last_login = NOW()
+WHERE age > 18;
+
+/* Result: Every user over 18 gets their last_login updated
+   Check how many rows were affected before confirming!
+*/</code></pre>
+
+<h4>DELETE: Removing Data</h4>
+
+<p><strong>Understanding DELETE:</strong> DELETE removes rows from a table. Like UPDATE, always use WHERE or you delete everything!</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* ⚠️ DELETE ALL ROWS - CATASTROPHIC! */
+DELETE FROM users;  /* Database is now empty! *cries in corner* */
+
+/* ✅ Delete specific row */
+DELETE FROM users WHERE id = 5;
+
+/* Result: User with id 5 is gone */
+
+/* Delete with condition */
+DELETE FROM users WHERE status = 'inactive';
+
+/* Result: All inactive users deleted */
+
+/* Double-check before deleting: */
+SELECT * FROM users WHERE age < 18;
+/* Verify this is what you want to delete */
+
+DELETE FROM users WHERE age < 18;
+/* Then proceed */</code></pre>
+
+<p><strong>Better Than Delete: Soft Deletes</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Bad habit: Delete old data */
+DELETE FROM orders WHERE created_date < '2020-01-01';
+/* Now you can't report on old orders! */
+
+/* Better approach: Soft delete - mark as deleted, don't actually delete */
+ALTER TABLE orders ADD COLUMN is_deleted BOOLEAN DEFAULT FALSE;
+
+/* "Delete" by marking */
+UPDATE orders SET is_deleted = TRUE 
+WHERE created_date < '2020-01-01';
+
+/* Query excludes soft-deleted items */
+SELECT * FROM orders WHERE is_deleted = FALSE;
+
+/* But the data still exists if you need it for analytics/audit! */</code></pre>
+
+<h4>DISTINCT: Removing Duplicates</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* What if you want to see all unique cities your users are from? */
+SELECT city FROM users;
+/* Might return: New York, Los Angeles, New York, Chicago, New York, LA, etc. */
+/* Lots of duplicates! */
+
+/* DISTINCT removes duplicates */
+SELECT DISTINCT city FROM users;
+/* Result:
+   city
+   --------
+   New York
+   Los Angeles
+   Chicago
+*/
+
+/* DISTINCT with multiple columns */
+SELECT DISTINCT country, city FROM users;
+/* Result: Unique combinations of country + city */</code></pre>
+
+<h4>LIKE: Pattern Matching in Text</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Find all emails ending in @gmail.com */
+SELECT * FROM users WHERE email LIKE '%@gmail.com';
+
+/* % = match any characters before @gmail.com */
+/* Result: gmail.com addresses only */
+
+/* Find names starting with 'A' */
+SELECT * FROM users WHERE name LIKE 'A%';
+
+/* % = match anything after the 'A' */
+/* Result: Alice, Amy, Arthur, etc. */
+
+/* Find any email with 'test' in it */
+SELECT * FROM users WHERE email LIKE '%test%';
+
+/* % on both sides = match anywhere */
+
+/* _ = exactly one character */
+SELECT * FROM users WHERE phone LIKE '555-1_-4789';
+/* Matches 555-15-4789, 555-10-4789, etc. */</code></pre>
+
+<h4>Data Types: Understanding What You're Storing</h4>
+
+<table>
+  <tr>
+    <th>Type</th>
+    <th>What It Stores</th>
+    <th>Example</th>
+    <th>Notes</th>
+  </tr>
+  <tr>
+    <td>INT</td>
+    <td>Whole numbers</td>
+    <td>42, -100, 0</td>
+    <td>Use for counts, ages, IDs</td>
+  </tr>
+  <tr>
+    <td>FLOAT/DECIMAL</td>
+    <td>Decimal numbers</td>
+    <td>3.14, 99.99, -0.5</td>
+    <td>DECIMAL for money (more precise), FLOAT for general numbers</td>
+  </tr>
+  <tr>
+    <td>VARCHAR</td>
+    <td>Text (variable length)</td>
+    <td>'Alice', 'hello world'</td>
+    <td>VARCHAR(50) = max 50 characters</td>
+  </tr>
+  <tr>
+    <td>TEXT</td>
+    <td>Long text</td>
+    <td>Full articles, descriptions</td>
+    <td>Unlimited length (or very large limit)</td>
+  </tr>
+  <tr>
+    <td>DATE</td>
+    <td>Calendar dates</td>
+    <td>2024-03-15</td>
+    <td>Just the date, no time</td>
+  </tr>
+  <tr>
+    <td>DATETIME</td>
+    <td>Date and time</td>
+    <td>2024-03-15 14:30:00</td>
+    <td>When you need precise timestamps</td>
+  </tr>
+  <tr>
+    <td>BOOLEAN</td>
+    <td>True/False</td>
+    <td>TRUE or FALSE</td>
+    <td>Use for flags: is_active, is_deleted, etc.</td>
+  </tr>
+</table>
+
+<h4>NULL Handling: The Special Value</h4>
+
+<p><strong>What is NULL?</strong> NULL means "no value" or "unknown value". It's different from empty string, zero, or false.</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* NULL in practice */
+SELECT * FROM users;
+
+/* If some users haven't filled in their phone number: */
+ID | Name  | Phone     
+---|-------|----------
+1  | Alice | 555-1234  
+2  | Bob   | NULL      (no phone entered)
+3  | Charlie | 555-5678  
+
+/* Find users who provided a phone */
+SELECT * FROM users WHERE phone IS NOT NULL;
+
+/* Result: Alice and Charlie (Bob excluded) */
+
+/* Find users who didn't provide a phone */
+SELECT * FROM users WHERE phone IS NULL;
+
+/* Result: Bob only */
+
+/* NULL in comparison behaves differently than you might expect */
+WHERE phone = NULL  /* This DOESN'T work! Always false! */
+WHERE phone IS NULL /* This is the correct way */
+
+/* COALESCE: Replace NULL with a default value */
+SELECT name, COALESCE(phone, 'Not provided') as contact
+FROM users;
+
+/* Result:
+   Name    | contact
+   --------|------------------
+   Alice   | 555-1234
+   Bob     | Not provided
+   Charlie | 555-5678
+*/</code></pre>
+
+<h4>Best Practices & Common Mistakes</h4>
+
+<table>
+  <tr>
+    <th>Best Practice ✅</th>
+    <th>Mistake ❌</th>
+  </tr>
+  <tr>
+    <td>Always use WHERE before UPDATE/DELETE</td>
+    <td>UPDATE table SET value = 5 (updates EVERYTHING!)</td>
+  </tr>
+  <tr>
+    <td>Test with SELECT before UPDATE/DELETE</td>
+    <td>Run UPDATE without first checking what rows match</td>
+  </tr>
+  <tr>
+    <td>Use specific column names: SELECT name, email</td>
+    <td>SELECT * from huge tables (transfers unnecessary data)</td>
+  </tr>
+  <tr>
+    <td>Use LIMIT when exploring unknown data</td>
+    <td>SELECT * from million-row table (entire database hangs)</td>
+  </tr>
+  <tr>
+    <td>Use IS NULL / IS NOT NULL for nulls</td>
+    <td>WHERE column = NULL (never matches)</td>
+  </tr>
+  <tr>
+    <td>Use soft deletes (mark deleted=TRUE)</td>
+    <td>Actually DELETE rows (can't recover, can't report history)</td>
+  </tr>
+  <tr>
+    <td>Use DECIMAL for money</td>
+    <td>Use FLOAT for money (floating point errors)</td>
+  </tr>
+</table>
+
+<p><strong>These fundamentals are foundational to everything in SQL.</strong> Master SELECT, WHERE, ORDER BY, LIMIT, and basic INSERT/UPDATE/DELETE, and you can handle 90% of real database work. All advanced features build on these concepts.</p>
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Basics Expanded</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Basics Expanded</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Sql</h4>
+  <ul>
+    <li>Normalization and schema design</li>
+    <li>Joins and relational queries</li>
+    <li>Indexes and performance</li>
+    <li>Transactions and isolation levels</li>
+    <li>Aggregation and GROUP BY</li>
+    <li>CTEs and subqueries</li>
+    <li>Query optimization and EXPLAIN</li>
+    <li>Constraints and data integrity</li>
+    <li>Views and materialized views</li>
+    <li>Window functions and analytics</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

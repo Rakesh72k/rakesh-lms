@@ -1,0 +1,248 @@
+<h3>Streams and Buffers in Node.js</h3>
+
+<p>Streams allow you to process data in chunks rather than loading everything into memory at once. Buffers represent fixed-size chunks of raw binary data. Together, they enable efficient handling of large files, network communication, and data processing.</p>
+
+<h4>What are Buffers?</h4>
+
+<p>A buffer is a fixed-size chunk of bytes in memory. Think of it as a container for raw binary data:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Create buffer */
+const buf1 = Buffer.alloc(10);      /* 10 bytes of zeros */
+const buf2 = Buffer.from('hello');  /* From string */
+const buf3 = Buffer.from([1,2,3]);  /* From array */
+
+/* Buffer operations */
+console.log(buf2.length);              /* 5 bytes */
+console.log(buf2.toString());          /* 'hello' */
+console.log(buf2[0]);                  /* 104 (ASCII for 'h') */
+
+/* Write to buffer */
+buf1.write('Node', 0, 4);
+console.log(buf1.toString('utf8', 0, 4)); /* 'Node' */
+
+/* Concatenate buffers */
+const combined = Buffer.concat([buf2, Buffer.from('world')]);
+console.log(combined.toString()); /* 'helloworld' */</code></pre>
+
+<h4>What are Streams?</h4>
+
+<p>Streams divide data into chunks and process them one at a time, instead of loading the entire file into memory:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Without streams: load entire file into memory */
+const fs = require('fs');
+const data = fs.readFileSync('large-file.txt'); /* Might be 1GB! */
+
+/* With streams: process in chunks */
+const stream = fs.createReadStream('large-file.txt');
+stream.on('data', (chunk) => {
+  /* Process 64KB chunk */
+  console.log('Chunk size:', chunk.length);
+});
+
+/* Much more memory-efficient! */</code></pre>
+
+<h4>Types of Streams</h4>
+
+<table>
+  <tr>
+    <th>Stream Type</th>
+    <th>Purpose</th>
+    <th>Example</th>
+  </tr>
+  <tr>
+    <td>Readable</td>
+    <td>Read data from source</td>
+    <td>fs.createReadStream()</td>
+  </tr>
+  <tr>
+    <td>Writable</td>
+    <td>Write data to destination</td>
+    <td>fs.createWriteStream()</td>
+  </tr>
+  <tr>
+    <td>Duplex</td>
+    <td>Both readable and writable</td>
+    <td>TCP socket</td>
+  </tr>
+  <tr>
+    <td>Transform</td>
+    <td>Modify data during stream</td>
+    <td>Compression, encryption</td>
+  </tr>
+</table>
+
+<h4>Reading Streams</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Create read stream */
+const stream = fs.createReadStream('file.txt', {
+  encoding: 'utf8',
+  highWaterMark: 16 * 1024 /* Chunk size: 16KB */
+});
+
+/* Read events */
+stream.on('data', (chunk) => {
+  console.log('Received chunk:', chunk.length);
+});
+
+stream.on('end', () => {
+  console.log('File fully read');
+});
+
+stream.on('error', (err) => {
+  console.error('Read error:', err);
+});
+
+/* Control flow - pause/resume */
+stream.on('data', (chunk) => {
+  console.log('Got chunk, pausing...');
+  stream.pause();
+  
+  setTimeout(() => {
+    stream.resume();
+  }, 1000);
+});</code></pre>
+
+<h4>Writing Streams</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Create write stream */
+const output = fs.createWriteStream('output.txt');
+
+output.on('finish', () => {
+  console.log('Write complete');
+});
+
+output.on('error', (err) => {
+  console.error('Write error:', err);
+});
+
+/* Write chunks */
+output.write('Line 1\n');
+output.write('Line 2\n');
+output.write('Line 3\n');
+output.end(); /* Signal completion */
+
+/* With backpressure handling */
+const input = fs.createReadStream('large.txt');
+const output = fs.createWriteStream('output.txt');
+
+input.on('data', (chunk) => {
+  if (!output.write(chunk)) {
+    input.pause(); /* Pause reading if buffer full */
+  }
+});
+
+output.on('drain', () => {
+  input.resume(); /* Resume when buffer is drained */
+});</code></pre>
+
+<h4>Piping Streams</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Pipe data from source to destination */
+fs.createReadStream('input.txt')
+  .pipe(fs.createWriteStream('output.txt'));
+
+/* Pipeline (handles errors better) */
+const { pipeline } = require('stream');
+
+pipeline(
+  fs.createReadStream('input.txt'),
+  fs.createWriteStream('output.txt'),
+  (err) => {
+    if (err) console.error('Pipeline failed:', err);
+    else console.log('Pipeline succeeded');
+  }
+);
+
+/* With multiple transforms */
+const { Transform } = require('stream');
+
+const uppercase = new Transform({
+  transform(chunk, encoding, callback) {
+    this.push(chunk.toString().toUpperCase());
+    callback();
+  }
+});
+
+fs.createReadStream('input.txt')
+  .pipe(uppercase)
+  .pipe(fs.createWriteStream('output.txt'));</code></pre>
+
+<h4>Real-World Example: File Compression</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Compress file using zlib */
+const fs = require('fs');
+const zlib = require('zlib');
+const { pipeline } = require('stream');
+
+pipeline(
+  fs.createReadStream('large-file.txt'),
+  zlib.createGzip(),
+  fs.createWriteStream('large-file.txt.gz'),
+  (err) => {
+    if (err) console.error(err);
+    else console.log('File compressed');
+  }
+);</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Use streams for large files (>10MB)</li>
+  <li>Handle backpressure in write streams</li>
+  <li>Use pipeline() instead of manual pipe() (better error handling)</li>
+  <li>Set appropriate highWaterMark for your use case</li>
+  <li>Always attach error handlers</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Streams</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Streams</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Nodejs</h4>
+  <ul>
+    <li>Event loop and asynchronous patterns</li>
+    <li>Modules (CommonJS/ESM) and package management</li>
+    <li>Streams and buffers</li>
+    <li>File system and process APIs</li>
+    <li>Express and HTTP servers</li>
+    <li>Middleware and routing</li>
+    <li>Error handling and logging</li>
+    <li>Testing and debugging</li>
+    <li>Performance and clustering</li>
+    <li>Deployment and environment management</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

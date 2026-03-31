@@ -1,0 +1,198 @@
+<h3>Testing Node.js Applications</h3>
+
+<p>Testing ensures your code works correctly and continues to work as you make changes. Professional applications have comprehensive test coverage using unit tests, integration tests, and end-to-end tests.</p>
+
+<h4>Testing Levels</h4>
+
+<table>
+  <tr>
+    <th>Test Type</th>
+    <th>What It Tests</th>
+    <th>Speed</th>
+    <th>Tools</th>
+  </tr>
+  <tr>
+    <td>Unit</td>
+    <td>Individual functions/modules</td>
+    <td>Fast</td>
+    <td>Jest, Mocha, Jasmine</td>
+  </tr>
+  <tr>
+    <td>Integration</td>
+    <td>Multiple components together</td>
+    <td>Medium</td>
+    <td>Jest, Mocha</td>
+  </tr>
+  <tr>
+    <td>E2E</td>
+    <td>Complete user workflows</td>
+    <td>Slow</td>
+    <td>Cypress, Selenium</td>
+  </tr>
+</table>
+
+<h4>Unit Testing with Jest</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* calculator.js */
+function add(a, b) { return a + b; }
+function multiply(a, b) { return a * b; }
+module.exports = { add, multiply };
+
+/* calculator.test.js */
+const { add, multiply } = require('./calculator');
+
+describe('Calculator', () => {
+  test('adds two numbers correctly', () => {
+    expect(add(2, 3)).toBe(5);
+  });
+  
+  test('handles negative numbers', () => {
+    expect(add(-2, 3)).toBe(1);
+  });
+  
+  test('multiplies two numbers correctly', () => {
+    expect(multiply(2, 3)).toBe(6);
+  });
+});
+
+/* Run tests: npm test */</code></pre>
+
+<h4>Testing Express Routes</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* app.js */
+const express = require('express');
+const app = express();
+app.use(express.json());
+
+app.get('/users/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  if (id < 1) {
+    return res.status(400).json({ error: 'Invalid ID' });
+  }
+  res.json({ id, name: 'John' });
+});
+
+module.exports = app;
+
+/* app.test.js */
+const request = require('supertest');
+const app = require('./app');
+
+describe('GET /users/:id', () => {
+  test('returns user when valid ID', async () => {
+    const res = await request(app).get('/users/1');
+    expect(res.status).toBe(200);
+    expect(res.body.id).toBe(1);
+    expect(res.body.name).toBe('John');
+  });
+  
+  test('returns 400 for invalid ID', async () => {
+    const res = await request(app).get('/users/0');
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe('Invalid ID');
+  });
+});</code></pre>
+
+<h4>Mocking and Spying</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* userService.js */
+async function getUser(id) {
+  const response = await fetch(`/api/users/${id}`);
+  return response.json();
+}
+
+/* userService.test.js */
+test('mocking API calls', async () => {
+  global.fetch = jest.fn(() =>
+    Promise.resolve({
+      json: () => Promise.resolve({ id: 1, name: 'John' })
+    })
+  );
+  
+  const user = await getUser(1);
+  expect(user.name).toBe('John');
+  expect(fetch).toHaveBeenCalledWith('/api/users/1');
+});</code></pre>
+
+<h4>Test Coverage</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Run with coverage report */
+npm test -- --coverage
+
+/* Expected output:
+Statements   : 85.5% (171/200)
+Branches     : 79.2% (35/44)
+Functions    : 90.0% (18/20)
+Lines        : 86.2% (168/195)
+*/
+
+/* Aim for:
+- 80%+ statements
+- 70%+ branches
+- 80%+ functions
+- 80%+ lines
+*/</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Write tests for important logic</li>
+  <li>Test happy path and error cases</li>
+  <li>Use descriptive test names</li>
+  <li>Keep tests isolated and independent</li>
+  <li>Mock external dependencies</li>
+  <li>Aim for 80%+ code coverage</li>
+  <li>Run tests before committing code</li>
+  <li>Automate tests in CI/CD pipeline</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Testing</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Testing</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Nodejs</h4>
+  <ul>
+    <li>Event loop and asynchronous patterns</li>
+    <li>Modules (CommonJS/ESM) and package management</li>
+    <li>Streams and buffers</li>
+    <li>File system and process APIs</li>
+    <li>Express and HTTP servers</li>
+    <li>Middleware and routing</li>
+    <li>Error handling and logging</li>
+    <li>Testing and debugging</li>
+    <li>Performance and clustering</li>
+    <li>Deployment and environment management</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

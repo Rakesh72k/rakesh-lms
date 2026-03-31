@@ -1,0 +1,2168 @@
+<h3>SQL Basics: A Complete Deep Dive</h3>
+
+<p><strong>Welcome to SQL Basics!</strong> This chapter teaches you the fundamental operations that form the core of every database interaction. Whether you're building a website, analyzing data, or managing business information, these concepts are your foundation. Don't rush through this chapter—understanding these basics deeply will make advanced SQL much easier to grasp.</p>
+
+<hr>
+
+<h4>Understanding the SELECT Statement: The Foundation of Data Retrieval</h4>
+
+<h5>What is SELECT?</h5>
+
+<p>The SELECT statement is the most fundamental SQL command you'll ever use. It's how you retrieve (or "query") data from a database. Think of SELECT as asking the database: "Hey, show me this specific data!" The database then searches through all its data and returns only what you asked for.</p>
+
+<h5>The Simple Introduction</h5>
+
+<p>SELECT is like visiting a library and asking a librarian for books on a specific topic. You don't want every book in the library—you want specific ones. Similarly, SELECT lets you ask the database for specific data without having to look at everything.</p>
+
+<h5>Step-by-Step Reasoning: How SELECT Works</h5>
+
+<p><strong>Here's the journey of a SELECT statement from your keyboard to results on your screen:</strong></p>
+
+<ol>
+  <li><strong>You write the query:</strong> You tell SQL exactly what data you want by writing a SELECT statement.</li>
+  <li><strong>SQL parses it:</strong> The database engine reads your query and understands what you're asking for.</li>
+  <li><strong>Database locates the table:</strong> It finds the table you're asking about (like "users" or "products").</li>
+  <li><strong>Database searches for columns:</strong> It finds the specific columns you requested.</li>
+  <li><strong>Database retrieves rows:</strong> It grabs all the rows from those columns.</li>
+  <li><strong>Results are returned:</strong> You see the data organized in rows and columns.</li>
+</ol>
+
+<h5>Basic SELECT Syntax Explained</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT [columns you want]
+FROM [table name];
+
+/* Real example: */
+SELECT name, email FROM users;</code></pre>
+
+<p><strong>Breaking this down:</strong></p>
+<ul>
+  <li><strong>SELECT:</strong> The keyword that says "I want to retrieve data"</li>
+  <li><strong>name, email:</strong> These are the specific columns you want to see</li>
+  <li><strong>FROM:</strong> The keyword that says "get this data from..."</li>
+  <li><strong>users:</strong> The table name where this data lives</li>
+  <li><strong>The semicolon (;):</strong> Tells SQL "I'm done with this statement"</li>
+</ul>
+
+<h5>Real-Life Example 1: Getting All Data</h5>
+
+<p>Imagine you have an e-commerce website and need to see all customers:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT * FROM customers;</code></pre>
+
+<p><strong>What this does:</strong> The asterisk (*) means "give me ALL columns from the customers table." If your customers table has 15 columns (id, name, email, phone, address, city, country, zip, etc.), you'll see all 15 for every customer in your database.</p>
+
+<p><strong>When you use this:</strong> You'd use this when you want a complete view of everything about your data. However, this is not always the best practice, especially with huge databases.</p>
+
+<h5>Real-Life Example 2: Getting Specific Columns</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, email, phone FROM customers;</code></pre>
+
+<p><strong>What this does:</strong> You're being specific. You only want to see name, email, and phone number—not their address, payment info, or anything else. This is much more efficient than SELECT *.</p>
+
+<p><strong>Real scenario:</strong> If you're building a customer contact list, you don't need their shipping address or credit card info. You ask for only what you need.</p>
+
+<h5>Real-Life Example 3: Using Column Aliases (Renaming for Display)</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT 
+  name AS customer_name,
+  email AS customer_email,
+  phone AS contact_number
+FROM customers;</code></pre>
+
+<p><strong>What this does:</strong> Using AS allows you to rename columns in your result. The original column is still called "name" in the database, but in your results, it shows as "customer_name".</p>
+
+<p><strong>Why this matters:</strong> Maybe the database column is called "nm" (abbreviated) but you want your report to show "customer_name" (clear). Or you're creating a report where column names need to be formatted differently.</p>
+
+<h5>Important Terms Defined</h5>
+
+<ul>
+  <li><strong>Column:</strong> A vertical line of data in a table. Example: the "email" column contains all email addresses.</li>
+  <li><strong>Row:</strong> A horizontal line of data. Example: one customer's complete information.</li>
+  <li><strong>Result set:</strong> All the data your SELECT query returns. It's organized in rows and columns.</li>
+  <li><strong>Asterisk (*):</strong> A wildcard symbol meaning "everything" or "all columns".</li>
+</ul>
+
+<h5>Common Mistakes Students Make</h5>
+
+<ul>
+  <li><strong>Mistake 1:</strong> Forgetting the FROM clause. You write "SELECT name, email" without saying which table. SQL gets confused and throws an error.</li>
+  <li><strong>Mistake 2:</strong> Using SELECT * in production code. If your table has 50 columns and you only need 3, you're wasting database resources and network bandwidth.</li>
+  <li><strong>Mistake 3:</strong> Forgetting the semicolon. While many SQL systems don't require it, it's good practice and prevents errors with multiple statements.</li>
+</ul>
+
+<h5>Summary: SELECT Statement</h5>
+
+<p>SELECT is how you ask the database for data. You tell it which columns you want and which table to get them from. It's simple but powerful. Every complex query you'll ever write starts with SELECT. Master this, and everything else becomes easier.</p>
+
+<hr>
+
+<h4>WHERE Clause: Filtering Data to Get What You Actually Need</h4>
+
+<h5>What is WHERE? Simple Introduction</h5>
+
+<p>SELECT without WHERE is like going to a grocery store and asking the employee to show you ALL the food in the store. That's overwhelming! WHERE is like saying, "Show me just the apples" or "Show me just the organic vegetables." It filters the ocean of data down to just what you need.</p>
+
+<h5>The Fundamental Problem It Solves</h5>
+
+<p>Imagine your company has 1 million customers in the database. You need to find customers from New York who are currently active. If you use "SELECT * FROM customers" without WHERE, you get 1 million rows. That's useless. WHERE lets you say, "I want only customers FROM New York WHERE status = 'active'"—returning maybe just 5,000 rows instead of 1 million.</p>
+
+<h5>Understanding WHERE Step-by-Step</h5>
+
+<p><strong>How WHERE filtering works:</strong></p>
+
+<ol>
+  <li>SQL finds the table (customers).</li>
+  <li>SQL looks at the first row and checks: "Does this row match the WHERE condition?"</li>
+  <li>If YES, it includes that row in results. If NO, it skips it.</li>
+  <li>SQL repeats this for every single row in the table.</li>
+  <li>Only matching rows are returned to you.</li>
+</ol>
+
+<h5>Basic WHERE Syntax</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT [columns]
+FROM [table]
+WHERE [condition];
+
+/* Real example: */
+SELECT name, email FROM customers WHERE age > 18;</code></pre>
+
+<h5>Real-Life Example 1: Single Simple Condition</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, salary FROM employees WHERE department = 'Sales';</code></pre>
+
+<p><strong>What happens:</strong> The database checks every employee. If their department is "Sales", that row is included. If their department is "IT" or "Marketing", that row is skipped.</p>
+
+<p><strong>In business:</strong> Your manager wants a list of all salespeople. This query gives you exactly that—not everyone, just the Sales department.</p>
+
+<h5>Real-Life Example 2: Numeric Conditions</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT product_name, price FROM products WHERE price > 100;</code></pre>
+
+<p><strong>What happens:</strong> The database checks every product. If the price is greater than 100 (like 105 or 250), it's included. If the price is 99 or less (within the price range), it's excluded.</p>
+
+<p><strong>In business:</strong> A customer is looking for luxury items. This query shows only expensive products.</p>
+
+<h5>Real-Life Example 3: Multiple Conditions with AND</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, salary, years_employed FROM employees 
+WHERE department = 'Sales' AND salary > 50000;</code></pre>
+
+<p><strong>What happens:</strong> BOTH conditions must be true:</p>
+<ul>
+  <li>Employee's department MUST be 'Sales' AND</li>
+  <li>Employee's salary MUST be over 50,000</li>
+</ul>
+
+<p>If either condition is false, the employee is excluded. If both are true, they're included.</p>
+
+<p><strong>In business:</strong> Your company wants to invite only highly-paid salespeople to an exclusive meeting. This query finds them.</p>
+
+<h5>Real-Life Example 4: Multiple Conditions with OR</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, city FROM customers 
+WHERE city = 'New York' OR city = 'Boston' OR city = 'Philadelphia';</code></pre>
+
+<p><strong>What happens:</strong> At least ONE of these conditions must be true:</p>
+<ul>
+  <li>Customer is from New York, OR</li>
+  <li>Customer is from Boston, OR</li>
+  <li>Customer is from Philadelphia</li>
+</ul>
+
+<p>If the customer is from any of these three cities, they're included. If they're from Chicago, Miami, or anywhere else, they're excluded.</p>
+
+<p><strong>In business:</strong> You're planning a Northeast region meeting and need all customers from three major cities. This query finds them all without having to run three separate queries.</p>
+
+<h5>Real-Life Example 5: Combining AND and OR (Be Careful!)</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, email FROM customers 
+WHERE (city = 'New York' OR city = 'Boston') AND account_status = 'active';</code></pre>
+
+<p><strong>What happens:</strong> The parentheses are crucial here! They mean:</p>
+<ul>
+  <li>Customer must be from (New York OR Boston) AND</li>
+  <li>Customer's account must be active</li>
+</ul>
+
+<p>Without parentheses, the results might be wrong. The order of operations matters!</p>
+
+<h5>Using NOT to Exclude Data</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, email FROM customers WHERE NOT city = 'New York';</code></pre>
+
+<p><strong>What this means:</strong> Get everyone EXCEPT those from New York.</p>
+
+<p><strong>Alternative (cleaner) way:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, email FROM customers WHERE city != 'New York';</code></pre>
+
+<p>Both do the same thing. Use whichever feels more natural to you.</p>
+
+<h5>Important Terms Defined</h5>
+
+<ul>
+  <li><strong>Condition:</strong> A test that's either true or false. Example: "age > 18" is a condition.</li>
+  <li><strong>AND operator:</strong> Both conditions must be true for a row to be included.</li>
+  <li><strong>OR operator:</strong> At least one condition must be true for a row to be included.</li>
+  <li><strong>NOT operator:</strong> Reverses the condition (true becomes false, false becomes true).</li>
+  <li><strong>Filtering:</strong> The process of selecting only rows that meet your criteria.</li>
+</ul>
+
+<h5>Common Mistakes Students Make</h5>
+
+<ul>
+  <li><strong>Mistake 1:</strong> Writing "WHERE age > 18 AND age < 65" when you could use BETWEEN (more on that later). Both work, but BETWEEN is cleaner.</li>
+  <li><strong>Mistake 2:</strong> Forgetting parentheses when mixing AND/OR. The order of operations matters! "A OR B AND C" might not give you what you expect.</li>
+  <li><strong>Mistake 3:</strong> Using = with NULL. "WHERE email = NULL" doesn't work. You must use "WHERE email IS NULL". This confuses beginners!</li>
+  <li><strong>Mistake 4:</strong> Not testing your WHERE conditions. Always ask: "Will this return the rows I actually want?"</li>
+</ul>
+
+<h5>Summary: WHERE Clause</h5>
+
+<p>WHERE is the filter that turns an ocean of data into a cup of relevant data. It's essential for every query. Without it, you'd get everything, which is usually too much. Learn to write WHERE clauses well, and you'll be a SQL master.</p>
+
+<hr>
+
+<h4>Comparison Operators: The Building Blocks of WHERE Conditions</h4>
+
+<h5>What Are Comparison Operators?</h5>
+
+<p>Comparison operators are symbols that let you compare values. They're the foundation of every WHERE clause. Without them, you couldn't filter data at all.</p>
+
+<h5>Complete Reference with Deep Explanations</h5>
+
+<table border="1" cellpadding="10" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+  <tr style="background-color: #f2f2f2;">
+    <th>Operator</th>
+    <th>Name</th>
+    <th>Meaning</th>
+    <th>Example</th>
+    <th>When to Use</th>
+  </tr>
+  <tr>
+    <td><strong>=</strong></td>
+    <td>Equals</td>
+    <td>The value on the left is exactly the same as the value on the right</td>
+    <td>WHERE status = 'active'</td>
+    <td>When you need exact matches (status, city, category, exactly one year)</td>
+  </tr>
+  <tr>
+    <td><strong>!=</strong> or <strong>&lt;&gt;</strong></td>
+    <td>Not Equal</td>
+    <td>The two values are different (not the same)</td>
+    <td>WHERE status != 'deleted'</td>
+    <td>When you want to exclude specific values (show me everyone EXCEPT deleted accounts)</td>
+  </tr>
+  <tr>
+    <td><strong>&gt;</strong></td>
+    <td>Greater Than</td>
+    <td>The left value is bigger than the right value</td>
+    <td>WHERE salary &gt; 50000</td>
+    <td>For number comparisons (salary, age, quantity). Returns only rows where value EXCEEDS the threshold</td>
+  </tr>
+  <tr>
+    <td><strong>&lt;</strong></td>
+    <td>Less Than</td>
+    <td>The left value is smaller than the right value</td>
+    <td>WHERE age &lt; 30</td>
+    <td>For finding values below a threshold (items under $100, employees under 30 years old)</td>
+  </tr>
+  <tr>
+    <td><strong>&gt;=</strong></td>
+    <td>Greater Than or Equal</td>
+    <td>The left value is bigger than OR exactly the same as the right value</td>
+    <td>WHERE score &gt;= 80</td>
+    <td>When you want to include the threshold value (grades of 80 or higher, meaning 80, 81, 82, etc. all qualify)</td>
+  </tr>
+  <tr>
+    <td><strong>&lt;=</strong></td>
+    <td>Less Than or Equal</td>
+    <td>The left value is smaller than OR exactly the same as the right value</td>
+    <td>WHERE age &lt;= 65</td>
+    <td>When you want to include the upper limit (ages up to and including 65)</td>
+  </tr>
+</table>
+
+<h5>Real-World Scenarios for Each Operator</h5>
+
+<p><strong>Scenario 1: Using = (Exact Match)</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Find all customers who live in California */
+SELECT name, email FROM customers WHERE state = 'CA';
+
+/* Result: Only customers with state = 'CA' are returned.
+   If someone is from Texas or New York, they won't appear. */</code></pre>
+
+<p><strong>Scenario 2: Using != (Exclude Specific Value)</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Show me all orders that haven't been canceled */
+SELECT order_id, total FROM orders WHERE status != 'canceled';
+
+/* This is cleaner than asking for "status = 'pending' OR status = 'delivered' OR status = 'processing'"
+   The != operator says: give me everything EXCEPT cancelled orders. */</code></pre>
+
+<p><strong>Scenario 3: Using > (Greater Than - Above a Threshold)</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Find expensive items to mark them as premium */
+SELECT product_name, price FROM products WHERE price > 500;
+
+/* Important: price > 500 means 501, 600, 1000, etc.
+   It does NOT include exactly 500.
+   If you wanted to include 500, you'd use >= */</code></pre>
+
+<p><strong>Scenario 4: Using < (Less Than - Below a Threshold)</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Find students who scored poorly */
+SELECT student_name, test_score FROM students WHERE test_score < 60;
+
+/* This returns scores of 59, 58, 40, etc.
+   It does NOT include exactly 60.
+   A score of 60 is passing (in many systems), so it's excluded. */</code></pre>
+
+<p><strong>Scenario 5: Using >= (Greater Than or Equal - Includes the Threshold)</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Find all employees eligible for a bonus (they need to have been here 5+ years) */
+SELECT name, years_employed FROM employees WHERE years_employed >= 5;
+
+/* This includes people who have worked exactly 5 years
+   AND people who have worked 6, 10, 15 years, etc. */</code></pre>
+
+<p><strong>Scenario 6: Using <= (Less Than or Equal - Includes the Upper Limit)</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Show me all people who can ride the children's roller coaster (height must be 4.5 feet or less) */
+SELECT name FROM visitors WHERE height_in_feet <= 4.5;
+
+/* This includes children who are exactly 4.5 feet tall
+   AND children smaller than that (3.5, 3 feet, etc.) */</code></pre>
+
+<h5>Critical Insight: The Difference Between > and >=</h5>
+
+<p><strong>This is where beginners often make mistakes!</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>WHERE salary > 50000   /* Includes 50001, 60000, 100000, etc. EXCLUDES exactly 50000 */
+WHERE salary >= 50000  /* Includes 50000, 50001, 60000, 100000, etc. INCLUDES exactly 50000 */</code></pre>
+
+<p>One character difference (>) vs (>=) completely changes your results! If your company pays bonuses to employees earning 50,000 or more, you must use >=. If you use >, you'll accidentally exclude the employee earning exactly 50,000.</p>
+
+<h5>Common Mistakes Students Make</h5>
+
+<ul>
+  <li><strong>Mistake 1:</strong> Confusing > with >=. Remember: > means "STRICTLY greater than" (doesn't include the exact value). >= means "greater than OR equal to" (includes the exact value).</li>
+  <li><strong>Mistake 2:</strong> Using = with numbers when you mean >=. If you want salaries of 50,000 and above, use >=. If you use =, you'll get only the people earning exactly 50,000.</li>
+  <li><strong>Mistake 3:</strong> Mixing up != and <>. They're the same thing (both mean "not equal"), but different databases sometimes prefer one or the other. If one doesn't work, try the other.</li>
+  <li><strong>Mistake 4:</strong> Not testing your queries. Run a query and verify you're getting the results you expect. "Close enough" isn't good enough in databases!</li>
+</ul>
+
+<h5>Summary: Comparison Operators</h5>
+
+<p>These six operators are your tools for building WHERE conditions. Master them, especially the difference between > and >=. They seem simple, but small mistakes here cause huge data problems.</p>
+
+<hr>
+
+<h4>ORDER BY: Sorting Your Results in a Meaningful Way</h4>
+
+<h5>What is ORDER BY? Simple Introduction</h5>
+
+<p>By default, databases return data in whatever order they find it. That's usually chaotic. ORDER BY lets you sort results alphabetically, numerically, by date, or in reverse order. It's like sorting a stack of papers instead of leaving them scattered.</p>
+
+<h5>The Problem It Solves</h5>
+
+<p>Imagine you ask the database for customer names. Without ORDER BY, you might get: Charlie, Alice, David, Zoe, Bob. That's confusing. With ORDER BY, you can ask for: Alice, Bob, Charlie, David, Zoe (alphabetical). Much better!</p>
+
+<h5>Understanding ORDER BY Step-by-Step</h5>
+
+<ol>
+  <li>Your WHERE clause filters the data (if you have one).</li>
+  <li>The SELECT statement gets the columns you want.</li>
+  <li>The ORDER BY clause reorders those results.</li>
+  <li>Results are returned in the order you specified.</li>
+</ol>
+
+<h5>Basic ORDER BY Syntax</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT [columns]
+FROM [table]
+WHERE [conditions - optional]
+ORDER BY [column] ASC;  /* ASC = ascending (A to Z, 1 to 100) - this is default */
+
+/* Alternative: */
+ORDER BY [column] DESC; /* DESC = descending (Z to A, 100 to 1) */</code></pre>
+
+<h5>Real-Life Example 1: Alphabetical Sorting (Ascending)</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, email FROM customers 
+ORDER BY name ASC;</code></pre>
+
+<p><strong>What happens:</strong> Customers are sorted alphabetically by last name (or first name, depending on how data is stored).</p>
+
+<p><strong>Result might be:</strong></p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>Alice Smith, alice@...
+Bob Johnson, bob@...
+Charlie Brown, charlie@...
+Zoe Martinez, zoe@...</code></pre>
+
+<p><strong>In business:</strong> You're creating a phone directory, so you want names A to Z.</p>
+
+<h5>Real-Life Example 2: Reverse Alphabetical (Descending)</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, email FROM customers 
+ORDER BY name DESC;</code></pre>
+
+<p><strong>What happens:</strong> Customers are sorted in reverse alphabetical order (Z to A).</p>
+
+<p><strong>Result might be:</strong></p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>Zoe Martinez, zoe@...
+Charlie Brown, charlie@...
+Bob Johnson, bob@...
+Alice Smith, alice@...</code></pre>
+
+<h5>Real-Life Example 3: Sorting Numbers by Value (Highest to Lowest)</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT product_name, price FROM products 
+ORDER BY price DESC;</code></pre>
+
+<p><strong>What happens:</strong> Products are sorted by price, most expensive first.</p>
+
+<p><strong>Result might be:</strong></p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>Gold-Plated Laptop, $3000
+Professional Camera, $1200
+USB Keyboard, $150
+Mouse Pad, $15</code></pre>
+
+<p><strong>In business:</strong> A luxury store wants to display their most expensive items first.</p>
+
+<h5>Real-Life Example 4: Sorting by Multiple Columns</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT 
+  department, 
+  name, 
+  salary 
+FROM employees 
+ORDER BY department ASC, salary DESC;</code></pre>
+
+<p><strong>What happens:</strong></p>
+<ul>
+  <li>First, data is sorted by department (A to Z: Accounting, HR, IT, Sales, etc.)</li>
+  <li>Within each department, employees are sorted by salary (highest to lowest)</li>
+</ul>
+
+<p><strong>Result might look like:</strong></p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>Accounting | Sarah | $75,000
+Accounting | David | $65,000
+Accounting | Tom   | $55,000
+HR         | Jane  | $60,000
+HR         | John  | $50,000
+IT         | Alex  | $85,000
+IT         | Maria | $70,000</code></pre>
+
+<p><strong>In business:</strong> You're viewing the company's organizational structure—all departments listed, and within each, employees sorted by pay.</p>
+
+<h5>Real-Life Example 5: Sorting by Column Position</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, salary, start_date FROM employees 
+ORDER BY 2 DESC;</code></pre>
+
+<p><strong>What this means:</strong> Instead of writing the column name, you use its number. "2" means the second column (salary). This query sorts by salary in descending order.</p>
+
+<p><strong>Important note:</strong> This works but is not recommended. If you later add a column before salary, your "2" now points to the wrong column! Always use column names instead.</p>
+
+<h5>Sorting by Date</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT order_id, customer_name, order_date FROM orders 
+ORDER BY order_date DESC;</code></pre>
+
+<p><strong>What happens:</strong> Orders are sorted by date, most recent first.</p>
+
+<p><strong>In business:</strong> You're looking at recent orders to see which customers bought most recently.</p>
+
+<h5>Important Terms Defined</h5>
+
+<ul>
+  <li><strong>Ascending:</strong> From smallest to largest, A to Z, oldest to newest. This is the default.</li>
+  <li><strong>Descending:</strong> From largest to smallest, Z to A, newest to oldest.</li>
+  <li><strong>Sort key:</strong> The column you're using to determine the order.</li>
+  <li><strong>Multi-column sort:</strong> Using multiple columns to sort (sort by department first, then by salary within each department).</li>
+</ul>
+
+<h5>Common Mistakes Students Make</h5>
+
+<ul>
+  <li><strong>Mistake 1:</strong> Forgetting ASC/DESC and assuming a default. While ASC is usually default, don't guess—always specify.</li>
+  <li><strong>Mistake 2:</strong> Sorting by column position instead of name. If your query changes, column positions get messed up!</li>
+  <li><strong>Mistake 3:</strong> Not specifying multiple sort columns when you need them. If you sort only by department, employees within each department will appear in random order.</li>
+  <li><strong>Mistake 4:</strong> Sorting text as if it's a number. "10" comes before "9" when sorted as text, but 10 comes after 9 when sorted as numbers. Make sure your data types are correct!</li>
+</ul>
+
+<h5>Summary: ORDER BY</h5>
+
+<p>ORDER BY transforms chaotic data into organized results. Use it to make your data meaningful and easier to read. Always specify ASC or DESC, and always use column names instead of positions.</p>
+
+<hr>
+
+<h4>LIMIT and OFFSET: Controlling How Many Rows You Get</h4>
+
+<h5>What Are LIMIT and OFFSET?</h5>
+
+<p>LIMIT and OFFSET are like saying "Show me only the first 10 rows" or "Skip the first 50 rows and show me the next 10." They're essential for managing large datasets and creating pagination (like on Google, where you have "Next page" buttons).</p>
+
+<h5>The Problem They Solve</h5>
+
+<p>Your database has 5 million customers. You can't display all 5 million on one page—it would crash your browser. LIMIT says "Just show me 20." OFFSET says "Skip to row 1000 and show me the next 20." This makes your app fast and user-friendly.</p>
+
+<h5>Understanding LIMIT</h5>
+
+<p><strong>Syntax:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT [columns] FROM [table] LIMIT [number];</code></pre>
+
+<p><strong>Real-Life Example 1: Showing Recently Added Customers (with ORDER BY)</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, email, signup_date FROM customers 
+ORDER BY signup_date DESC 
+LIMIT 10;</code></pre>
+
+<p><strong>What happens:</strong></p>
+<ul>
+  <li>ORDER BY sorts customers by signup_date, newest first</li>
+  <li>LIMIT 10 returns only the first 10 rows</li>
+  <li>Result: The 10 most recently signed-up customers</li>
+</ul>
+
+<p><strong>In business:</strong> Your dashboard shows "10 Most Recent Customers" to see who just joined.</p>
+
+<h5>Understanding OFFSET</h5>
+
+<p><strong>Syntax:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT [columns] FROM [table] LIMIT [number] OFFSET [number];</code></pre>
+
+<p><strong>Breaking it down:</strong></p>
+<ul>
+  <li><strong>OFFSET 20:</strong> Skip the first 20 rows</li>
+  <li><strong>LIMIT 10:</strong> Return the next 10 rows (rows 21-30)</li>
+</ul>
+
+<h5>Real-Life Example 2: Pagination - Showing Results in Pages</h5>
+
+<p>Imagine a website showing 10 products per page:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Page 1: Show items 1-10 */
+SELECT product_name, price FROM products 
+ORDER BY product_id 
+LIMIT 10 OFFSET 0;
+
+/* Page 2: Show items 11-20 */
+SELECT product_name, price FROM products 
+ORDER BY product_id 
+LIMIT 10 OFFSET 10;
+
+/* Page 3: Show items 21-30 */
+SELECT product_name, price FROM products 
+ORDER BY product_id 
+LIMIT 10 OFFSET 20;
+
+/* Page 4: Show items 31-40 */
+SELECT product_name, price FROM products 
+ORDER BY product_id 
+LIMIT 10 OFFSET 30;</code></pre>
+
+<p><strong>How it works:</strong> When a user clicks "Next Page", the website increases the OFFSET by 10. This gives the illusion of moving through a catalog.</p>
+
+<h5>Real-Life Example 3: Top Products by Sales</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT product_name, total_sales FROM products 
+ORDER BY total_sales DESC 
+LIMIT 5;</code></pre>
+
+<p><strong>What this does:</strong> Show only the top 5 best-selling products. Useful for dashboards and reports.</p>
+
+<h5>Alternative Syntax (OFFSET before LIMIT)</h5>
+
+<p>Some databases allow this:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT * FROM users LIMIT 20, 10;</code></pre>
+
+<p><strong>What this means:</strong> The first number (20) is the offset, the second number (10) is the limit. Skip 20 rows, show the next 10.</p>
+
+<p><strong>Careful!:</strong> This syntax is confusing because the order is reversed. We recommend using "LIMIT 10 OFFSET 20" instead for clarity.</p>
+
+<h5>Common Mistakes with LIMIT and OFFSET</h5>
+
+<ul>
+  <li><strong>Mistake 1:</strong> Using LIMIT without ORDER BY. If you want the "first 10 rows," but you haven't sorted them, which 10 are you getting? There's no "first" without sorting!</li>
+  <li><strong>Mistake 2:</strong> Forgetting OFFSET is zero-based. "OFFSET 10" means skip 10 rows, so the next row is row 11 (counting from 0 internally).</li>
+  <li><strong>Mistake 3:</strong> Using OFFSET with a huge number for pagination performance. If someone goes to page 1000 (OFFSET 10000), the database has to read through 10,000 rows to skip them. For large datasets, this is slow!</li>
+  <li><strong>Mistake 4:</strong> Not including ORDER BY when using LIMIT and OFFSET for pagination. Your pages might have duplicate or missing products if the order isn't consistent.</li>
+</ul>
+
+<h5>Summary: LIMIT and OFFSET</h5>
+
+<p>LIMIT controls how many rows are returned. OFFSET skips rows before retrieving. Together, they create pagination and let you manage large datasets efficiently. Always use ORDER BY when using LIMIT/OFFSET for consistent results.</p>
+
+<hr>
+
+<h4>INSERT: Adding New Data to Your Database</h4>
+
+<h5>What is INSERT?</h5>
+
+<p>INSERT adds new rows of data to a table. When you sign up for a website, INSERT adds your information to the database. When you create a new product listing, INSERT adds it. This is how databases grow with new information.</p>
+
+<h5>The Fundamental Concept</h5>
+
+<p>Think of a table as a spreadsheet. Each table has columns (defined at table creation). INSERT says "I have new data for this table. Where do I put it?" It creates a brand new row with your values in the appropriate columns.</p>
+
+<h5>Understanding INSERT Step-by-Step</h5>
+
+<ol>
+  <li>You specify the table that will receive the data.</li>
+  <li>You list the columns you're providing data for.</li>
+  <li>You provide the actual values, in the same order as the columns.</li>
+  <li>The database validates that your data matches the column types (no text in a number column).</li>
+  <li>The database adds a new row with your values.</li>
+  <li>If there's an ID column that's auto-incrementing, the database assigns a unique ID automatically.</li>
+</ol>
+
+<h5>INSERT Syntax with One Row</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>INSERT INTO [table_name] (column1, column2, column3)
+VALUES (value1, value2, value3);</code></pre>
+
+<h5>Real-Life Example 1: Adding a Single Customer</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>INSERT INTO customers (name, email, age)
+VALUES ('John Smith', 'john@example.com', 28);</code></pre>
+
+<p><strong>What happens:</strong></p>
+<ul>
+  <li>A new row is added to the customers table</li>
+  <li>The name "John Smith" goes in the name column</li>
+  <li>The email "john@example.com" goes in the email column</li>
+  <li>The age 28 goes in the age column</li>
+  <li>If there's an ID column that auto-increments, the database assigns the next available ID</li>
+</ul>
+
+<p><strong>Result in the table:</strong></p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>id | name        | email               | age
+1  | John Smith  | john@example.com    | 28</code></pre>
+
+<h5>Real-Life Example 2: Adding Multiple Customers at Once</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>INSERT INTO customers (name, email, age)
+VALUES 
+  ('Jane Doe', 'jane@example.com', 31),
+  ('Bob Wilson', 'bob@example.com', 25),
+  ('Alice Johnson', 'alice@example.com', 29);</code></pre>
+
+<p><strong>What happens:</strong> Three new rows are added in a single operation. This is MUCH more efficient than running three separate INSERT queries.</p>
+
+<p><strong>Result in the table:</strong></p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>id | name           | email                | age
+1  | John Smith     | john@example.com     | 28
+2  | Jane Doe       | jane@example.com     | 31
+3  | Bob Wilson     | bob@example.com      | 25
+4  | Alice Johnson  | alice@example.com    | 29</code></pre>
+
+<p><strong>In business:</strong> Batch inserts import data from a CSV file all at once instead of one at a time, which is much faster.</p>
+
+<h5>Real-Life Example 3: Inserting Into All Columns (Without Specifying Column Names)</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>INSERT INTO customers
+VALUES (5, 'Charlie Brown', 'charlie@example.com', 35);</code></pre>
+
+<p><strong>What happens:</strong> When you don't specify column names, the values must be in the exact order the columns are defined in the table. The first value goes to the first column, the second to the second column, etc.</p>
+
+<p><strong>Important warning!</strong> This only works if you have the values in exactly the right order. If the table structure changes (someone adds a column), this breaks! It's safer to always specify column names.</p>
+
+<h5>Data Type Validation During INSERT</h5>
+
+<p><strong>Example of type checking:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* This works (age is a number) */
+INSERT INTO customers (name, age) VALUES ('John', 28);
+
+/* This fails (age is a number, 'not-a-number' is text) */
+INSERT INTO customers (name, age) VALUES ('John', 'not-a-number');
+
+/* Error: Value 'not-a-number' is invalid for column 'age' */</code></pre>
+
+<h5>Auto-Incrementing IDs</h5>
+
+<p>Most tables have a unique ID column that's auto-incrementing. You don't provide this value—the database generates it automatically:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* You DON'T provide an ID; the database generates it */
+INSERT INTO customers (name, email) 
+VALUES ('John', 'john@example.com');
+
+/* The database automatically assigns ID = 1 (or whatever's next)
+   Result: ID: 1, Name: John, Email: john@example.com */</code></pre>
+
+<h5>Important Terms Defined</h5>
+
+<ul>
+  <li><strong>Insert:</strong> The act of adding a new row to a table.</li>
+  <li><strong>Row:</strong> A single record or set of related data.</li>
+  <li><strong>Column:</strong> A vertical line of data that represents one type of information.</li>
+  <li><strong>Auto-increment:</strong> When the database automatically generates the next sequential ID.</li>
+  <li><strong>Batch insert:</strong> Inserting multiple rows in one operation for efficiency.</li>
+</ul>
+
+<h5>Common Mistakes Students Make</h5>
+
+<ul>
+  <li><strong>Mistake 1:</strong> Trying to insert a value into a column that doesn't exist or has the wrong data type.</li>
+  <li><strong>Mistake 2:</strong> Providing values in the wrong order when you don't specify column names. Always specify column names!</li>
+  <li><strong>Mistake 3:</strong> Forgetting that columns might have constraints. For example, if email has a UNIQUE constraint, inserting a duplicate email fails.</li>
+  <li><strong>Mistake 4:</strong> Not using batch inserts. Inserting 1000 rows one at a time is much slower than inserting them all in one batch.</li>
+  <li><strong>Mistake 5:</strong> Trying to insert NULL into a NOT NULL column. Every column has rules about whether NULL is allowed!</li>
+</ul>
+
+<h5>Summary: INSERT</h5>
+
+<p>INSERT adds new data to your database. Always specify column names for clarity and safety. Batch inserts (multiple rows at once) are faster than individual inserts. Respect data types and column constraints.</p>
+
+<hr>
+
+<h4>UPDATE: Modifying Existing Data</h4>
+
+<h5>What is UPDATE?</h5>
+
+<p>UPDATE changes data that's already in the database. When a customer updates their phone number, UPDATE does it. When you correct a typo in a product description, UPDATE does it. This is how you fix, change, and improve existing data.</p>
+
+<h5>The Fundamental Concept</h5>
+
+<p>UPDATE finds rows that match your criteria (using WHERE) and changes the values in specific columns. It's like saying "Find all customers named John and change their status to 'premium'".</p>
+
+<h5>Understanding UPDATE Step-by-Step</h5>
+
+<ol>
+  <li>You specify which table to update.</li>
+  <li>You specify which columns to change and what the new values are (SET clause).</li>
+  <li>You specify which rows to change (WHERE clause)—CRITICAL!</li>
+  <li>The database finds matching rows.</li>
+  <li>The database changes the values in those matching rows.</li>
+</ol>
+
+<h5>UPDATE Syntax</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>UPDATE [table_name]
+SET column1 = value1, column2 = value2
+WHERE [condition];</code></pre>
+
+<p><strong>The WHERE clause is CRITICAL.</strong> Without it, ALL rows are updated! This is a common disaster.</p>
+
+<h5>Real-Life Example 1: Updating a Single Row</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>UPDATE customers
+SET age = 29
+WHERE name = 'John Smith';</code></pre>
+
+<p><strong>What happens:</strong> The database finds the row where name is 'John Smith' and changes John's age to 29.</p>
+
+<p><strong>Before:</strong></p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>id | name        | email               | age
+1  | John Smith  | john@example.com    | 28</code></pre>
+
+<p><strong>After:</strong></p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>id | name        | John@example.com    | age
+1  | John Smith  | john@example.com    | 29</code></pre>
+
+<h5>Real-Life Example 2: Updating Multiple Columns at Once</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>UPDATE customers
+SET age = 30, email = 'newemail@example.com', status = 'premium'
+WHERE customer_id = 5;</code></pre>
+
+<p><strong>What happens:</strong> The database updates three columns (age, email, status) for the customer with ID 5. All three changes happen in a single operation.</p>
+
+<h5>Real-Life Example 3: Updating Multiple Rows (All Sales Employees)</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>UPDATE employees
+SET salary = salary * 1.10  /* Give them a 10% raise */
+WHERE department = 'Sales';</code></pre>
+
+<p><strong>What happens:</strong> EVERY employee whose department is 'Sales' gets a 10% salary increase. If there are 50 sales employees, all 50's salaries are updated.</p>
+
+<p><strong>Mathematical formula explained:</strong> salary * 1.10 means "multiply current salary by 1.10", which adds 10%. So a $50,000 salary becomes $55,000.</p>
+
+<h5>Real-Life Example 4: Complex WHERE Condition</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>UPDATE orders
+SET status = 'shipped'
+WHERE customer_id = 12 AND order_date > '2024-01-01';</code></pre>
+
+<p><strong>What happens:</strong> Only orders that match BOTH conditions are updated:
+<ul>
+  <li>customer_id must be 12, AND</li>
+  <li>order_date must be after Jan 1, 2024</li>
+</ul>
+
+<p>Old orders from this customer aren't marked as shipped—only recent ones.</p>
+
+<h5>The CRITICAL Safety Issue: The WHERE Clause</h5>
+
+<p><strong>DANGER ZONE - Read This Carefully!</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* WRONG - DANGEROUS - This updates EVERY row in the customers table! */
+UPDATE customers
+SET status = 'inactive';
+
+/* CORRECT - This updates only inactive customers */
+UPDATE customers
+SET status = 'inactive'
+WHERE last_login < '2024-01-01';</code></pre>
+
+<p><strong>Why is this important?</strong> If you update without a WHERE clause, EVERY row gets updated. If you meant to update 100 customers and forgot the WHERE, suddenly 5 million customers are marked 'inactive'. This is a database disaster!</p>
+
+<p><strong>Safety practice:</strong> Always test your WHERE clause with SELECT first:
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Test: see which rows will be affected */
+SELECT * FROM customers WHERE last_login < '2024-01-01';
+
+/* If this returns the right rows, then run the UPDATE with the same WHERE clause */
+UPDATE customers
+SET status = 'inactive'
+WHERE last_login < '2024-01-01';</code></pre>
+
+<h5>Updating with Calculations</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Apply discount: reduce all prices by 15% */
+UPDATE products
+SET price = price * 0.85
+WHERE category = 'electronics';
+
+/* Add the profit margin: increase cost by 40% to get selling price */
+UPDATE products  
+SET selling_price = cost * 1.40
+WHERE category = 'wholesale';</code></pre>
+
+<h5>Important Terms Defined</h5>
+
+<ul>
+  <li><strong>Update:</strong> Changing the values of existing data.</li>
+  <li><strong>SET clause:</strong> The part of UPDATE that specifies which columns to change and what their new values are.</li>
+  <li><strong>WHERE clause:</strong> Specifies which rows to update. CRITICAL for safety!</li>
+  <li><strong>Calculation:</strong> Using existing values in calculations (salary * 1.10) to update other values.</li>
+</ul>
+
+<h5>Common Mistakes Students Make</h5>
+
+<ul>
+  <li><strong>Mistake 1:</strong> Forgetting the WHERE clause! This is the #1 UPDATE mistake. You update everything instead of just what you wanted.</li>
+  <li><strong>Mistake 2:</strong> Using = instead of == in some database systems (though = is correct for SQL).</li>
+  <li><strong>Mistake 3:</strong> Not testing the WHERE clause first with SELECT. Always verify you're targeting the right rows!</li>
+  <li><strong>Mistake 4:</strong> Using calculation expressions that are wrong, like "salary * 1.10" vs "salary + 1.10". One multiplies (10% raise), one adds a fixed $1.10!</li>
+  <li><strong>Mistake 5:</strong> Updating the wrong column. If you want to change email but accidentally type "name = 'new email'", you've corrupted your data.</li>
+</ul>
+
+<h5>Summary: UPDATE</h5>
+
+<p>UPDATE modifies existing data. Always use a WHERE clause (test it first!). Forgetting WHERE is a common disaster. Always verify your WHERE returns the correct rows before running UPDATE.</p>
+
+<hr>
+
+<h4>DELETE: Removing Data (Use With Extreme Caution!)</h4>
+
+<h5>What is DELETE?</h5>
+
+<p>DELETE removes rows from a table. When a user deletes their account, DELETE removes their data. When you want to remove old records, DELETE does it. This is permanent—once DELETE runs, the data is gone (unless you have backups).</p>
+
+<h5>The Fundamental Concept and Its Dangers</h5>
+
+<p>DELETE is powerful and dangerous. Unlike UPDATE (which you can fix by running another UPDATE), DELETE is PERMANENT. If you delete a row and realize immediately that you made a mistake, it's too late—the data is gone. This is why careful WHERE clauses are critical.</p>
+
+<h5>Understanding DELETE Step-by-Step</h5>
+
+<ol>
+  <li>You specify which table to delete from.</li>
+  <li>You specify which rows to delete (WHERE clause)—CRITICAL!</li>
+  <li>The database finds matching rows.</li>
+  <li>The database PERMANENTLY removes those rows from the table.</li>
+  <li>There's no "Undo"—it's gone forever.</li>
+</ol>
+
+<h5>DELETE Syntax</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>DELETE FROM [table_name]
+WHERE [condition];</code></pre>
+
+<p><strong>WARNING: The WHERE clause MUST be present!</strong></p>
+
+<h5>Real-Life Example 1: Deleting a Specific Customer</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>DELETE FROM customers
+WHERE customer_id = 42;</code></pre>
+
+<p><strong>What happens:</strong> The customer with ID 42 and all their data are removed from the customers table. All their rows in related tables might also be deleted (depending on database design).</p>
+
+<p><strong>Before:</strong></p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>id | name           | email               | age
+...
+42 | Charlie Brown  | charlie@example.com | 35
+...</code></pre>
+
+<p><strong>After:</strong> That row is completely gone. It's not archived; it's deleted.</p>
+
+<h5>Real-Life Example 2: Deleting Multiple Rows (Old Orders)</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>DELETE FROM orders
+WHERE order_date < '2020-01-01';</code></pre>
+
+<p><strong>What happens:</strong> Every order placed before Jan 1, 2020 is deleted. If there are 100,000 old orders, all 100,000 are removed permanently.</p>
+
+<h5>Real-Life Example 3: The DANGER ZONE - Deleting All Rows</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* VERY DANGEROUS - This deletes EVERY row in the customers table! */
+DELETE FROM customers;
+
+/* No WHERE clause means: delete everything! */</code></pre>
+
+<p><strong>This is the nuclear option.</strong> Your customers table becomes completely empty. If you meant to delete just one customer and forgot the WHERE clause, you've just deleted out entire customer database. This has happened to real companies and caused real problems!</p>
+
+<h5>The Best Practice: Soft Deletes (Marking Instead of Deleting)</h5>
+
+<p><strong>Here's a safer approach used by many professional systems:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Instead of permanently deleting, mark the record as deleted */
+UPDATE customers
+SET deleted = TRUE, deleted_at = NOW()
+WHERE customer_id = 42;
+
+/* Later, if you need to recover the data, it's still there */
+
+/* When SELECT-ing, filter out deleted records */
+SELECT * FROM customers WHERE deleted = FALSE;</code></pre>
+
+<p><strong>Advantages of soft delete:</strong></p>
+<ul>
+  <li>Data is never lost—it's just marked as deleted</li>
+  <li>You can recover deleted data if needed</li>
+  <li>Historical records are preserved (good for auditing)</li>
+  <li>Foreign keys still work (other tables referencing this customer won't break)</li>
+</ul>
+
+<p><strong>Disadvantages:</strong></p>
+<ul>
+  <li>Your tables contain more data (includes "deleted" rows)</li>
+  <li>Every SELECT must filter out deleted rows (you must remember WHERE deleted = FALSE)</li>
+</ul>
+
+<p><strong>In professional systems:</strong> Most use soft deletes instead of hard deletes. It's safer and more maintainable.</p>
+
+<h5>Testing Before Deleting</h5>
+
+<p><strong>PROFESSIONAL PRACTICE - Always do this:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Step 1: Test - see what will be deleted */
+SELECT * FROM customers WHERE customer_id = 42;
+
+/* Step 2: If the result looks right, then run DELETE */
+DELETE FROM customers WHERE customer_id = 42;</code></pre>
+
+<p><strong>Why test first?</strong> If your WHERE clause is wrong and the SELECT returns unexpected results, you catch it before deleting!
+
+<h5>Important Terms Defined</h5>
+
+<ul>
+  <li><strong>Delete:</strong> Permanently removing data from the database.</li>
+  <li><strong>Hard delete:</strong> Actual permanent removal from the table.</li>
+  <li><strong>Soft delete:</strong> Marking a row as deleted without actually removing it.</li>
+  <li><strong>Unrecoverable:</strong> Once deleted (hard delete), the data cannot be recovered unless you have backups.</li>
+</ul>
+
+<h5>Common Mistakes Students Make</h5>
+
+<ul>
+  <li><strong>Mistake 1:</strong> Forgetting the WHERE clause. This worst mistake than in DELETE than in UPDATE because DELETE is permanent!</li>
+  <li><strong>Mistake 2:</strong> Running DELETE in production without backing up data first.</li>
+  <li><strong>Mistake 3:</strong> Deleting when you should use soft delete. With soft delete, you can recover data; with hard delete, you can't.</li>
+  <li><strong>Mistake 4:</strong> Not understanding that DELETE is permanent. Many beginners think they can "undo" accidental deletes. You can't (without backups)!</li>
+  <li><strong>Mistake 5:</strong> Not testing the WHERE clause with SELECT before running DELETE.</li>
+</ul>
+
+<h5>Summary: DELETE</h5>
+
+<p>DELETE permanently removes data. Always use a WHERE clause and test it with SELECT first. Better yet, use soft delete (marking as deleted) instead of hard delete (permanent removal). In professional systems, you'll rarely see hard deletes; soft deletes are safer and more recoverable.</p>
+
+<hr>
+
+<h4>DISTINCT: Removing Duplicate Values</h4>
+
+<h5>What is DISTINCT?</h5>
+
+<p>DISTINCT removes duplicate values from your results. If you have 100 customers but only 20 different cities they live in, DISTINCT shows you only those 20 cities (not repeated 100 times).</p>
+
+<h5>The Problem It Solves</h5>
+
+<p>Imagine you query all cities where customers live. Every customer has a city, so you get 100 cities back. But there are only 20 unique cities—New York appears 15 times, Boston appears 8 times, Chicago appears 7 times, etc. That's a lot of repetition! DISTINCT removes the duplicates so you see each city only once.</p>
+
+<h5>Understanding DISTINCT</h5>
+
+<p><strong>Without DISTINCT:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT city FROM customers;
+
+/* Results: */
+New York
+Boston
+New York
+Chicago
+Boston
+New York
+...lots of repetition...</code></pre>
+
+<p><strong>With DISTINCT:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT DISTINCT city FROM customers;
+
+/* Results: */
+Boston
+Chicago
+New York
+...no repetition, each city once...</code></pre>
+
+<h5>Real-Life Example 1: Finding All Unique Cities</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT DISTINCT city FROM customers;</code></pre>
+
+<p><strong>What happens:</strong> The database returns every unique city where customers live, but each city appears only once (even if 100 customers live there).</p>
+
+<p><strong>In business:</strong> You're listing all cities your company serves (for a website, for expansion planning, etc.).</p>
+
+<h5>Real-Life Example 2: Counting Unique Values</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT COUNT(DISTINCT city) FROM customers;</code></pre>
+
+<p><strong>What happens:</strong> The database counts how many unique cities are represented. If you have customers in 25 cities, this returns 25 (not the total number of customers).</p>
+
+<p><strong>In business:</strong> "How many different cities do we serve?" Answer: 25.</p>
+
+<h5>Real-Life Example 3: DISTINCT with Multiple Columns</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT DISTINCT city, state FROM customers;</code></pre>
+
+<p><strong>What happens:</strong> The database returns unique combinations of city and state. (New York, NY) appears once. (Boston, MA) appears once.</p>
+
+<p><strong>Be careful!</strong> This returns unique combinations, not individual unique cities. If you have customers in both Phoenix, AZ and Phoenix, OR, both appear.</p>
+
+<h5>Important Terms Defined</h5>
+
+<ul>
+  <li><strong>Duplicate:</strong> The same value appearing more than once.</li>
+  <li><strong>Unique:</strong> Appearing only once; no duplicates.</li>
+  <li><strong>DISTINCT:</strong> A SQL command that filters out duplicates.</li>
+</ul>
+
+<h5>Common Mistakes Students Make</h5>
+
+<ul>
+  <li><strong>Mistake 1:</strong> Confusing DISTINCT with a WHERE clause. WHERE filters rows; DISTINCT removes duplicate values from your results.</li>
+  <li><strong>Mistake 2:</strong> Not understanding how DISTINCT works with multiple columns. It returns unique combinations, not unique individual columns.</li>
+  <li><strong>Mistake 3:</strong> Using COUNT(*) instead of COUNT(DISTINCT column). If you want to count unique cities, use COUNT(DISTINCT city), not COUNT(*).</li>
+</ul>
+
+<h5>Summary: DISTINCT</h5>
+
+<p>DISTINCT removes duplicate values. Use COUNT(DISTINCT column) to count unique values. When using DISTINCT with multiple columns, you get unique combinations, not unique individual columns.</p>
+
+<hr>
+
+<h4>LIKE: Finding Data That Matches a Pattern</h4>
+
+<h5>What is LIKE?</h5>
+
+<p>LIKE is a comparison operator that finds text matching a pattern. It's for fuzzy matching, not exact matches. Instead of "WHERE email = 'john@gmail.com'" (exact match), LIKE lets you say "WHERE email LIKE '%@gmail.com'" (anything ending with @gmail.com).</p>
+
+<h5>The Problem It Solves</h5>
+
+<p>You need to find customers whose name starts with "J", but you don't know their full name. You need to find all Gmail customers without listing each one individually. You need to find phone numbers in a specific format. LIKE does all this.</p>
+
+<h5>Understanding LIKE Patterns</h5>
+
+<p>LIKE uses two wildcard characters:</p>
+<ul>
+  <li><strong>%</strong> = any number of characters (including none)</li>
+  <li><strong>_</strong> = exactly one character</li>
+</ul>
+
+<h5>Real-Life Example 1: Finding Names That Start With a Letter</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, email FROM customers WHERE name LIKE 'J%';</code></pre>
+
+<p><strong>What this means:</strong></p>
+<ul>
+  <li>'J%' = starts with 'J', followed by any number of characters</li>
+  <li>Matches: James, John, Jennifer, Jared, etc.</li>
+  <li>Does NOT match: Charlie, Alice (doesn't start with J)</li>
+</ul>
+
+<p><strong>In business:</strong> You're looking for all customers whose names start with J (maybe J is your initial and you want to see all similar customers).</p>
+
+<h5>Real-Life Example 2: Finding Emails From a Specific Domain</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, email FROM customers WHERE email LIKE '%@gmail.com';</code></pre>
+
+<p><strong>What this means:</strong></p>
+<ul>
+  <li>'%@gmail.com' = anything, then @gmail.com</li>
+  <li>Matches: john@gmail.com, alice.smith@gmail.com, test123@gmail.com</li>
+  <li>Does NOT match: john@yahoo.com, alice@outlook.com (different domains)</li>
+</ul>
+
+<p><strong>In business:</strong> You're segmenting customers by email provider (Gmail users, Yahoo users, company email, etc.).</p>
+
+<h5>Real-Life Example 3: Finding Text Containing a Word Anywhere</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT product_name, description FROM products WHERE description LIKE '%waterproof%';</code></pre>
+
+<p><strong>What this means:</strong></p>
+<ul>
+  <li>'%waterproof%' = text containing "waterproof" anywhere</li>
+  <li>Matches: "This product is waterproof", "..., waterproof, ...", "Waterproof jacket", etc.</li>
+  <li>Does NOT match: "This product is water-resistant"</li>
+</ul>
+
+<p><strong>In business:</strong> You're searching for products with a specific feature mentioned in the description.</p>
+
+<h5>Real-Life Example 4: Using Underscore (_) for Fixed-Length Patterns</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, phone FROM customers WHERE phone LIKE '555-____-____';</code></pre>
+
+<p><strong>What this means:</strong></p>
+<ul>
+  <li>'555-____-____' = starts with "555-", then exactly 4 characters, "-", then exactly 4 characters</li>
+  <li>Matches: 555-1234-5678, 555-ABCD-EFGH (exactly 12 characters total)</li>
+  <li>Does NOT match: 555-123-5678 (only 3 characters after first 555-), 555-12345-5678 (too many characters)</li>
+</ul>
+
+<p><strong>In business:</strong> You're searching for phone numbers in a specific format.</p>
+
+<h5>Real-Life Example 5: Case Sensitivity and Wildcards</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT * FROM products WHERE product_name LIKE 'iphone%';</code></pre>
+
+<p><strong>Important note:</strong> In many databases, LIKE is case-insensitive by default. So 'iphone%' matches "iPhone", "IPHONE", "iphone", and "IpHoNe".</p>
+
+<p><strong>To make it case-sensitive (in some databases):</strong> Use LIKE BINARY (varies by database system).</p>
+
+<h5>Important Terms Defined</h5>
+
+<ul>
+  <li><strong>LIKE:</strong> A comparison operator for finding text patterns.</li>
+  <li><strong>% (percent):</strong> Wildcard meaning "any characters".</li>
+  <li><strong>_ (underscore):</strong> Wildcard meaning "exactly one character".</li>
+  <li><strong>Pattern:</strong> A template you're trying to match (like 'J%' for names starting with J).</li>
+  <li><strong>Case-insensitive:</strong> Uppercase and lowercase letters are treated as the same.</li>
+</ul>
+
+<h5>Common Mistakes Students Make</h5>
+
+<ul>
+  <li><strong>Mistake 1:</strong> Confusing % (multiple characters) with _ (one character).</li>
+  <li><strong>Mistake 2:</strong> Using LIKE for exact matches instead of =. "WHERE name LIKE 'John'" works but is slower than "WHERE name = 'John'".</li>
+  <li><strong>Mistake 3:</strong> Not knowing that LIKE is often case-insensitive. If you want case-sensitive matching, check your database documentation.</li>
+  <li><strong>Mistake 4:</strong> Forgetting wildcards. "WHERE email LIKE 'gmail.com'" doesn't work; you need "WHERE email LIKE '%gmail.com'".</li>
+</ul>
+
+<h5>Summary: LIKE</h5>
+
+<p>LIKE is for pattern matching. Use % for "any characters" and _ for "one character". Use = for exact matches and LIKE for fuzzy matching.</p>
+
+<hr>
+
+<h4>IN Operator: Matching Multiple Specific Values</h4>
+
+<h5>What is IN?</h5>
+
+<p>The IN operator lets you specify multiple values to match. Instead of "WHERE city = 'New York' OR city = 'Boston' OR city = 'Philadelphia'", you can write "WHERE city IN ('New York', 'Boston', 'Philadelphia')". It's cleaner and easier to read.</p>
+
+<h5>The Problem It Solves</h5>
+
+<p>If you need to find customers from 10 different cities, writing 10 OR clauses is tedious and error-prone. IN lets you list all 10 cities in one place, making the query cleaner and reducing mistakes.</p>
+
+<h5>Understanding IN</h5>
+
+<p><strong>Syntax:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT [columns] FROM [table] WHERE column IN (value1, value2, value3);</code></pre>
+
+<h5>Real-Life Example 1: Finding Customers From Specific Cities</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, city FROM customers 
+WHERE city IN ('New York', 'Boston', 'Philadelphia', 'Chicago');</code></pre>
+
+<p><strong>What happens:</strong> Returns all customers from any of these 4 cities. It's equivalent to:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>WHERE city = 'New York' OR city = 'Boston' OR city = 'Philadelphia' OR city = 'Chicago'</code></pre>
+
+<p><strong>But IN is much cleaner!</strong></p>
+
+<p><strong>In business:</strong> You're holding an event in four cities and want all customers from those cities.</p>
+
+<h5>Real-Life Example 2: Finding Customers With Specific Status Values</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT * FROM customers 
+WHERE status IN ('active', 'premium', 'trial');</code></pre>
+
+<p><strong>What happens:</strong> Returns customers whose status is active, premium, or trial. Excludes customers with other statuses (like 'inactive', 'banned', 'deleted').</p>
+
+<h5>Real-Life Example 3: Using NOT IN (Exclusion)</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, email FROM customers 
+WHERE status NOT IN ('inactive', 'banned', 'deleted');</code></pre>
+
+<p><strong>What happens:</strong> Returns all customers EXCEPT those with status inactive, banned, or deleted.</p>
+
+<p><strong>In business:</strong> You're creating a mailing list and want to exclude deleted/banned customers.</p>
+
+<h5>Real-Life Example 4: IN With Numbers</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT order_id, total FROM orders 
+WHERE order_id IN (101, 105, 142, 98);</code></pre>
+
+<p><strong>What happens:</strong> Returns orders with IDs 101, 105, 142, or 98.</p>
+
+<p><strong>In business:</strong> A customer calls and asks about four specific orders. You query those exact order IDs.</p>
+
+<h5>Real-Life Example 5: IN Combined With Other Conditions</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, salary FROM employees 
+WHERE department IN ('Sales', 'Marketing') AND salary > 60000;</code></pre>
+
+<p><strong>What happens:</strong> Returns employees who meet BOTH conditions:
+<ul>
+  <li>Department is Sales OR Marketing, AND</li>
+  <li>Salary is over 60,000</li>
+</ul>
+
+<p><strong>Result:</strong> Well-paid salespeople and marketers, but not well-paid people from other departments.</p>
+
+<h5>Important Terms Defined</h5>
+
+<ul>
+  <li><strong>IN:</strong> An operator that checks if a value matches any in a list.</li>
+  <li><strong>NOT IN:</strong> Opposite of IN; checks if a value doesn't match any in a list.</li>
+  <li><strong>List:</strong> A set of values enclosed in parentheses, separated by commas.</li>
+</ul>
+
+<h5>Common Mistakes Students Make</h5>
+
+<ul>
+  <li><strong>Mistake 1:</strong> Writing "WHERE city = IN ('New York', 'Boston')". That's wrong; remove the =. It should be "WHERE city IN (...)"".</li>
+  <li><strong>Mistake 2:</strong> Forgetting commas between values in the list.</li>
+  <li><strong>Mistake 3:</strong> Using IN for ranges. For ranges, use BETWEEN instead (covered next).</li>
+  <li><strong>Mistake 4:</strong> Not putting text values in quotes. "WHERE status IN ('active', 'pending')" is correct; "WHERE status IN (active, pending)" is wrong.</li>
+</ul>
+
+<h5>Summary: IN</h5>
+
+<p>IN is a cleaner way to write multiple OR conditions. Use IN for specific values, BETWEEN for ranges. Always quote text values in the list.</p>
+
+<hr>
+
+<h4>BETWEEN: Finding Values Within a Range</h4>
+
+<h5>What is BETWEEN?</h5>
+
+<p>BETWEEN finds values within a specified range. Instead of "WHERE age > 20 AND age < 65", you can write "WHERE age BETWEEN 20 AND 65". It's cleaner and easier to read.</p>
+
+<h5>The Problem It Solves</h5>
+
+<p>You want records with values in a specific range (ages 20-65, prices $100-$500, dates Jan-Dec 2024). BETWEEN makes this simple and clear.</p>
+
+<h5>Understanding BETWEEN</h5>
+
+<p><strong>Syntax:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT [columns] FROM [table] 
+WHERE column BETWEEN value1 AND value2;</code></pre>
+
+<p><strong>Important: BETWEEN is inclusive.</strong> It includes both the start and end values.</p>
+
+<h5>Real-Life Example 1: Age Range</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, age FROM customers 
+WHERE age BETWEEN 18 AND 65;</code></pre>
+
+<p><strong>What happens:</strong> Returns customers aged 18, 19, 20, ..., 64, 65 (includes both 18 and 65).</p>
+
+<p><strong>Equivalent to:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>WHERE age >= 18 AND age <= 65</code></pre>
+
+<h5>Real-Life Example 2: Price Range</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT product_name, price FROM products 
+WHERE price BETWEEN 50 AND 200;</code></pre>
+
+<p><strong>What happens:</strong> Returns products costing $50, $75, $150, $200, etc. (anything from $50 to $200 inclusive).</p>
+
+<p><strong>In business:</strong> You're browsing products in a specific price range.</p>
+
+<h5>Real-Life Example 3: Date Range</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT order_id, customer_name, order_date FROM orders 
+WHERE order_date BETWEEN '2024-01-01' AND '2024-12-31';</code></pre>
+
+<p><strong>What happens:</strong> Returns all orders placed during 2024 (from Jan 1 to Dec 31 inclusive).</p>
+
+<p><strong>In business:</strong> You're generating annual reports for 2024.</p>
+
+<h5>Real-Life Example 4: Using NOT BETWEEN (Exclusion)</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, salary FROM employees 
+WHERE salary NOT BETWEEN 40000 AND 60000;</code></pre>
+
+<p><strong>What happens:</strong> Returns employees earning less than $40,000 OR more than $60,000. Excludes the $40,000-$60,000 range.</p>
+
+<p><strong>In business:</strong> You're finding extremely under-paid or over-paid employees (potential errors or outliers).</p>
+
+<h5>Important Terms Defined</h5>
+
+<ul>
+  <li><strong>BETWEEN:</strong> An operator that checks if a value is within a specified range.</li>
+  <li><strong>Range:</strong> A set of values from a start point to an end point.</li>
+  <li><strong>Inclusive:</strong> Includes the start and end values.</li>
+</ul>
+
+<h5>Common Mistakes Students Make</h5>
+
+<ul>
+  <li><strong>Mistake 1:</strong> Forgetting that BETWEEN is inclusive. It includes both the start and end values!</li>
+  <li><strong>Mistake 2:</strong> Putting values in the wrong order. "BETWEEN 200 AND 50" doesn't work; put the smaller value first.</li>
+  <li><strong>Mistake 3:</strong> Using BETWEEN for non-numeric values when the order isn't clear. BETWEEN works with dates, but make sure your date format is correct.</li>
+</ul>
+
+<h5>Summary: BETWEEN</h5>
+
+<p>BETWEEN finds values within a range. It's inclusive (includes both start and end). Put the smaller value first. Use BETWEEN for ranges; use IN for specific values.</p>
+
+<hr>
+
+<h4>NULL Handling: Understanding Missing Data</h4>
+
+<h5>What is NULL?</h5>
+
+<p>NULL is a special value meaning "no value" or "unknown". It's not zero, not an empty string, not false—it's the absence of a value. When a customer doesn't provide their phone number, that cell contains NULL.</p>
+
+<h5>The Problem It Causes</h5>
+
+<p>NULL breaks normal comparison logic. "WHERE phone = NULL" doesn't work. "WHERE phone != NULL" also doesn't work. NULL requires special handling: "WHERE phone IS NULL" or "WHERE phone IS NOT NULL".</p>
+
+<h5>Understanding NULL</h5>
+
+<p><strong>NULL is tricky because:</strong></p>
+<ul>
+  <li>NULL = NULL returns UNKNOWN (not true!)</li>
+  <li>NULL != NULL also returns UNKNOWN</li>
+  <li>Any comparison with NULL returns UNKNOWN</li>
+  <li>UNKNOWN means the row is excluded from results</li>
+</ul>
+
+<h5>Real-Life Example 1: Finding Customers With Missing Phone Numbers</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, email FROM customers WHERE phone IS NULL;</code></pre>
+
+<p><strong>What happens:</strong> Returns customers who didn't provide a phone number (phone column is NULL).</p>
+
+<p><strong>WRONG way (doesn't work):</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>WHERE phone = NULL;  /* This returns nothing! */</code></pre>
+
+<p><strong>CORRECT way:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>WHERE phone IS NULL;</code></pre>
+
+<h5>Real-Life Example 2: Finding Customers With Phone Numbers</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT name, phone FROM customers WHERE phone IS NOT NULL;</code></pre>
+
+<p><strong>What happens:</strong> Returns only customers who provided a phone number (phone is not NULL).</p>
+
+<p><strong>In business:</strong> You're doing a phone survey and need only customers you can call.</p>
+
+<h5>Real-Life Example 3: Handling NULL in Reports (COALESCE Function)</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT 
+  name,
+  COALESCE(phone, 'No phone provided') AS contact_number
+FROM customers;</code></pre>
+
+<p><strong>What COALESCE does:</strong> If phone is NULL, display "No phone provided". Otherwise, display the phone number.</p>
+
+<p><strong>Result:</strong> Instead of showing NULL (ugly), your report shows a friendly message.</p>
+
+<p><strong>In business:</strong> Your report looks professional instead of showing "NULL" cells.</p>
+
+<h5>Real-Life Example 4: More Complex NULL Handling</h5>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>SELECT 
+  name,
+  COALESCE(phone, COALESCE(email, 'No contact info'))
+FROM customers;</code></pre>
+
+<p><strong>What this does:</strong></p>
+<ul>
+  <li>If phone exists, show it</li>
+  <li>If phone is NULL, try email</li>
+  <li>If both are NULL, show "No contact info"</li>
+</ul>
+
+<p><strong>Building a contact priority:</strong> Phone > Email > Nothing.</p>
+
+<h5>Important Terms Defined</h5>
+
+<ul>
+  <li><strong>NULL:</strong> A special value meaning "no value" or "missing data".</li>
+  <li><strong>IS NULL:</strong> Tests whether a value is NULL.</li>
+  <li><strong>IS NOT NULL:</strong> Tests whether a value is not NULL (contains data).</li>
+  <li><strong>COALESCE:</strong> Returns the first non-NULL value from a list.</li>
+</ul>
+
+<h5>Common Mistakes Students Make</h5>
+
+<ul>
+  <li><strong>Mistake 1:</strong> Using = NULL or != NULL instead of IS NULL / IS NOT NULL.</li>
+  <li><strong>Mistake 2:</strong> Not understanding that NULL comparisons return UNKNOWN (and UNKNOWN rows are excluded from results).</li>
+  <li><strong>Mistake 3:</strong> Forgetting that columns might contain NULL. When you write WHERE age > 18, you're excluding people with NULL age (maybe they didn't enter their age).</li>
+  <li><strong>Mistake 4:</strong> Not using COALESCE to display friendly values instead of NULL.</li>
+</ul>
+
+<h5>Summary: NULL Handling</h5>
+
+<p>NULL means "no value". Use IS NULL and IS NOT NULL for NULL checks. Use COALESCE to replace NULL with friendly values. All comparisons with NULL return UNKNOWN, so NULL rows are excluded.</p>
+
+<hr>
+
+<h4>Data Types in SQL: Understanding What Type of Data Each Column Holds</h4>
+
+<h5>What Are Data Types?</h5>
+
+<p>Data types define what kind of data can be stored in a column. Every column declares its type when the table is created. You can't put text in a number column (the database will reject it). Understanding data types is critical for writing good SQL.</p>
+
+<h5>Why Data Types Matter</h5>
+
+<p>Data types prevent mistakes, save storage space, and enable the database to optimize queries. If salary is defined as INT (integer), the database can run COUNT and SUM operations efficiently. If salary is text, these operations fail or are very slow.</p>
+
+<h5>Common Data Types - Complete Reference</h5>
+
+<table border="1" cellspacing="0" cellpadding="10" style="width: 100%; border-collapse: collapse;">
+  <tr style="background-color: #f2f2f2;">
+    <th>Data Type</th>
+    <th>Description</th>
+    <th>Example Values</th>
+    <th>Use Case</th>
+    <th>typical Storage</th>
+  </tr>
+  <tr>
+    <td><strong>INT</strong></td>
+    <td>Integer number (whole number, no decimals)</td>
+    <td>25, 1000, -50, 0</td>
+    <td>Age, quantity, student ID, count of items</td>
+    <td>4 bytes</td>
+  </tr>
+  <tr>
+    <td><strong>DECIMAL or NUMERIC</strong></td>
+    <td>Decimal number (precise fractional values)</td>
+    <td>19.99, 1000.50, -3.14</td>
+    <td>Price, salary, measurement, financial calculations</td>
+    <td>Variable (5-17 bytes)</td>
+  </tr>
+  <tr>
+    <td><strong>VARCHAR</strong></td>
+    <td>Variable-length text (up to a maximum length you specify)</td>
+    <td>'John Smith', 'hello@example.com', 'Software Engineer'</td>
+    <td>Names, emails, descriptions, titles</td>
+    <td>1-65,535 bytes (you specify max)</td>
+  </tr>
+  <tr>
+    <td><strong>CHAR</strong></td>
+    <td>Fixed-length text (always the same length)</td>
+    <td>'CA', 'NY', 'TX' (for state codes)</td>
+    <td>State codes (2 chars), country codes, fixed-format data</td>
+    <td>Fixed number of bytes</td>
+  </tr>
+  <tr>
+    <td><strong>DATE</strong></td>
+    <td>Date value (year, month, day)</td>
+    <td>'2024-01-15', '2025-12-25'</td>
+    <td>Birth dates, hire dates, order dates</td>
+    <td>3 bytes</td>
+  </tr>
+  <tr>
+    <td><strong>DATETIME or TIMESTAMP</strong></td>
+    <td>Date and time together</td>
+    <td>'2024-01-15 14:30:45', '2024-12-25 23:59:59'</td>
+    <td>When something happened (exact moment), event times, log entries</td>
+    <td>8 bytes</td>
+  </tr>
+  <tr>
+    <td><strong>BOOLEAN</strong></td>
+    <td>True/False value</td>
+    <td>TRUE, FALSE (sometimes 1, 0)</td>
+    <td>Is active? Is deleted? Has permission? Subscribe to newsletter?</td>
+    <td>1 byte</td>
+  </tr>
+  <tr>
+    <td><strong>TEXT</strong></td>
+    <td>Large text (very long paragraphs)</td>
+    <td>Product descriptions, blog posts, product reviews</td>
+    <td>Very long text content</td>
+    <td>Up to 4GB (varies by database)</td>
+  </tr>
+</table>
+
+<h5>Real-Life Examples of Data Types in Context</h5>
+
+<p><strong>Example: E-commerce Product Table</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>CREATE TABLE products (
+  product_id INT,              /* Whole number ID */
+  product_name VARCHAR(100),   /* Text up to 100 characters */
+  price DECIMAL(10, 2),        /* 10 digits total, 2 after decimal (like $9999.99) */
+  quantity_in_stock INT,       /* Whole number quantity */
+  description TEXT,            /* Long text for full description */
+  date_added DATE,             /* Just the date, no time */
+  last_updated DATETIME,       /* Date and time of last change */
+  is_active BOOLEAN            /* Yes or No: is this product for sale? */
+);</code></pre>
+
+<p><strong>Why each type matters:</strong></p>
+<ul>
+  <li>product_name is VARCHAR, not INT (names are text, not numbers)</li>
+  <li>price is DECIMAL, not INT (prices have cents: $19.99)</li>
+  <li>quantity_in_stock is INT (you count items: 5, 10, 100)</li>
+  <li>description is TEXT (very long text, like a full paragraph)</li>
+  <li>date_added is DATE (you don't need the exact time, just the date)</li>
+  <li>last_updated is DATETIME (you want the exact moment: 3:30 PM on Jan 15, 2024)</li>
+  <li>is_active is BOOLEAN (yes/no flag)</li>
+</ul>
+
+<h5>Real-Life Examples: Matching Data Type to Use Case</h5>
+
+<p><strong>Age (INT vs DECIMAL):</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* CORRECT: Age is a whole number */
+age INT
+
+/* WRONG: Age as DECIMAL (25.5 years old? That doesn't make sense) */
+age DECIMAL</code></pre>
+
+<p><strong>Price (DECIMAL vs INT):</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* CORRECT: Price can have cents */
+price DECIMAL(10, 2)  /* Allows $9999.99 */
+
+/* WRONG: Price as INT (can't represent $19.99, only $19) */
+price INT</code></pre>
+
+<p><strong>Email (VARCHAR vs CHAR):</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* CORRECT: Email length varies */
+email VARCHAR(100)  /* Different emails have different lengths */
+
+/* WRONG: Email as CHAR (would waste space on short emails, truncate long ones) */
+email CHAR(100)  /* CHAR is fixed-length; wastes space */</p>
+
+</h5>
+
+<h5>Common Mistakes Students Make</h5>
+
+<ul>
+  <li><strong>Mistake 1:</strong> Storing numbers as VARCHAR when they should be INT or DECIMAL. Then you can't do math (SUM, COUNT, AVG) easily.</li>
+  <li><strong>Mistake 2:</strong> Using INT for prices instead of DECIMAL. You lose precision: $19.99 becomes $19.</li>
+  <li><strong>Mistake 3:</strong> Using CHAR for fields of varying length. CHAR is fixed-length and wastes space.</li>
+  <li><strong>Mistake 4:</strong> Using TEXT for small values like names. VARCHAR is more efficient.</li>
+  <li><strong>Mistake 5:</strong> Using DATE when you need DATETIME. If you need exact times, use DATETIME not DATE.</li>
+  <li><strong>Mistake 6:</strong> Storing boolean as INT (0/1) instead of BOOLEAN type. The BOOLEAN type is clearer and more explicit.</li>
+</ul>
+
+<h5>Summary: Data Types</h5>
+
+<p>Choose the right data type for each column. Use INT for whole numbers, DECIMAL for prices/measurements, VARCHAR for text of varying length, DATE for just dates, DATETIME for exact moments, and BOOLEAN for yes/no values. The right data type makes queries efficient and prevents errors.</p>
+
+<hr>
+
+<h4>Best Practices: Writing Safe, Efficient SQL</h4>
+
+<h5>Best Practice 1: Always Use WHERE Clauses (When Updating or Deleting)</h5>
+
+<p><strong>Rule:</strong> Every UPDATE and DELETE should have a WHERE clause. Without it, you risk updating or deleting everything.</p>
+
+<pre><code>/* CORRECT */
+UPDATE customers SET status = 'inactive' WHERE age > 80;
+DELETE FROM orders WHERE status = 'canceled';
+
+/* EXTREMELY DANGEROUS - missing WHERE clause */
+UPDATE customers SET status = 'inactive';  /* Changes EVERY customer! */
+DELETE FROM orders;  /* Deletes ALL orders! */</code></pre>
+
+<h5>Best Practice 2: Test Your WHERE Clause With SELECT First</h5>
+
+<p><strong>Rule:</strong> Before executing UPDATE or DELETE, use SELECT with the same WHERE clause to verify you're targeting the right rows.</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Step 1: Test the WHERE clause */
+SELECT * FROM customers WHERE age > 80;  /* Shows which rows will be affected */
+
+/* Step 2: If results look correct, run UPDATE */
+UPDATE customers SET status = 'inactive' WHERE age > 80;</code></pre>
+
+<h5>Best Practice 3: Be Specific With Column Selection</h5>
+
+<p><strong>Rule:</strong> Use SELECT specific_column1, specific_column2 instead of SELECT *. It's more efficient and clearer about your intent.</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* GOOD - you get exactly what you need */
+SELECT name, email, phone FROM customers WHERE city = 'New York';
+
+/* NOT GREAT - returns all columns, even ones you don't need */
+SELECT * FROM customers WHERE city = 'New York';</code></pre>
+
+<h5>Best Practice 4: Use Soft Deletes Instead of Permanent Deletes</h5>
+
+<p><strong>Rule:</strong> Mark rows as deleted (UPDATE with deleted = TRUE) instead of permanently removing them (DELETE). This preserves data and allows recovery.</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* GOOD - data is preserved, can be recovered */
+UPDATE customers SET deleted = TRUE WHERE customer_id = 42;
+
+/* Then when selecting, filter out deleted: */
+SELECT * FROM customers WHERE deleted != TRUE;
+
+/* RISKY - permanent loss of data */
+DELETE FROM customers WHERE customer_id = 42;</code></pre>
+
+<h5>Best Practice 5: Use Meaningful Column Aliases for Clarity</h5>
+
+<p><strong>Rule:</strong> Use AS to rename columns in your results so they're clear.</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* CLEAR - column names explain what each value is */
+SELECT 
+  name AS customer_name,
+  email AS email_address,
+  phone AS contact_number
+FROM customers;
+
+/* UNCLEAR - abbreviated or confusing names */
+SELECT 
+  nm, 
+  e, 
+  ph  
+FROM customers;</code></pre>
+
+<h5>Best Practice 6: Use ORDER BY for Consistent Results</h5>
+
+<p><strong>Rule:</strong> When using LIMIT and OFFSET (pagination), always include ORDER BY to ensure consistent ordering across pages.</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* CORRECT - consistent ordering ensures no missing or duplicate rows */
+SELECT * FROM products 
+ORDER BY product_id 
+LIMIT 20;
+
+/* RISKY - without ORDER BY, different queries might return rows in different orders */
+SELECT * FROM products LIMIT 20;</code></pre>
+
+<h5>Best Practice 7: Use Parameterized Queries (In Application Code)</h5>
+
+<p><strong>Rule:</strong> Never concatenate user input directly into SQL queries. Use parameterized queries instead.</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* WRONG - vulnerable to SQL injection attacks */
+query = "SELECT * FROM customers WHERE email = '" + user_input + "'";
+
+/* CORRECT - uses parameters (exact syntax varies by language/database) */
+query = "SELECT * FROM customers WHERE email = ?";
+parameters = [user_input];  /* User input is passed separately, safely */</code></pre>
+
+<h5>Best Practice 8: Use Appropriate Data Types</h5>
+
+<p><strong>Rule:</strong> Choose the right data type for each column (INT for numbers, VARCHAR for text, DECIMAL for money, etc.).</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* GOOD data types */
+CREATE TABLE employees (
+  id INT,
+  name VARCHAR(50),
+  salary DECIMAL(10, 2),
+  hire_date DATE,
+  is_active BOOLEAN
+);
+
+/* POOR data types */
+CREATE TABLE employees (
+  id VARCHAR(50),  /* ID as text? Inefficient and error-prone */
+  name VARCHAR(50),
+  salary VARCHAR(50),  /* Can't do math on text salary values */
+  hire_date VARCHAR(50),  /* Date as text? Hard to sort and compare */
+  is_active VARCHAR(5)  /* Boolean as text? Use BOOLEAN instead */
+);</code></pre>
+
+<h5>Best Practice 9: Use Meaningful WHERE Conditions</h5>
+
+<p><strong>Rule:</strong> Create clear, specific WHERE conditions. Avoid ambiguity and over-broad filters.</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* CLEAR - specific and purposeful */
+SELECT * FROM orders WHERE status = 'pending' AND created_date > '2024-01-01';
+
+/* VAGUE - unclear what results you're looking for */
+SELECT * FROM orders WHERE not not status = 'active';</code></pre>
+
+<h5>Best Practice 10: Document Complex Queries With Comments</h5>
+
+<p><strong>Rule:</strong> For complex queries, add comments explaining the business logic.</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* 
+   This query finds customers in the Northeast region
+   who purchased in 2024 and spent more than $500.
+   Used for Year-End Holiday Campaign email list.
+*/
+SELECT name, email FROM customers
+WHERE region IN ('NE', 'NY', 'PA', 'NJ', 'CT', 'MA')
+  AND last_purchase_date BETWEEN '2024-01-01' AND '2024-12-31'
+  AND total_spending > 500;</code></pre>
+
+<h5>Summary: Best Practices</h5>
+
+<p>Always use WHERE clauses for safety. Test before executing. Be specific about columns. Use soft deletes. Add meaningful aliases. Ensure consistent ordering. Use parameterized queries. Choose appropriate data types. Write clear WHERE conditions. Document complex queries.</p>
+
+<hr>
+
+<h3>Summary: SQL Basics Mastery</h3>
+
+<p>Congratulations! You've mastered the fundamentals of SQL:</p>
+
+<ul>
+  <li><strong>SELECT:</strong> How to retrieve data from tables.</li>
+  <li><strong>WHERE:</strong> How to filter data to get exactly what you need.</li>
+  <li><strong>Comparison Operators:</strong> The building blocks of WHERE conditions.</li>
+  <li><strong>ORDER BY:</strong> How to sort your results meaningfully.</li>
+  <li><strong>LIMIT/OFFSET:</strong> How to control result sets and create pagination.</li>
+  <li><strong>INSERT:</strong> How to add new data to tables.</li>
+  <li><strong>UPDATE:</strong> How to modify existing data (with safety warnings!).</li>
+  <li><strong>DELETE:</strong> How to remove data (permanently and carefully!).</li>
+  <li><strong>DISTINCT:</strong> How to remove duplicate values.</li>
+  <li><strong>LIKE:</strong> How to find patterns in text.</li>
+  <li><strong>IN:</strong> How to specify multiple specific values.</li>
+  <li><strong>BETWEEN:</strong> How to find values in a range.</li>
+  <li><strong>NULL Handling:</strong> How to handle missing data properly.</li>
+  <li><strong>Data Types:</strong> How to understand what type of data each column contains.</li>
+  <li><strong>Best Practices:</strong> How to write safe, efficient, professional SQL.</li>
+</ul>
+
+<p>These concepts are your foundation. Master them deeply, and you can tackle any database task. Advanced SQL builds on these basics—you won't understand JOINs, GROUP BY, aggregation functions, or subqueries until you're comfortable with this fundamentals.</p>
+
+<p><strong>Continue practicing:</strong> Write queries every day. Start with simple SELECT statements. Gradually add WHERE clauses, ORDER BY, LIMIT. Then practice INSERT, UPDATE, and DELETE. Test everything. Verify your results. Never trust your first attempt—always double-check.</p>
+
+<p><strong>Next Steps:</strong> Once you're completely comfortable with these basics, you're ready for advanced SQL topics: JOINs (combining data from multiple tables), GROUP BY and aggregate functions (summarizing data), subqueries (nested queries), and database design principles.</p>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>
+
+<p>SELECT is the most common SQL command:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Get all columns from users table */
+SELECT * FROM users;
+
+/* Get specific columns */
+SELECT name, email FROM users;
+
+/* Get with alias (rename columns in output) */
+SELECT name AS user_name, email AS user_email FROM users;</code></pre>
+
+<h4>WHERE - Filtering Data</h4>
+
+<p>WHERE filters results based on conditions:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Simple condition */
+SELECT * FROM users WHERE age > 18;
+
+/* Multiple conditions */
+SELECT * FROM users WHERE age > 18 AND status = 'active';
+
+/* Using OR */
+SELECT * FROM users WHERE city = 'New York' OR city = 'Boston';
+
+/* NOT operator */
+SELECT * FROM users WHERE NOT city = 'New York';</code></pre>
+
+<h4>Comparison Operators</h4>
+
+<table>
+  <tr>
+    <th>Operator</th>
+    <th>Meaning</th>
+    <th>Example</th>
+  </tr>
+  <tr>
+    <td>=</td>
+    <td>Equal</td>
+    <td>WHERE age = 25</td>
+  </tr>
+  <tr>
+    <td>!=, &lt;&gt;</td>
+    <td>Not equal</td>
+    <td>WHERE status != 'inactive'</td>
+  </tr>
+  <tr>
+    <td>&gt;</td>
+    <td>Greater than</td>
+    <td>WHERE salary > 50000</td>
+  </tr>
+  <tr>
+    <td>&lt;</td>
+    <td>Less than</td>
+    <td>WHERE age &lt; 30</td>
+  </tr>
+  <tr>
+    <td>&gt;=</td>
+    <td>Greater or equal</td>
+    <td>WHERE score &gt;= 80</td>
+  </tr>
+  <tr>
+    <td>&lt;=</td>
+    <td>Less or equal</td>
+    <td>WHERE age &lt;= 65</td>
+  </tr>
+</table>
+
+<h4>ORDER BY - Sorting Results</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Sort ascending (default) */
+SELECT * FROM users ORDER BY name ASC;
+
+/* Sort descending */
+SELECT * FROM users ORDER BY age DESC;
+
+/* Sort by multiple columns */
+SELECT * FROM users ORDER BY department ASC, salary DESC;
+
+/* Sort by column position */
+SELECT name, salary FROM users ORDER BY 2 DESC;</code></pre>
+
+<h4>LIMIT - Restricting Results</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Get first 10 records */
+SELECT * FROM users LIMIT 10;
+
+/* Get 10 records starting from position 20 (offset) */
+SELECT * FROM users LIMIT 10 OFFSET 20;
+
+/* Alternative syntax */
+SELECT * FROM users LIMIT 20, 10;</code></pre>
+
+<h4>INSERT - Adding Data</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Insert single row */
+INSERT INTO users (name, email, age)
+VALUES ('John', 'john@example.com', 25);
+
+/* Insert multiple rows */
+INSERT INTO users (name, email, age)
+VALUES 
+  ('Jane', 'jane@example.com', 28),
+  ('Bob', 'bob@example.com', 32),
+  ('Alice', 'alice@example.com', 27);
+
+/* Insert all columns (order matters) */
+INSERT INTO users
+VALUES (1, 'John', 'john@example.com', 25, 'active');</code></pre>
+
+<h4>UPDATE - Modifying Data</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Update single value */
+UPDATE users
+SET age = 26
+WHERE name = 'John';
+
+/* Update multiple values */
+UPDATE users
+SET age = 30, status = 'inactive'
+WHERE id = 5;
+
+/* Increment value */
+UPDATE users
+SET salary = salary + 5000
+WHERE department = 'Sales';
+
+/* WARNING: Never forget WHERE clause! */
+/* This updates ALL rows! */
+UPDATE users SET status = 'active';  /* DANGER! */</code></pre>
+
+<h4>DELETE - Removing Data</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Delete specific row */
+DELETE FROM users WHERE id = 5;
+
+/* Delete multiple rows */
+DELETE FROM users WHERE age < 18;
+
+/* Delete all rows (be careful!) */
+DELETE FROM users;  /* DANGER! */
+
+/* Better practice: use UPDATE to mark as deleted */
+UPDATE users SET deleted = TRUE WHERE id = 5;</code></pre>
+
+<h4>DISTINCT - Getting Unique Values</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Get unique cities */
+SELECT DISTINCT city FROM users;
+
+/* Count unique values */
+SELECT COUNT(DISTINCT city) FROM users;</code></pre>
+
+<h4>LIKE - Pattern Matching</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Starts with */
+SELECT * FROM users WHERE name LIKE 'J%';
+
+/* Ends with */
+SELECT * FROM users WHERE email LIKE '%@gmail.com';
+
+/* Contains */
+SELECT * FROM users WHERE name LIKE '%john%';
+
+/* Specific pattern */
+SELECT * FROM users WHERE phone LIKE '555-____';</code></pre>
+
+<h4>IN - Multiple Values</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Instead of multiple OR conditions */
+SELECT * FROM users 
+WHERE city IN ('New York', 'Boston', 'Philadelphia');
+
+/* Equivalent to */
+SELECT * FROM users
+WHERE city = 'New York' OR city = 'Boston' OR city = 'Philadelphia';
+
+/* Using NOT IN */
+SELECT * FROM users WHERE status NOT IN ('deleted', 'banned');</code></pre>
+
+<h4>BETWEEN - Range Queries</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Get ages between 20 and 30 */
+SELECT * FROM users WHERE age BETWEEN 20 AND 30;
+
+/* Get records in date range */
+SELECT * FROM orders
+WHERE order_date BETWEEN '2024-01-01' AND '2024-12-31';</code></pre>
+
+<h4>NULL Handling</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Check for NULL */
+SELECT * FROM users WHERE phone IS NULL;
+
+/* Check for NOT NULL */
+SELECT * FROM users WHERE phone IS NOT NULL;
+
+/* COALESCE - replace NULL with default value */
+SELECT name, COALESCE(phone, 'No phone') FROM users;</code></pre>
+
+<h4>Data Types in SQL</h4>
+
+<table>
+  <tr>
+    <th>Type</th>
+    <th>Description</th>
+    <th>Example</th>
+  </tr>
+  <tr>
+    <td>INT</td>
+    <td>Integer number</td>
+    <td>25, 1000</td>
+  </tr>
+  <tr>
+    <td>DECIMAL</td>
+    <td>Decimal number</td>
+    <td>19.99, 1000.50</td>
+  </tr>
+  <tr>
+    <td>VARCHAR</td>
+    <td>Variable text</td>
+    <td>'John', 'john@example.com'</td>
+  </tr>
+  <tr>
+    <td>DATE</td>
+    <td>Date value</td>
+    <td>'2024-01-15'</td>
+  </tr>
+  <tr>
+    <td>DATETIME</td>
+    <td>Date and time</td>
+    <td>'2024-01-15 14:30:00'</td>
+  </tr>
+  <tr>
+    <td>BOOLEAN</td>
+    <td>True/False</td>
+    <td>TRUE, FALSE</td>
+  </tr>
+</table>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li><strong>Always use WHERE:</strong> Be specific about what you want</li>
+  <li><strong>Test DELETE:</strong> Use SELECT first with same WHERE clause</li>
+  <li><strong>Use LIMIT in development:</strong> Test with small datasets first</li>
+  <li><strong>Use transactions:</strong> Group related operations</li>
+  <li><strong>Index frequently used columns:</strong> Speeds up queries</li>
+  <li><strong>Use parameterized queries:</strong> Prevents SQL injection</li>
+</ul>
+
+<p>These basics form the foundation of all SQL work. Master them, and you can handle most database tasks!</p>
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Basics</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Basics</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Sql</h4>
+  <ul>
+    <li>Normalization and schema design</li>
+    <li>Joins and relational queries</li>
+    <li>Indexes and performance</li>
+    <li>Transactions and isolation levels</li>
+    <li>Aggregation and GROUP BY</li>
+    <li>CTEs and subqueries</li>
+    <li>Query optimization and EXPLAIN</li>
+    <li>Constraints and data integrity</li>
+    <li>Views and materialized views</li>
+    <li>Window functions and analytics</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

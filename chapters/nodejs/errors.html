@@ -1,0 +1,233 @@
+<h3>Error Handling in Node.js</h3>
+
+<p>Error handling is critical for building reliable applications. Unhandled errors can crash your server, causing downtime. Proper error handling allows you to recover gracefully and inform users of problems.</p>
+
+<h4>Types of Errors</h4>
+
+<table>
+  <tr>
+    <th>Error Type</th>
+    <th>Cause</th>
+    <th>Example</th>
+  </tr>
+  <tr>
+    <td>Syntax Error</td>
+    <td>Invalid code - caught at parse time</td>
+    <td>Missing semicolon, invalid syntax</td>
+  </tr>
+  <tr>
+    <td>Runtime Error</td>
+    <td>Code executes but fails</td>
+    <td>Undefined variable, null reference</td>
+  </tr>
+  <tr>
+    <td>Operational Error</td>
+    <td>Expected runtime errors</td>
+    <td>Database connection failed, file not found</td>
+  </tr>
+  <tr>
+    <td>Logic Error</td>
+    <td>Code doesn't behave as expected</td>
+    <td>Wrong calculation, bad business logic</td>
+  </tr>
+</table>
+
+<h4>Try-Catch Blocks</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Catch synchronous errors */
+try {
+  const result = JSON.parse('invalid json');
+} catch (error) {
+  console.error('Parse error:', error.message);
+}
+
+/* Catch async errors with async/await */
+async function getUser(id) {
+  try {
+    const response = await fetch(`/api/users/${id}`);
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error('Fetch error:', error);
+    throw error; /* Re-throw to caller */
+  }
+}</code></pre>
+
+<h4>Express Error Handling Middleware</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Must have 4 parameters to be error handler */
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  
+  const status = err.status || 500;
+  const message = err.message || 'Internal Server Error';
+  
+  res.status(status).json({
+    error: {
+      status,
+      message
+    }
+  });
+});
+
+/* Use after all other middleware and routes */
+app.use(errorHandler);</code></pre>
+
+<h4>Throwing Custom Errors</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Create custom error class */
+class ValidationError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'ValidationError';
+    this.status = 400;
+  }
+}
+
+/* Use in route handlers */
+app.post('/users', (req, res, next) => {
+  if (!req.body.email) {
+    return next(new ValidationError('Email is required'));
+  }
+  res.json({ created: true });
+});
+
+/* Error middleware catches it */
+app.use((err, req, res, next) => {
+  if (err instanceof ValidationError) {
+    return res.status(400).json({ error: err.message });
+  }
+  res.status(500).json({ error: 'Server error' });
+});</code></pre>
+
+<h4>Handling Promises</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Promise rejection without catch */
+app.get('/users/:id', (req, res) => {
+  User.findById(req.params.id)
+    .then(user => res.json(user))
+    /* Missing .catch() - rejected promise goes unhandled! */
+});
+
+/* Proper error handling */
+app.get('/users/:id', (req, res, next) => {
+  User.findById(req.params.id)
+    .then(user => {
+      if (!user) {
+        return res.status(404).json({ error: 'Not found' });
+      }
+      res.json(user);
+    })
+    .catch(next); /* Pass to error handler */
+});
+
+/* Or with async/await */
+app.get('/users/:id', async (req, res, next) => {
+  try {
+    const user = await User.findById(req.params.id);
+    if (!user) {
+      return res.status(404).json({ error: 'Not found' });
+    }
+    res.json(user);
+  } catch (error) {
+    next(error);
+  }
+});</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Always use try-catch with async/await</li>
+  <li>Always attach .catch() to promises</li>
+  <li>Use error middleware for centralized handling</li>
+  <li>Never send detailed errors to clients (security risk)</li>
+  <li>Log errors for debugging</li>
+  <li>Distinguish operational vs programmer errors</li>
+  <li>Return appropriate HTTP status codes</li>
+</ul>
+
+<h4>HTTP Status Codes for Errors</h4>
+
+<table>
+  <tr>
+    <th>Code</th>
+    <th>Meaning</th>
+    <th>Use When</th>
+  </tr>
+  <tr>
+    <td>400</td>
+    <td>Bad Request</td>
+    <td>Invalid input from client</td>
+  </tr>
+  <tr>
+    <td>401</td>
+    <td>Unauthorized</td>
+    <td>Missing authentication</td>
+  </tr>
+  <tr>
+    <td>403</td>
+    <td>Forbidden</td>
+    <td>Authenticated but no permission</td>
+  </tr>
+  <tr>
+    <td>404</td>
+    <td>Not Found</td>
+    <td>Resource doesn't exist</td>
+  </tr>
+  <tr>
+    <td>500</td>
+    <td>Server Error</td>
+    <td>Unexpected server error</td>
+  </tr>
+</table>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Errors</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Errors</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Nodejs</h4>
+  <ul>
+    <li>Event loop and asynchronous patterns</li>
+    <li>Modules (CommonJS/ESM) and package management</li>
+    <li>Streams and buffers</li>
+    <li>File system and process APIs</li>
+    <li>Express and HTTP servers</li>
+    <li>Middleware and routing</li>
+    <li>Error handling and logging</li>
+    <li>Testing and debugging</li>
+    <li>Performance and clustering</li>
+    <li>Deployment and environment management</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

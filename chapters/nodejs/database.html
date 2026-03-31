@@ -1,0 +1,235 @@
+<h3>Database Integration in Node.js</h3>
+
+<p>Node.js applications need to interact with databases efficiently. This chapter covers common database drivers and patterns for connecting, querying, and managing database operations.</p>
+
+<h4>Popular Database Packages</h4>
+
+<table>
+  <tr>
+    <th>Database</th>
+    <th>Package</th>
+    <th>Type</th>
+  </tr>
+  <tr>
+    <td>PostgreSQL</td>
+    <td>pg, sequelize, typeorm</td>
+    <td>Relational</td>
+  </tr>
+  <tr>
+    <td>MySQL</td>
+    <td>mysql2, sequelize, typeorm</td>
+    <td>Relational</td>
+  </tr>
+  <tr>
+    <td>MongoDB</td>
+    <td>mongoose, mongodb</td>
+    <td>NoSQL Document</td>
+  </tr>
+  <tr>
+    <td>Redis</td>
+    <td>redis, ioredis</td>
+    <td>In-Memory Cache</td>
+  </tr>
+</table>
+
+<h4>Connecting to PostgreSQL</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Using 'pg' package */
+const { Client } = require('pg');
+
+const client = new Client({
+  user: 'postgres',
+  password: 'password',
+  host: 'localhost',
+  port: 5432,
+  database: 'myapp_db'
+});
+
+client.connect();
+
+/* Query database */
+client.query('SELECT NOW()', (err, res) => {
+  if (err) throw err;
+  console.log(res.rows);
+  client.end();
+});
+
+/* Prepared statement (prevents SQL injection) */
+client.query(
+  'SELECT * FROM users WHERE email = $1',
+  ['john@example.com'],
+  (err, res) => {
+    console.log(res.rows);
+  }
+);</code></pre>
+
+<h4>Using Connection Pools</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Connection pool for production */
+const { Pool } = require('pg');
+
+const pool = new Pool({
+  user: 'postgres',
+  password: 'password',
+  host: 'localhost',
+  port: 5432,
+  database: 'myapp_db',
+  max: 20,              /* Max connections */
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 2000
+});
+
+/* Queries automatically use available connections */
+pool.query(
+  'SELECT * FROM users WHERE id = $1',
+  [5],
+  (err, res) => {
+    console.log(res.rows);
+  }
+);
+
+pool.end(); /* Close all connections when done */</code></pre>
+
+<h4>Async/Await Pattern</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Modern approach */
+async function getUser(id) {
+  try {
+    const res = await pool.query(
+      'SELECT * FROM users WHERE id = $1',
+      [id]
+    );
+    return res.rows[0];
+  } catch (err) {
+    console.error('Query error:', err);
+    throw err;
+  }
+}
+
+async function main() {
+  const user = await getUser(5);
+  console.log(user);
+}</code></pre>
+
+<h4>Transactions</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Ensure multiple queries succeed or all fail */
+async function transferMoney(fromId, toId, amount) {
+  const client = await pool.connect();
+  
+  try {
+    await client.query('BEGIN');
+    
+    await client.query(
+      'UPDATE accounts SET balance = balance - $1 WHERE id = $2',
+      [amount, fromId]
+    );
+    
+    await client.query(
+      'UPDATE accounts SET balance = balance + $1 WHERE id = $2',
+      [amount, toId]
+    );
+    
+    await client.query('COMMIT');
+    return true;
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
+}</code></pre>
+
+<h4>ORM (Object-Relational Mapping)</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Sequelize - popular Node.js ORM */
+const { Sequelize, DataTypes } = require('sequelize');
+
+const sequelize = new Sequelize(
+  'database',
+  'username',
+  'password',
+  { host: 'localhost', dialect: 'postgres' }
+);
+
+/* Define model */
+const User = sequelize.define('User', {
+  name: DataTypes.STRING,
+  email: DataTypes.STRING
+});
+
+/* Query using ORM */
+const user = await User.findByPk(5);
+const user = await User.findOne({ where: { email: 'john@example.com' } });
+
+/* Create */
+await User.create({ name: 'John', email: 'john@example.com' });
+
+/* Update */
+await user.update({ email: 'newemail@example.com' });
+
+/* Delete */
+await user.destroy();</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Use connection pools in production</li>
+  <li>Always use parameterized queries (prevent SQL injection)</li>
+  <li>Handle connection errors gracefully</li>
+  <li>Use transactions for related operations</li>
+  <li>Consider using ORMs for complex applications</li>
+  <li>Monitor connection usage</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Database</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Database</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Nodejs</h4>
+  <ul>
+    <li>Event loop and asynchronous patterns</li>
+    <li>Modules (CommonJS/ESM) and package management</li>
+    <li>Streams and buffers</li>
+    <li>File system and process APIs</li>
+    <li>Express and HTTP servers</li>
+    <li>Middleware and routing</li>
+    <li>Error handling and logging</li>
+    <li>Testing and debugging</li>
+    <li>Performance and clustering</li>
+    <li>Deployment and environment management</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

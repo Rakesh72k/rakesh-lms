@@ -1,0 +1,196 @@
+<h3>Conditional Rendering in React</h3>
+
+<p>Conditional rendering displays different content based on conditions. This is essential for creating dynamic user interfaces that respond to state, props, or other conditions.</p>
+
+<h4>If-Else Pattern</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>function Dashboard({ isLoggedIn }) {
+  if (isLoggedIn) {
+    return &lt;div&gt;Welcome back!&lt;/div&gt;;
+  } else {
+    return &lt;div&gt;Please log in&lt;/div&gt;;
+  }
+}
+
+/* Call from parent */
+&lt;Dashboard isLoggedIn={true} /&gt;</code></pre>
+
+<h4>Ternary Operator</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Most common for inline conditional rendering */
+function Status({ isOnline }) {
+  return (
+    &lt;div&gt;
+      {isOnline ? &lt;span&gt;🟢 Online&lt;/span&gt; : &lt;span&gt;🔴 Offline&lt;/span&gt;}
+    &lt;/div&gt;
+  );
+}
+
+/* Nested ternaries (avoid - hard to read) */
+&lt;div&gt;
+  {user.role === 'admin' ? &lt;Admin /&gt; : user.role === 'user' ? &lt;User /&gt; : &lt;Guest /&gt;}
+&lt;/div&gt;</code></pre>
+
+<h4>Logical AND (&&)</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Display only if condition is true */
+function NotificationBadge({ unreadCount }) {
+  return (
+    &lt;div&gt;
+      {unreadCount > 0 && &lt;span className="badge"&gt;{unreadCount}&lt;/span&gt;}
+    &lt;/div&gt;
+  );
+}
+
+/* Common pattern for optional elements */
+function Profile({ user }) {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;{user.name}&lt;/h1&gt;
+      {user.bio && &lt;p&gt;{user.bio}&lt;/p&gt;}
+      {user.isVip && &lt;span className="vip-badge"&gt;VIP&lt;/span&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+<h4>Switch with Component Selection</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Select component based on type */
+function renderContent(type) {
+  switch(type) {
+    case 'admin':
+      return &lt;AdminPanel /&gt;;
+    case 'user':
+      return &lt;UserDashboard /&gt;;
+    case 'guest':
+      return &lt;GuestView /&gt;;
+    default:
+      return &lt;NotFound /&gt;;
+  }
+}
+
+function App({ userType }) {
+  return (
+    &lt;div&gt;
+      {renderContent(userType)}
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+<h4>Conditional CSS Classes</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Apply classes conditionally */
+function Button({ isPrimary, isDisabled }) {
+  const className = \`btn \${isPrimary ? 'btn-primary' : 'btn-secondary'} \${isDisabled ? 'disabled' : ''}\`;
+  
+  return &lt;button className={className}&gt;Click me&lt;/button&gt;;
+}
+
+/* Using libraries like classnames */
+import classNames from 'classnames';
+
+function Button({ isPrimary, isDisabled, size }) {
+  return (
+    &lt;button className={classNames('btn', {
+      'btn-primary': isPrimary,
+      'btn-secondary': !isPrimary,
+      'btn-disabled': isDisabled,
+      'btn-large': size === 'large',
+      'btn-small': size === 'small'
+    })}&gt;
+      Click me
+    &lt;/button&gt;
+  );
+}</code></pre>
+
+<h4>Preventing Rendering</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Return null to render nothing */
+function DebugInfo({ debug }) {
+  if (!debug) {
+    return null; /* Don't render anything */
+  }
+  
+  return (
+    &lt;div className="debug-panel"&gt;
+      &lt;p&gt;Debug mode enabled&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+/* Based on permission */
+function AdminSection({ user }) {
+  if (user.role !== 'admin') {
+    return null;
+  }
+  
+  return (
+    &lt;div className="admin-section"&gt;
+      {/* Admin content */}
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Use ternary for simple if-else</li>
+  <li>Use && for Show/Hide single elements</li>
+  <li>Use switch for multiple options</li>
+  <li>Extract conditionals into separate variables for readability</li>
+  <li>Avoid deeply nested ternaries</li>
+  <li>Return null to conditionally render nothing</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Conditional</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Conditional</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — React</h4>
+  <ul>
+    <li>Components and props</li>
+    <li>State management and hooks</li>
+    <li>Lifecycle and effects (useEffect)</li>
+    <li>Context and providers</li>
+    <li>Performance: memoization and code-splitting</li>
+    <li>Routing and navigation</li>
+    <li>Forms and controlled components</li>
+    <li>Testing React components</li>
+    <li>State management patterns (Redux, Zustand)</li>
+    <li>Accessibility in React</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

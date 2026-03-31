@@ -1,0 +1,136 @@
+<h3>Pseudo-classes and Pseudo-elements</h3>
+<p>Pseudo-classes and pseudo-elements allow you to select and style specific parts of elements or states.</p>
+
+<h4>Link Pseudo-classes</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>a:link { color: blue; } /* Unvisited link */
+a:visited { color: purple; } /* Visited link */
+a:hover { color: red; } /* Mouse over */
+a:active { color: orange; } /* Being clicked */</code></pre>
+
+<h4>UI Pseudo-classes</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>input:focus { border-color: blue; outline: 2px solid blue; }
+input:disabled { opacity: 0.6; cursor: not-allowed; }
+input:checked { background-color: green; }
+input:valid { border-color: green; }
+input:invalid { border-color: red; }
+input:required { border-color: orange; }
+button:hover:active { transform: scale(0.95); }</code></pre>
+
+<h4>Structural Pseudo-classes</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>li:first-child { font-weight: bold; }
+li:last-child { margin-bottom: 0; }
+li:nth-child(2) { color: blue; }
+li:nth-child(odd) { background: #f5f5f5; }
+li:nth-child(3n) { background: yellow; }
+li:only-child { color: red; }
+p:empty { display: none; }
+div:not(.hidden) { display: block; }</code></pre>
+
+<h4>Pseudo-elements</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Add content before element */
+h2::before {
+  content: "→ ";
+  color: red;
+}
+
+/* Add content after element */
+p::after {
+  content: " ✓";
+  color: green;
+}
+
+/* Style first letter */
+p::first-letter {
+  font-size: 200%;
+  font-weight: bold;
+}
+
+/* Style first line */
+p::first-line {
+  font-weight: bold;
+  color: blue;
+}
+
+/* Style selected text */
+p::selection {
+  background: yellow;
+  color: black;
+}
+
+/* Style placeholder */
+input::placeholder {
+  color: #999;
+  font-style: italic;
+}</code></pre>
+
+<h4>Target Pseudo-class</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Styles element when targeted by URL fragment */
+p:target {
+  background: yellow;
+  animation: highlight 1s;
+}
+
+@keyframes highlight {
+  from { background: yellow; }
+  to { background: transparent; }
+}</code></pre>
+
+<p>Master pseudo-classes and pseudo-elements for powerful CSS selectors!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Pseudo</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Pseudo</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Css</h4>
+  <ul>
+    <li>Selectors and combinators</li>
+    <li>Box model (content, padding, border, margin)</li>
+    <li>Specificity and the cascade</li>
+    <li>Layout systems: Flexbox and Grid</li>
+    <li>Responsive design and media queries</li>
+    <li>Typography, colors, and design tokens</li>
+    <li>Custom properties (CSS variables)</li>
+    <li>Transitions, animations and performance</li>
+    <li>Accessibility and contrast</li>
+    <li>Best practices and architecture</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

@@ -1,0 +1,166 @@
+<h3>DOM Manipulation</h3>
+<p>The DOM (Document Object Model) represents the HTML structure as a tree. JavaScript allows you to manipulate it to change page content dynamically.</p>
+
+<h4>Selecting Elements</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// By ID
+let header = document.getElementById('header');
+
+// By class
+let buttons = document.getElementsByClassName('button');
+
+// By tag
+let paragraphs = document.getElementsByTagName('p');
+
+// Using selectors (modern)
+let firstButton = document.querySelector('.button');
+let allButtons = document.querySelectorAll('.button');</code></pre>
+
+<h4>Changing Content</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let element = document.getElementById('message');
+
+// Change text
+element.textContent = 'New text here';
+
+// Change HTML
+element.innerHTML = '&lt;strong&gt;Bold text&lt;/strong&gt;';
+
+// Be careful with innerHTML - XSS risk!
+// Prefer textContent for user input</code></pre>
+
+<h4>Changing Attributes</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let image = document.querySelector('img');
+
+// Get attribute
+image.getAttribute('src');
+
+// Set attribute
+image.setAttribute('src', 'new-image.jpg');
+image.src = 'new-image.jpg'; // Direct access
+
+// Check attribute
+image.hasAttribute('alt');
+
+// Remove attribute
+image.removeAttribute('alt');</code></pre>
+
+<h4>Changing Classes</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let button = document.getElementById('myButton');
+
+// Add class
+button.classList.add('active');
+
+// Remove class
+button.classList.remove('disabled');
+
+// Toggle class
+button.classList.toggle('highlighted');
+
+// Check class
+button.classList.contains('active'); // true/false</code></pre>
+
+<h4>Changing Styles</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let box = document.getElementById('box');
+
+// Direct styles
+box.style.backgroundColor = 'red';
+box.style.width = '200px';
+box.style.display = 'none';
+
+// Computed styles (read-only)
+let color = window.getComputedStyle(box).backgroundColor;</code></pre>
+
+<h4>Creating and Adding Elements</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Create element
+let newParagraph = document.createElement('p');
+newParagraph.textContent = 'New paragraph';
+newParagraph.className = 'intro';
+
+// Add to DOM
+document.body.appendChild(newParagraph);
+
+// Insert before
+let reference = document.getElementById('header');
+document.body.insertBefore(newParagraph, reference);
+
+// Remove element
+newParagraph.remove();
+parent.removeChild(child);</code></pre>
+
+<h4>Navigation</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let element = document.querySelector('#main');
+
+// Parent
+element.parentElement;
+
+// Children
+element.children;
+element.firstElementChild;
+element.lastElementChild;
+
+// Siblings
+element.nextElementSibling;
+element.previousElementSibling;</code></pre>
+
+<p>DOM manipulation is how JavaScript makes pages interactive and dynamic!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Dom</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Dom</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Javascript</h4>
+  <ul>
+    <li>Variables, types and basic operators</li>
+    <li>Control flow: conditionals and loops</li>
+    <li>Functions and scope</li>
+    <li>Objects and arrays</li>
+    <li>DOM manipulation and events</li>
+    <li>Asynchronous JS: callbacks, promises, async/await</li>
+    <li>Fetch/API calls and JSON</li>
+    <li>Error handling and debugging</li>
+    <li>Modules and bundling basics</li>
+    <li>Performance and memory considerations</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

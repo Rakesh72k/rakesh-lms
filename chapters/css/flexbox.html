@@ -1,0 +1,438 @@
+<h3>Flexbox</h3>
+<p>Flexbox (Flexible Box Layout) is a powerful, modern layout model that can change item dimensions to best fill available space. It revolutionized web layout and is one of the most important CSS technologies you'll learn.</p>
+
+<h4>Why Flexbox?</h4>
+
+<p>Before Flexbox, layouts were difficult:</p>
+<ul>
+  <li>Floats were hacks for layout</li>
+  <li>Positioning was inflexible</li>
+  <li>Vertical centering was notoriously hard</li>
+  <li>Responsive design required complex breakpoints</li>
+</ul>
+
+<p>Flexbox solved all of these problems elegantly!</p>
+
+<h4>Core Concept: Flex Container & Items</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* HTML */
+&lt;div class="container"&gt;  &lt;!-- Flex container --&gt;
+  &lt;div class="item"&gt;Item 1&lt;/div&gt;  &lt;!-- Flex item --&gt;
+  &lt;div class="item"&gt;Item 2&lt;/div&gt;
+  &lt;div class="item"&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+
+/* CSS */
+.container {
+  display: flex;  /* Makes this a flex container */
+}
+
+/* All direct children become flex items automatically */</code></pre>
+
+<h4>Main Axis and Cross Axis</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Flexbox has two axes: main and cross */
+
+/* Default: row direction */
+.container {
+  display: flex;
+  flex-direction: row;  /* Main axis is horizontal */
+                        /* Cross axis is vertical */
+}
+
+/* Items start on left, run to right */
+
+/* Change to column */
+.container {
+  display: flex;
+  flex-direction: column;  /* Main axis is vertical */
+                           /* Cross axis is horizontal */
+}
+
+/* Items start on top, run down */</code></pre>
+
+<h4>Container Properties</h4>
+
+<h5>flex-direction</h5>
+<p>Controls which direction items flow:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.container {
+  display: flex;
+  
+  /* row (default) - items in a row, left to right */
+  flex-direction: row;
+  
+  /* column - items in a column, top to bottom */
+  flex-direction: column;
+  
+  /* row-reverse - items in a row, right to left */
+  flex-direction: row-reverse;
+  
+  /* column-reverse - items in a column, bottom to top */
+  flex-direction: column-reverse;
+}</code></pre>
+
+<h5>flex-wrap</h5>
+<p>Controls whether items wrap to new lines:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.container {
+  /* nowrap (default) - all items on one line, may shrink */
+  flex-wrap: nowrap;
+  
+  /* wrap - items wrap to new lines when needed */
+  flex-wrap: wrap;
+  
+  /* wrap-reverse - items wrap, but to previous line */
+  flex-wrap: wrap-reverse;
+}
+
+/* Practical: make items wrap responsively */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.gallery-item {
+  flex: 1;
+  min-width: 200px;  /* Each item at least 200px */
+}  /* Items automatically wrap on smaller screens */</code></pre>
+
+<h5>justify-content (Main Axis Alignment)</h5>
+<p>Aligns items along the main axis (horizontal for row):</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.container {
+  display: flex;
+  
+  /* flex-start (default) - items at start */
+  justify-content: flex-start;
+  
+  /* flex-end - items at end */
+  justify-content: flex-end;
+  
+  /* center - items centered */
+  justify-content: center;
+  
+  /* space-between - items spread, touching edges */
+  justify-content: space-between;
+  
+  /* space-around - items spread, equal space around each */
+  justify-content: space-around;
+  
+  /* space-evenly - equal space between all items */
+  justify-content: space-evenly;
+}
+
+/* Practical examples */
+.navbar {
+  display: flex;
+  justify-content: space-between;  /* Logo left, nav right */
+  align-items: center;
+}
+
+.button-group {
+  display: flex;
+  justify-content: center;  /* Buttons in center */
+  gap: 10px;
+}</code></pre>
+
+<h5>align-items (Cross Axis Alignment)</h5>
+<p>Aligns items along the cross axis (vertical for row):</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.container {
+  display: flex;
+  height: 300px;  /* Need height for vertical effect */
+  
+  /* flex-start - items at top */
+  align-items: flex-start;
+  
+  /* flex-end - items at bottom */
+  align-items: flex-end;
+  
+  /* center - items centered vertically */
+  align-items: center;
+  
+  /* stretch (default) - items fill container height */
+  align-items: stretch;
+  
+  /* baseline - items aligned by text baseline */
+  align-items: baseline;
+}
+
+/* Practical: Hero section with centered content */
+.hero {
+  display: flex;
+  justify-content: center;   /* Horizontal center */
+  align-items: center;       /* Vertical center */
+  height: 500px;
+  background: linear-gradient(to right, #0066cc, #00ccff);
+  color: white;
+}</code></pre>
+
+<h5>align-content (Multi-line Alignment)</h5>
+<p>Aligns lines when there's extra space (only with flex-wrap):</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.container {
+  display: flex;
+  flex-wrap: wrap;
+  height: 400px;
+  
+  /* align-content works similar to justify-content */
+  /* but for entire lines, not individual items */
+  
+  align-content: space-between;  /* Lines spaced apart */
+}</code></pre>
+
+<h5>gap</h5>
+<p>Consistent spacing between items:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.container {
+  display: flex;
+  gap: 20px;           /* Space between all items */
+  /* or */
+  gap: 20px 30px;      /* row-gap column-gap */
+  row-gap: 20px;       /* Space between rows */
+  column-gap: 30px;    /* Space between columns */
+}
+
+/* Much better than margins! */</code></pre>
+
+<h4>Item Properties</h4>
+
+<h5>flex-grow</h5>
+<p>How much an item grows to fill available space:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.container { display: flex; }
+
+.item { flex-grow: 1; }  /* All items grow equally */
+
+.item.large { flex-grow: 2; }  /* This item grows twice as much */
+
+.item.fixed { flex-grow: 0; }  /* Doesn't grow */</code></pre>
+
+<h5>flex-shrink</h5>
+<p>How much an item shrinks when space is tight:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.container { display: flex; width: 400px; }
+
+.item { flex-shrink: 1; }  /* Normal shrinking */
+
+.item.important { flex-shrink: 0; }  /* Never shrinks */</code></pre>
+
+<h5>flex-basis</h5>
+<p>The default size of an item:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.item {
+  flex-basis: 200px;  /* Item is 200px wide by default */
+  /* Then grows/shrinks as needed */
+}
+
+/* Works with flex shorthand */
+.item {
+  flex: 1;  /* = flex-grow: 1, flex-shrink: 1, flex-basis: 0 */
+}</code></pre>
+
+<h5>Flex Shorthand</h5>
+<p>Combined property for grow, shrink, and basis:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Three values */
+.item { flex: 1 1 200px; }  /* grow shrink basis */
+
+/* Common patterns */
+.item { flex: 1; }           /* Grow equally, shrink, basis: 0 */
+.item { flex: 0 0 200px; }   /* No grow/shrink, fixed 200px */
+.item { flex: 1 0 0; }       /* Grow only, no shrink */</code></pre>
+
+<h5>align-self</h5>
+<p>Override alignment for individual item:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.container {
+  display: flex;
+  align-items: center;  /* Default: center all */
+}
+
+.item.top {
+  align-self: flex-start;  /* This item at top */
+}
+
+.item.bottom {
+  align-self: flex-end;    /* This item at bottom */
+}</code></pre>
+
+<h5>order</h5>
+<p>Change visual order without changing HTML:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>&lt;!-- HTML: First, Second, Third --&gt;
+
+.item:nth-child(1) { order: 2; }  /* Appears second */
+.item:nth-child(2) { order: 1; }  /* Appears first */
+.item:nth-child(3) { order: 3; }  /* Appears third */
+
+/* Useful for responsive design */
+@media (max-width: 600px) {
+  .item { order: 1; }  /* All same order */
+}</code></pre>
+
+<h4>Practical Layouts with Flexbox</h4>
+
+<h5>Centered Content</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Most common pattern! */
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 300px;
+}</code></pre>
+
+<h5>Navigation Bar</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: #003366;
+  color: white;
+}
+
+.navbar-left { /* Logo/brand */ }
+.navbar-center { display: flex; gap: 30px; }  /* Nav items */
+.navbar-right { display: flex; gap: 15px; }  /* Actions */</code></pre>
+
+<h5>Responsive Card Grid</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  flex: 1;
+  min-width: 250px;
+  max-width: 300px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Automatically responsive! */</code></pre>
+
+<h5>Sidebar Layout</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.page {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  flex: 0 0 250px;  /* Fixed width, doesn't grow/shrink */
+  background-color: #f9f9f9;
+  padding: 20px;
+}
+
+.main {
+  flex: 1;  /* Takes remaining space */
+  padding: 20px;
+}</code></pre>
+
+<h4>Common Flexbox Patterns</h4>
+
+<table>
+  <tr>
+    <th>Pattern</th>
+    <th>Container Properties</th>
+  </tr>
+  <tr>
+    <td>Center horizontally & vertically</td>
+    <td>flex; justify-content: center; align-items: center;</td>
+  </tr>
+  <tr>
+    <td>Horizontal list with gaps</td>
+    <td>flex; gap: 20px;</td>
+  </tr>
+  <tr>
+    <td>Responsive auto-wrap</td>
+    <td>flex; flex-wrap: wrap; (items: min-width)</td>
+  </tr>
+  <tr>
+    <td>Space between layout</td>
+    <td>flex; justify-content: space-between;</td>
+  </tr>
+  <tr>
+    <td>Sidebar + main</td>
+    <td>flex; (sidebar: flex: 0 0 width; main: flex: 1;</td>
+  </tr>
+</table>
+
+<h4>Flexbox vs CSS Grid</h4>
+
+<ul>
+  <li><strong>Flexbox:</strong> One-dimensional (row OR column), great for components, navigation, alignment</li>
+  <li><strong>CSS Grid:</strong> Two-dimensional (rows AND columns), great for page layouts</li>
+  <li><strong>Use together:</strong> Flexbox for components, Grid for page structure</li>
+</ul>
+
+<h4>Browser Support</h4>
+
+<p>Flexbox has excellent browser support (all modern browsers since 2015+). You can use it safely.</p>
+
+<h4>Debugging Flexbox</h4>
+
+<p>Browser DevTools highlight flex containers and items, making it easy to debug spacing and alignment issues.</p>
+
+<p>Flexbox is the cornerstone of modern web layouts. Once you master it, you'll use it for almost everything!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Flexbox</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Flexbox</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Css</h4>
+  <ul>
+    <li>Selectors and combinators</li>
+    <li>Box model (content, padding, border, margin)</li>
+    <li>Specificity and the cascade</li>
+    <li>Layout systems: Flexbox and Grid</li>
+    <li>Responsive design and media queries</li>
+    <li>Typography, colors, and design tokens</li>
+    <li>Custom properties (CSS variables)</li>
+    <li>Transitions, animations and performance</li>
+    <li>Accessibility and contrast</li>
+    <li>Best practices and architecture</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

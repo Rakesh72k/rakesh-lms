@@ -1,0 +1,150 @@
+<h3>Error Handling</h3>
+<p>Proper error handling prevents your application from crashing and helps users understand problems.</p>
+
+<h4>Try-Catch</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>try {
+  // Code that might throw an error
+  let result = riskyFunction();
+} catch (error) {
+  // Handle the error
+  console.error('Error:', error.message);
+} finally {
+  // Always runs
+  console.log('Cleanup done');
+}</code></pre>
+
+<h4>Throwing Errors</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>function validateAge(age) {
+  if (age < 0) {
+    throw new Error('Age cannot be negative');
+  }
+  if (age > 150) {
+    throw new Error('Age seems unrealistic');
+  }
+  return true;
+}
+
+try {
+  validateAge(-5);
+} catch (error) {
+  console.error(error.message);
+}</code></pre>
+
+<h4>Error Types</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// SyntaxError - invalid syntax
+// ReferenceError - undefined variable
+// TypeError - wrong type
+// RangeError - out of range
+// Custom error
+class ValidationError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'ValidationError';
+  }
+}
+
+throw new ValidationError('Invalid input');</code></pre>
+
+<h4>Common Try-Catch Patterns</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Safe JSON parsing
+function safeJsonParse(jsonString) {
+  try {
+    return JSON.parse(jsonString);
+  } catch (error) {
+    console.error('Invalid JSON');
+    return null;
+  }
+}
+
+// API call with error handling
+async function fetchData(url) {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`HTTP Error: ${response.status}`);
+    }
+    return await response.json();
+  } catch (error) {
+    console.error('Failed to fetch:', error);
+    return null;
+  }
+}</code></pre>
+
+<h4>Console Methods</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>console.log('Info message');
+console.warn('Warning message');
+console.error('Error message');
+console.info('Info message');
+console.debug('Debug message');
+console.assert(condition, 'Message if false');
+console.time('label'); // Start timer
+console.timeEnd('label'); // End timer</code></pre>
+
+<h4>Debugging Tools</h4>
+<ul>
+  <li>Browser DevTools (F12/Cmd+Option+I)</li>
+  <li>Breakpoints - pause execution</li>
+  <li>Step through code - step over, step into, step out</li>
+  <li>Watch expressions - monitor variable values</li>
+  <li>Call stack - see function call history</li>
+</ul>
+
+<p>Error handling and debugging skills are essential for professional developers!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Errors</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Errors</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Javascript</h4>
+  <ul>
+    <li>Variables, types and basic operators</li>
+    <li>Control flow: conditionals and loops</li>
+    <li>Functions and scope</li>
+    <li>Objects and arrays</li>
+    <li>DOM manipulation and events</li>
+    <li>Asynchronous JS: callbacks, promises, async/await</li>
+    <li>Fetch/API calls and JSON</li>
+    <li>Error handling and debugging</li>
+    <li>Modules and bundling basics</li>
+    <li>Performance and memory considerations</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

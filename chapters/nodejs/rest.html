@@ -1,0 +1,240 @@
+<h3>Building REST APIs in Node.js</h3>
+
+<p>REST (Representational State Transfer) is an architectural style for building APIs. RESTful APIs use HTTP methods and standard conventions to give access to resources. This chapter covers best practices for designing and building professional REST APIs.</p>
+
+<h4>REST Principles</h4>
+
+<table>
+  <tr>
+    <th>Principle</th>
+    <th>Explanation</th>
+  </tr>
+  <tr>
+    <td>Client-Server</td>
+    <td>Client and server are independent</td>
+  </tr>
+  <tr>
+    <td>Stateless</td>
+    <td>Each request has all needed context</td>
+  </tr>
+  <tr>
+    <td>Cacheable</td>
+    <td>Responses can be cached on client/proxy</td>
+  </tr>
+  <tr>
+    <td>Uniform Interface</td>
+    <td>Consistent API design</td>
+  </tr>
+</table>
+
+<h4>Resource-Oriented Design</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Resources are nouns, actions are HTTP methods */
+
+/* GOOD - RESTful */
+GET    /api/users           /* Get all users */
+POST   /api/users           /* Create user */
+GET    /api/users/5         /* Get user 5 */
+PUT    /api/users/5         /* Update user 5 */
+DELETE /api/users/5         /* Delete user 5 */
+
+/* BAD - RPC-style */
+GET    /api/getUsers
+GET    /api/createUser
+GET    /api/updateUser?id=5
+GET    /api/deleteUser?id=5</code></pre>
+
+<h4>HTTP Methods</h4>
+
+<table>
+  <tr>
+    <th>Method</th>
+    <th>Purpose</th>
+    <th>Idempotent</th>
+  </tr>
+  <tr>
+    <td>GET</td>
+    <td>Retrieve resource</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>POST</td>
+    <td>Create resource</td>
+    <td>No</td>
+  </tr>
+  <tr>
+    <td>PUT</td>
+    <td>Replace entire resource</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>PATCH</td>
+    <td>Partial update</td>
+    <td>No</td>
+  </tr>
+  <tr>
+    <td>DELETE</td>
+    <td>Delete resource</td>
+    <td>Yes</td>
+  </tr>
+</table>
+
+<h4>Status Codes</h4>
+
+<table>
+  <tr>
+    <th>Code Range</th>
+    <th>Meaning</th>
+    <th>Examples</th>
+  </tr>
+  <tr>
+    <td>2xx</td>
+    <td>Success</td>
+    <td>200 OK, 201 Created, 204 No Content</td>
+  </tr>
+  <tr>
+    <td>4xx</td>
+    <td>Client Error</td>
+    <td>400 Bad Request, 401 Unauthorized, 404 Not Found</td>
+  </tr>
+  <tr>
+    <td>5xx</td>
+    <td>Server Error</td>
+    <td>500 Internal Server Error, 503 Service Unavailable</td>
+  </tr>
+</table>
+
+<h4>Complete REST API Example</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* app.js */
+const express = require('express');
+const app = express();
+
+app.use(express.json());
+
+/* Simulated database */
+let users = [
+  { id: 1, name: 'John', email: 'john@example.com' },
+  { id: 2, name: 'Jane', email: 'jane@example.com' }
+];
+
+/* GET all users */
+app.get('/api/users', (req, res) => {
+  res.json(users);
+});
+
+/* GET single user */
+app.get('/api/users/:id', (req, res) => {
+  const user = users.find(u => u.id === parseInt(req.params.id));
+  if (!user) {
+    return res.status(404).json({ error: 'User not found' });
+  }
+  res.json(user);
+});
+
+/* CREATE user */
+app.post('/api/users', (req, res) => {
+  if (!req.body.name || !req.body.email) {
+    return res.status(400).json({ error: 'Name and email required' });
+  }
+  
+  const user = {
+    id: Math.max(...users.map(u => u.id)) + 1,
+    name: req.body.name,
+    email: req.body.email
+  };
+  
+  users.push(user);
+  res.status(201).json(user);
+});
+
+/* UPDATE user */
+app.put('/api/users/:id', (req, res) => {
+  const user = users.find(u => u.id === parseInt(req.params.id));
+  if (!user) {
+    return res.status(404).json({ error: 'User not found' });
+  }
+  
+  user.name = req.body.name || user.name;
+  user.email = req.body.email || user.email;
+  
+  res.json(user);
+});
+
+/* DELETE user */
+app.delete('/api/users/:id', (req, res) => {
+  const index = users.findIndex(u => u.id === parseInt(req.params.id));
+  if (index === -1) {
+    return res.status(404).json({ error: 'User not found' });
+  }
+  
+  const deleted = users.splice(index, 1);
+  res.json(deleted[0]);
+});
+
+app.listen(3000, () => {
+  console.log('API running on port 3000');
+});</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Use version prefix (/api/v1/...)</li>
+  <li>Always return JSON</li>
+  <li>Use appropriate HTTP methods and status codes</li>
+  <li>Validate input thoroughly</li>
+  <li>Error responses should be consistent format</li>
+  <li>Document your API (use OpenAPI/Swagger)</li>
+  <li>Implement pagination for large datasets</li>
+  <li>Use authentication and authorization</li>
+  <li>CORS for cross-origin requests</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Rest</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Rest</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Nodejs</h4>
+  <ul>
+    <li>Event loop and asynchronous patterns</li>
+    <li>Modules (CommonJS/ESM) and package management</li>
+    <li>Streams and buffers</li>
+    <li>File system and process APIs</li>
+    <li>Express and HTTP servers</li>
+    <li>Middleware and routing</li>
+    <li>Error handling and logging</li>
+    <li>Testing and debugging</li>
+    <li>Performance and clustering</li>
+    <li>Deployment and environment management</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

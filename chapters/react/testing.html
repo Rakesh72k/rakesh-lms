@@ -1,0 +1,184 @@
+<h3>Testing React Components</h3>
+
+<p>Testing React components ensures they work correctly and continue working as you make changes. React testing libraries make it easy to write tests that verify component behavior.</p>
+
+<h4>Testing Frameworks</h4>
+
+<table>
+  <tr>
+    <th>Framework</th>
+    <th>Purpose</th>
+  </tr>
+  <tr>
+    <td>Jest</td>
+    <td>Test runner and assertion library</td>
+  </tr>
+  <tr>
+    <td>React Testing Library</td>
+    <td>Query and interact with components</td>
+  </tr>
+  <tr>
+    <td>Enzyme</td>
+    <td>Shallow rendering (older approach)</td>
+  </tr>
+</table>
+
+<h4>Basic Component Test</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>import { render, screen } from '@testing-library/react';
+import { Counter } from './Counter';
+
+describe('Counter Component', () => {
+  test('renders counter with initial value', () => {
+    render(&lt;Counter /&gt;);
+    expect(screen.getByText('Count: 0')).toBeInTheDocument();
+  });
+  
+  test('increments counter when button clicked', () => {
+    render(&lt;Counter /&gt;);
+    const button = screen.getByText('+');
+    button.click();
+    expect(screen.getByText('Count: 1')).toBeInTheDocument();
+  });
+});</code></pre>
+
+<h4>User Interactions</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+
+test('form submission', async () => {
+  render(&lt;LoginForm /&gt;);
+  
+  const emailInput = screen.getByPlaceholderText('Email');
+  const passwordInput = screen.getByPlaceholderText('Password');
+  const submitButton = screen.getByText('Login');
+  
+  await userEvent.type(emailInput, 'john@example.com');
+  await userEvent.type(passwordInput, 'password123');
+  await userEvent.click(submitButton);
+  
+  expect(screen.getByText('Login successful')).toBeInTheDocument();
+});</code></pre>
+
+<h4>Testing Async Components</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>test('fetches and displays user data', async () => {
+  render(&lt;UserProfile userId={1} /&gt;);
+  
+  /* Wait for data to load */
+  const name = await screen.findByText('John Doe');
+  expect(name).toBeInTheDocument();
+  
+  /* Verify image loaded */
+  const image = await screen.findByAltText('John');
+  expect(image).toHaveAttribute('src', '/images/john.jpg');
+});</code></pre>
+
+<h4>Mocking Functions and APIs</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>test('calls callback when button clicked', () => {
+  const mockCallback = jest.fn();
+  render(&lt;Button onClick={mockCallback}&gt;Click me&lt;/Button&gt;);
+  
+  const button = screen.getByText('Click me');
+  button.click();
+  
+  expect(mockCallback).toHaveBeenCalled();
+  expect(mockCallback).toHaveBeenCalledTimes(1);
+});
+
+test('fetches data from API', async () => {
+  global.fetch = jest.fn(() =>
+    Promise.resolve({
+      json: () => Promise.resolve({ name: 'John' })
+    })
+  );
+  
+  render(&lt;UserProfile userId={1} /&gt;);
+  
+  await screen.findByText('John');
+  expect(fetch).toHaveBeenCalledWith('/api/users/1');
+});</code></pre>
+
+<h4>Testing Redux</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>import { Provider } from 'react-redux';
+import { createStore } from 'redux';
+import { counterReducer } from './redux/reducers';
+
+const mockStore = createStore(counterReducer);
+
+test('displays state from Redux', () => {
+  render(
+    &lt;Provider store={mockStore}&gt;
+      &lt;Counter /&gt;
+    &lt;/Provider&gt;
+  );
+  
+  expect(screen.getByText('Count: 0')).toBeInTheDocument();
+});</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Test user behavior, not implementation</li>
+  <li>Use screen queries instead of container</li>
+  <li>Test async operations with findBy</li>
+  <li>Mock external dependencies (APIs, Redux)</li>
+  <li>Write focused tests for single features</li>
+  <li>Use descriptive test names</li>
+  <li>Aim for 80%+ code coverage</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Testing</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Testing</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — React</h4>
+  <ul>
+    <li>Components and props</li>
+    <li>State management and hooks</li>
+    <li>Lifecycle and effects (useEffect)</li>
+    <li>Context and providers</li>
+    <li>Performance: memoization and code-splitting</li>
+    <li>Routing and navigation</li>
+    <li>Forms and controlled components</li>
+    <li>Testing React components</li>
+    <li>State management patterns (Redux, Zustand)</li>
+    <li>Accessibility in React</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

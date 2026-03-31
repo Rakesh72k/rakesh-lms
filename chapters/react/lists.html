@@ -1,0 +1,202 @@
+<h3>Rendering Lists in React</h3>
+
+<p>Rendering lists of data is a fundamental React skill. Using the `map()` function, you can transform arrays of data into arrays of components. Keys are critical for React to track which items have changed.</p>
+
+<h4>Basic List Rendering</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>function UserList({ users }) {
+  return (
+    &lt;ul&gt;
+      {users.map(user => (
+        &lt;li key={user.id}&gt;{user.name}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}
+
+/* Usage */
+const users = [
+  { id: 1, name: 'John' },
+  { id: 2, name: 'Jane' },
+  { id: 3, name: 'Bob' }
+];
+
+&lt;UserList users={users} /&gt;</code></pre>
+
+<h4>Keys in Lists</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* BAD: Using index as key (if list changes, problems occur) */
+users.map((user, index) => &lt;li key={index}&gt;{user.name}&lt;/li&gt;)
+
+/* GOOD: Using unique identifier */
+users.map(user => &lt;li key={user.id}&gt;{user.name}&lt;/li&gt;)
+
+/* Why keys matter: */
+/* - Help React identify which items have changed */
+/* - Maintain component state correctly */
+/* - Preserve input values in forms */
+/* - With array indices as keys, list reordering loses state */</code></pre>
+
+<h4>Rendering Complex Objects</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>function ProductList({ products }) {
+  return (
+    &lt;div className="product-grid"&gt;
+      {products.map(product => (
+        &lt;div key={product.id} className="product-card"&gt;
+          &lt;img src={product.image} alt={product.name} /&gt;
+          &lt;h3&gt;{product.name}&lt;/h3&gt;
+          &lt;p&gt;${product.price}&lt;/p&gt;
+          &lt;p&gt;Rating: {product.rating}/5&lt;/p&gt;
+          &lt;button onClick={() => addToCart(product.id)}&gt;Add to Cart&lt;/button&gt;
+        &lt;/div&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+<h4>Filtering Before Rendering</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>function ActiveUserList({ users }) {
+  return (
+    &lt;ul&gt;
+      {users
+        .filter(user => user.isActive)
+        .map(user => (
+          &lt;li key={user.id}&gt;
+            {user.name} ({user.status})
+          &lt;/li&gt;
+        ))}
+    &lt;/ul&gt;
+  );
+}
+
+/* Or with multiple filters */
+function PremiumUserList({ users }) {
+  return (
+    &lt;ul&gt;
+      {users
+        .filter(user => user.isPremium)
+        .filter(user => user.joinDate.getFullYear() === 2024)
+        .map(user => (
+          &lt;li key={user.id}&gt;{user.name}&lt;/li&gt;
+        ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+
+<h4>Nested Lists</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>function StudentsByGrade({ grades }) {
+  return (
+    &lt;div&gt;
+      {grades.map(grade => (
+        &lt;div key={grade.id}&gt;
+          &lt;h3&gt;Grade {grade.level}&lt;/h3&gt;
+          &lt;ul&gt;
+            {grade.students.map(student => (
+              &lt;li key={student.id}&gt;{student.name}&lt;/li&gt;
+            ))}
+          &lt;/ul&gt;
+        &lt;/div&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+<h4>Conditional Rendering in Lists</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>function TodoList({ todos }) {
+  return (
+    &lt;ul&gt;
+      {todos.map(todo => (
+        &lt;li key={todo.id} className={todo.completed ? 'completed' : ''}&gt;
+          {todo.completed && '✓ '}
+          {todo.text}
+          {todo.priority === 'high' && &lt;span className="high-priority"&gt;!&lt;/span&gt;}
+        &lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+
+<h4>Empty State</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>function UserList({ users }) {
+  if (users.length === 0) {
+    return &lt;div className="empty-state"&gt;No users found&lt;/div&gt;;
+  }
+  
+  return (
+    &lt;ul&gt;
+      {users.map(user => (
+        &lt;li key={user.id}&gt;{user.name}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Always use unique key from data (not array index)</li>
+  <li>Extract list item into separate component for cleanliness</li>
+  <li>Filter before mapping for performance</li>
+  <li>Show empty state when list is empty</li>
+  <li>Use map() for transforming data to JSX</li>
+  <li>Avoid creating new arrays/objects in map (extract to separate function)</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Lists</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Lists</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — React</h4>
+  <ul>
+    <li>Components and props</li>
+    <li>State management and hooks</li>
+    <li>Lifecycle and effects (useEffect)</li>
+    <li>Context and providers</li>
+    <li>Performance: memoization and code-splitting</li>
+    <li>Routing and navigation</li>
+    <li>Forms and controlled components</li>
+    <li>Testing React components</li>
+    <li>State management patterns (Redux, Zustand)</li>
+    <li>Accessibility in React</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

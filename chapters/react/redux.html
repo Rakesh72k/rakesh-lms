@@ -1,0 +1,238 @@
+<h3>State Management with Redux</h3>
+
+<p>Redux is a predictable state management library for complex applications. It centralizes state, making it easier to debug and scale large React applications.</p>
+
+<h4>Redux Concepts</h4>
+
+<table>
+  <tr>
+    <th>Concept</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>Store</td>
+    <td>Single source of truth holding entire app state</td>
+  </tr>
+  <tr>
+    <td>Action</td>
+    <td>Object describing what happened</td>
+  </tr>
+  <tr>
+    <td>Reducer</td>
+    <td>Function that updates state based on action</td>
+  </tr>
+  <tr>
+    <td>Dispatch</td>
+    <td>Function that sends action to reducer</td>
+  </tr>
+</table>
+
+<h4>Basic Redux Setup</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>import { createStore } from 'redux';
+
+/* Initial state */
+const initialState = {
+  count: 0
+};
+
+/* Reducer */
+function counterReducer(state = initialState, action) {
+  switch(action.type) {
+    case 'INCREMENT':
+      return { count: state.count + 1 };
+    case 'DECREMENT':
+      return { count: state.count - 1 };
+    default:
+      return state;
+  }
+}
+
+/* Create store */
+const store = createStore(counterReducer);
+
+/* Get state */
+console.log(store.getState()); /* { count: 0 } */
+
+/* Dispatch action */
+store.dispatch({ type: 'INCREMENT' });
+console.log(store.getState()); /* { count: 1 } */
+
+/* Subscribe to changes */
+store.subscribe(() => {
+  console.log('State changed:', store.getState());
+});</code></pre>
+
+<h4>Redux with React</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>import { useSelector, useDispatch } from 'react-redux';
+import { Provider } from 'react-redux';
+
+/* In app component */
+function Counter() {
+  const count = useSelector(state => state.count);
+  const dispatch = useDispatch();
+  
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button onClick={() => dispatch({ type: 'INCREMENT' })}&gt;+&lt;/button&gt;
+      &lt;button onClick={() => dispatch({ type: 'DECREMENT' })}&gt;-&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+/* Wrap app with Provider */
+root.render(
+  &lt;Provider store={store}&gt;
+    &lt;App /&gt;
+  &lt;/Provider&gt;
+);</code></pre>
+
+<h4>Complex State with Multiple Reducers</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>import { createStore, combineReducers } from 'redux';
+
+const userReducer = (state = { user: null }, action) => {
+  switch(action.type) {
+    case 'LOGIN':
+      return { user: action.payload };
+    case 'LOGOUT':
+      return { user: null };
+    default:
+      return state;
+  }
+};
+
+const todoReducer = (state = { todos: [] }, action) => {
+  switch(action.type) {
+    case 'ADD_TODO':
+      return { todos: [...state.todos, action.payload] };
+    case 'REMOVE_TODO':
+      return { todos: state.todos.filter(t => t.id !== action.payload) };
+    default:
+      return state;
+  }
+};
+
+const rootReducer = combineReducers({
+  user: userReducer,
+  todos: todoReducer
+});
+
+const store = createStore(rootReducer);
+
+/* Access nested state */
+const user = useSelector(state => state.user.user);
+const todos = useSelector(state => state.todos.todos);</code></pre>
+
+<h4>Actions and Action Creators</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Action creators (cleaner than inline actions) */
+export const increment = () => ({ type: 'INCREMENT' });
+export const decrement = () => ({ type: 'DECREMENT' });
+export const add = (value) => ({ type: 'ADD', payload: value });
+export const login = (user) => ({ type: 'LOGIN', payload: user });
+
+/* Use in component */
+import { increment, decrement } from './actions';
+
+function Counter() {
+  const dispatch = useDispatch();
+  
+  return (
+    &lt;&gt;
+      &lt;button onClick={() => dispatch(increment())}&gt;+&lt;/button&gt;
+      &lt;button onClick={() => dispatch(decrement())}&gt;-&lt;/button&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+
+<h4>Redux Middleware (Async Actions)</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>import { createStore, applyMiddleware } from 'redux';
+import thunk from 'redux-thunk';
+
+/* Async action */
+export const fetchUsers = () => async (dispatch) => {
+  dispatch({ type: 'FETCH_USERS_START' });
+  try {
+    const response = await fetch('/api/users');
+    const data = await response.json();
+    dispatch({ type: 'FETCH_USERS_SUCCESS', payload: data });
+  } catch (error) {
+    dispatch({ type: 'FETCH_USERS_ERROR', payload: error.message });
+  }
+};
+
+/* Apply middleware */
+const store = createStore(reducer, applyMiddleware(thunk));
+
+/* Use in component */
+useEffect(() => {
+  dispatch(fetchUsers());
+}, [dispatch]);</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Keep Redux state minimal (only shared state)</li>
+  <li>Use action creators for consistency</li>
+  <li>Keep reducers pure</li>
+  <li>Use Redux DevTools for debugging</li>
+  <li>Use slices (Redux Toolkit) for cleaner code</li>
+  <li>Normalize complex state</li>
+  <li>Use selectors to access state</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Redux</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Redux</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — React</h4>
+  <ul>
+    <li>Components and props</li>
+    <li>State management and hooks</li>
+    <li>Lifecycle and effects (useEffect)</li>
+    <li>Context and providers</li>
+    <li>Performance: memoization and code-splitting</li>
+    <li>Routing and navigation</li>
+    <li>Forms and controlled components</li>
+    <li>Testing React components</li>
+    <li>State management patterns (Redux, Zustand)</li>
+    <li>Accessibility in React</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

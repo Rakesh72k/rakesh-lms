@@ -1,0 +1,164 @@
+<h3>Git Security Best Practices</h3>
+
+<p>Security is critical for Git repositories. Protect credentials, secure branches, and audit access to prevent data breaches and malicious changes.</p>
+
+<h4>Protect Sensitive Data</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* NEVER commit credentials */
+/* BAD */
+database_password = "super_secret_123"
+api_key = "sk_live_xyz123"
+
+/* GOOD */
+/* Use environment variables */
+/* Store in .env file (gitignored) */
+/* Use secrets management system */
+
+/* .gitignore */
+.env
+.env.local
+*.pem
+secrets/
+config/api_keys.js
+
+/* Remove accidentally committed secrets */
+git rm --cached passwords.txt
+echo "passwords.txt" >> .gitignore
+git commit -m "Remove passwords from repo"</code></pre>
+
+<h4>Signing Commits</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* GPG sign commits (verify author) */
+git config --global user.signingkey ABC123DEF456
+
+/* Sign commit */
+git commit -S -m "Important security fix"
+
+/* Verify commits */
+git log --show-signature
+
+/* Require signatures on main branch */
+/* Set on GitHub: Settings → Branches → Protection */</code></pre>
+
+<h4>Branch Protection</h4>
+
+<p>Protect main branch from accidental/malicious changes:</p>
+
+<ul>
+  <li>Require pull request reviews before merge</li>
+  <li>Require status checks to pass (tests, CI)</li>
+  <li>Require signed commits</li>
+  <li>Require branches to be up to date</li>
+  <li>Dismiss stale pull request approvals</li>
+  <li>Restrict who can push to main</li>
+</ul>
+
+<h4>Audit Git History</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* View who changed what */
+git log -p --follow filename
+
+/* See commits by user */
+git log --author="John"
+
+/* Check for suspicious commits */
+git log --all --grep="DELETE"
+
+/* Audit branch deletions */
+git reflog
+git log -g
+
+/* Find when sensitive code was added */
+git log -S "api_key" --oneline</code></pre>
+
+<h4>Secrets Management</h4>
+
+<table>
+  <tr>
+    <th>Method</th>
+    <th>Use Case</th>
+  </tr>
+  <tr>
+    <td>Environment variables</td>
+    <td>Local development</td>
+  </tr>
+  <tr>
+    <td>.env files (gitignored)</td>
+    <td>Local configuration</td>
+  </tr>
+  <tr>
+    <td>GitHub Secrets</td>
+    <td>CI/CD pipelines</td>
+  </tr>
+  <tr>
+    <td>AWS Secrets Manager</td>
+    <td>Production deployment</td>
+  </tr>
+  <tr>
+    <td>HashiCorp Vault</td>
+    <td>Enterprise secret management</td>
+  </tr>
+</table>
+
+<h4>Security Checklist</h4>
+
+<ul>
+  <li>☐ No passwords in repo</li>
+  <li>☐ No API keys in code</li>
+  <li>☐ .env files in .gitignore</li>
+  <li>☐ Main branch is protected</li>
+  <li>☐ PR reviews required</li>
+  <li>☐ Commit signing enabled</li>
+  <li>☐ Regular security audits</li>
+  <li>☐ Access audit trail maintained</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Security</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Security</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Git</h4>
+  <ul>
+    <li>Repository basics and commits</li>
+    <li>Branching strategies</li>
+    <li>Merging vs rebasing</li>
+    <li>Resolving conflicts</li>
+    <li>Pull requests and code review</li>
+    <li>Hooks and automation</li>
+    <li>Stash and temporary changes</li>
+    <li>Submodules and subtrees</li>
+    <li>Tags and releases</li>
+    <li>Workflows and CI integration</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

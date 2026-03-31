@@ -1,0 +1,138 @@
+<h3>Data Structures: Linear Collections (Arrays & Lists)</h3>
+
+<p><strong>Chapter Overview:</strong> Arrays and linked lists are fundamental data structures. Arrays are ideal for random access; linked lists excel at insertion/deletion. Understanding their trade-offs is crucial for performance.</p>
+
+<h4>Arrays</h4>
+
+<p><strong>What they are:</strong> Contiguous blocks of memory storing multiple values of the same type.</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>const numbers = [10, 20, 30, 40, 50];
+
+/* Access by index: O(1) - instant */
+console.log(numbers[2]);  /* 30 */
+
+/* Add to end: O(1) - instant (usually) */
+numbers.push(60);
+
+/* Insert in middle: O(n) - slow (must shift all elements after) */
+numbers.splice(2, 0, 25);  /* Insert 25 at index 2 */
+
+/* Search: O(n) - must check each element */
+const index = numbers.indexOf(30);  /* 3 */</code></pre>
+
+<h4>Linked Lists</h4>
+
+<p><strong>What they are:</strong> Nodes connected with pointers. Each node holds data and a reference to the next node.</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>class Node<T> {
+  data: T;
+  next: Node<T> | null = null;
+
+  constructor(data: T) {
+    this.data = data;
+  }
+}
+
+class LinkedList<T> {
+  head: Node<T> | null = null;
+
+  append(data: T): void {
+    const newNode = new Node(data);
+    if (!this.head) {
+      this.head = newNode;
+    } else {
+      let current = this.head;
+      while (current.next) {
+        current = current.next;
+      }
+      current.next = newNode;
+    }
+  }
+}</code></pre>
+
+<h4>Arrays vs Linked Lists</h4>
+
+<table border="1" cellpadding="10" cellspacing="0" style="width: 100%;">
+  <tr style="background-color: #f2f2f2;">
+    <th>Operation</th>
+    <th>Array</th>
+    <th>Linked List</th>
+  </tr>
+  <tr>
+    <td>Access by index</td>
+    <td>O(1) - Fast</td>
+    <td>O(n) - Slow</td>
+  </tr>
+  <tr>
+    <td>Insert at end</td>
+    <td>O(1)</td>
+    <td>O(n)</td>
+  </tr>
+  <tr>
+    <td>Insert in middle</td>
+    <td>O(n)</td>
+    <td>O(1) - if you have pointer</td>
+  </tr>
+  <tr>
+    <td>Delete from middle</td>
+    <td>O(n)</td>
+    <td>O(1) - if you have pointer</td>
+  </tr>
+  <tr>
+    <td>Memory</td>
+    <td>Contiguous</td>
+    <td>Scattered</td>
+  </tr>
+</table>
+
+<p><strong>When to use:</strong> Use arrays for quick access. Use linked lists for frequent insertions/deletions in the middle.</p>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Linear</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Linear</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Backend</h4>
+  <ul>
+    <li>API design and REST principles</li>
+    <li>Data modeling and database design</li>
+    <li>Authentication and authorization</li>
+    <li>Security best practices (input validation, sanitization)</li>
+    <li>Caching and performance optimization</li>
+    <li>Scaling strategies and microservices</li>
+    <li>Error handling and observability (logs, metrics)</li>
+    <li>Deployment and containers (Docker/Kubernetes)</li>
+    <li>Testing and CI/CD</li>
+    <li>Backup and recovery strategies</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

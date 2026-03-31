@@ -1,0 +1,143 @@
+<h3>Submodules and Subtrees in Git</h3>
+
+<p>Submodules and subtrees allow you to include other Git repositories within your project, useful for managing shared libraries and dependencies.</p>
+
+<h4>Git Submodules</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Add submodule */
+git submodule add https://github.com/user/library.git lib/library
+
+/* This creates .gitmodules file */
+[submodule "lib/library"]
+    path = lib/library
+    url = https://github.com/user/library.git
+
+/* Clone repo with submodules */
+git clone --recursive https://github.com/user/project.git
+
+/* Or after clone, initialize submodules */
+git submodule init
+git submodule update
+
+/* Update submodules to latest */
+git submodule foreach pull origin main</code></pre>
+
+<h4>Git Subtrees</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Add subtree (copies into your repo) */
+git subtree add --prefix lib/library https://github.com/user/library.git main
+
+/* Pull updates */
+git subtree pull --prefix lib/library https://github.com/user/library.git main
+
+/* Push changes back to subtree */
+git subtree push --prefix lib/library https://github.com/user/library.git main
+
+/* Merge specific commits from subtree repo */
+git subtree pull --prefix lib/library https://github.com/user/library.git feature-branch</code></pre>
+
+<h4>Submodules vs Subtrees</h4>
+
+<table>
+  <tr>
+    <th>Feature</th>
+    <th>Submodules</th>
+    <th>Subtrees</th>
+  </tr>
+  <tr>
+    <td>Storage</td>
+    <td>Reference to commit</td>
+    <td>Copies code into repo</td>
+  </tr>
+  <tr>
+    <td>Repo size</td>
+    <td>Smaller</td>
+    <td>Larger</td>
+  </tr>
+  <tr>
+    <td>Setup complexity</td>
+    <td>Extra steps needed</td>
+    <td>Transparent to users</td>
+  </tr>
+  <tr>
+    <td>Contributing back</td>
+    <td>Easier</td>
+    <td>More complex</td>
+  </tr>
+  <tr>
+    <td>Best for</td>
+    <td>External dependencies</td>
+    <td>Internal library code</td>
+  </tr>
+</table>
+
+<h4>Removing Submodules</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Delete submodule */
+git submodule deinit lib/library
+git rm lib/library
+git commit
+
+/* Clean up .git/modules if needed */
+rm -rf .git/modules/lib/library</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Submodules for external third-party code</li>
+  <li>Subtrees for shared internal libraries</li>
+  <li>Document submodule setup in README</li>
+  <li>Keep submodule versions pinned</li>
+  <li>Regular updates to dependencies</li>
+  <li>Consider monorepo for many interdependent projects</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Submodules</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Submodules</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Git</h4>
+  <ul>
+    <li>Repository basics and commits</li>
+    <li>Branching strategies</li>
+    <li>Merging vs rebasing</li>
+    <li>Resolving conflicts</li>
+    <li>Pull requests and code review</li>
+    <li>Hooks and automation</li>
+    <li>Stash and temporary changes</li>
+    <li>Submodules and subtrees</li>
+    <li>Tags and releases</li>
+    <li>Workflows and CI integration</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

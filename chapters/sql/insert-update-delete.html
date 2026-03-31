@@ -1,0 +1,108 @@
+<h3>SQL Inserting, Updating, Deleting</h3>
+<p>Modify data in your database with INSERT, UPDATE, and DELETE operations.</p>
+
+<h4>Precautions First</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* IMPORTANT: Always backup first! */
+/* Test with SELECT first before DELETE/UPDATE */
+SELECT * FROM users WHERE id = 5;  /* SELECT first */
+DELETE FROM users WHERE id = 5;    /* Then DELETE */</code></pre>
+
+<h4>INSERT INTO</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Insert single row */
+INSERT INTO users (name, email, age)
+VALUES ('John', 'john@example.com', 25);
+
+/* Insert multiple rows */
+INSERT INTO users (name, email) VALUES
+('Jane', 'jane@example.com'),
+('Bob', 'bob@example.com'),
+('Alice', 'alice@example.com');
+
+/* If column has default value, can omit */
+INSERT INTO users (name, email) VALUES ('Tom', 'tom@example.com');</code></pre>
+
+<h4>UPDATE</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Update single column */
+UPDATE users SET age = 26 WHERE name = 'John';
+
+/* Update multiple columns */
+UPDATE users SET age = 30, status = 'inactive' WHERE id = 5;
+
+/* Math operations */
+UPDATE users SET salary = salary + 5000 WHERE department = 'Sales';</code></pre>
+
+<h4>DELETE</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Delete specific row - always use WHERE! */
+DELETE FROM users WHERE id = 5;
+
+/* Delete multiple rows */
+DELETE FROM users WHERE age < 18;
+
+/* Revert: Add deleted flag instead */
+UPDATE users SET deleted = TRUE WHERE id = 5;</code></pre>
+
+<h4>Important Safety Tips</h4>
+
+<ul>
+  <li><strong>Always use WHERE:</strong> Specify exactly what to modify</li>
+  <li><strong>Test first:</strong> SELECT before DELETE/UPDATE</li>
+  <li><strong>Backup data:</strong> Before bulk operations</li>
+  <li><strong>Transactions:</strong> Group related changes</li>
+  <li><strong>Soft delete:</strong> Mark as deleted, don't actually delete</li>
+</ul>
+
+<p>Data modification is powerful - use carefully!</p>
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Insert Update Delete</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Insert Update Delete</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Sql</h4>
+  <ul>
+    <li>Normalization and schema design</li>
+    <li>Joins and relational queries</li>
+    <li>Indexes and performance</li>
+    <li>Transactions and isolation levels</li>
+    <li>Aggregation and GROUP BY</li>
+    <li>CTEs and subqueries</li>
+    <li>Query optimization and EXPLAIN</li>
+    <li>Constraints and data integrity</li>
+    <li>Views and materialized views</li>
+    <li>Window functions and analytics</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

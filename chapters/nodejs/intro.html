@@ -1,0 +1,211 @@
+<h3>Introduction to Node.js</h3>
+<p>Node.js allows you to run JavaScript outside the browser, on servers and computers. It revolutionized backend development by bringing JavaScript to the server-side.</p>
+
+<h4>What is Node.js?</h4>
+
+<ul>
+  <li><strong>JavaScript Runtime:</strong> Executes JavaScript outside browser</li>
+  <li><strong>Server-side:</strong> Build backend applications and APIs</li>
+  <li><strong>Event-driven:</strong> Handles thousands of connections efficiently</li>
+  <li><strong>Non-blocking:</strong> Asynchronous operations don't block other tasks</li>
+  <li><strong>Fast:</strong> Built on Chrome's V8 engine</li>
+</ul>
+
+<h4>History of Node.js</h4>
+
+<ul>
+  <li><strong>2009:</strong> Created by Ryan Dahl</li>
+  <li><strong>First release:</strong> Version 0.1.0</li>
+  <li><strong>Goal:</strong> Bring JavaScript to server-side development</li>
+  <li><strong>2010:</strong> NPM (Node Package Manager) created</li>
+  <li><strong>2015:</strong> Node.js joins Linux Foundation</li>
+  <li><strong>Today:</strong> Industry standard for server-side development</li>
+</ul>
+
+<h4>Node.js vs Browser JavaScript</h4>
+
+<table>
+  <tr>
+    <th>Aspect</th>
+    <th>Browser</th>
+    <th>Node.js</th>
+  </tr>
+  <tr>
+    <td>Context</td>
+    <td>User's browser</td>
+    <td>Server/Computer</td>
+  </tr>
+  <tr>
+    <td>Access</td>
+    <td>DOM, Limited file access</td>
+    <td>Full file system, OS</td>
+  </tr>
+  <tr>
+    <td>APIs</td>
+    <td>window, document</td>
+    <td>fs, http, path</td>
+  </tr>
+  <tr>
+    <td>Modules</td>
+    <td>Script tags</td>
+    <td>require() or import</td>
+  </tr>
+  <tr>
+    <td>Purpose</td>
+    <td>Frontend, UI logic</td>
+    <td>Backend, servers</td>
+  </tr>
+</table>
+
+<h4>Why Use Node.js?</h4>
+
+<ul>
+  <li><strong>JavaScript everywhere:</strong> Use same language frontend and backend</li>
+  <li><strong>Fast development:</strong> Quick prototyping and iteration</li>
+  <li><strong>Scalable:</strong> Handles millions of concurrent connections</li>
+  <li><strong>Rich ecosystem:</strong> Millions of NPM packages</li>
+  <li><strong>Real-time:</strong> WebSockets and real-time updates</li>
+  <li><strong>Microservices:</strong> Lightweight and perfect for microservices</li>
+</ul>
+
+<h4>Use Cases</h4>
+
+<ul>
+  <li><strong>REST APIs:</strong> Backend APIs for web and mobile apps</li>
+  <li><strong>Real-time Applications:</strong> Chat, notifications, live updates</li>
+  <li><strong>Streaming:</strong> Video, audio, large file processing</li>
+  <li><strong>Command-line Tools:</strong> Build CLIs and automation</li>
+  <li><strong>Full-stack:</strong> Frontend with backend in same language</li>
+  <li><strong>IoT:</strong> Device programming and communication</li>
+</ul>
+
+<h4>Installation and Setup</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Check if installed */
+node --version
+npm --version
+
+/* Run a Node.js file */
+node app.js
+
+/* Interactive mode (REPL) */
+node
+> console.log('Hello from Node.js');</code></pre>
+
+<h4>Your First Node.js Program</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* app.js */
+console.log('Hello, Node.js!');
+
+console.log('Current directory:', process.cwd());
+console.log('Node version:', process.version);
+console.log('Platform:', process.platform);
+
+/* Run with: node app.js */</code></pre>
+
+<h4>Core Module: fs (File System)</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>const fs = require('fs');
+
+/* Read file */
+fs.readFile('data.txt', 'utf8', (err, data) => {
+  if (err) throw err;
+  console.log(data);
+});
+
+/* Write file */
+fs.writeFile('output.txt', 'Hello!', (err) => {
+  if (err) throw err;
+  console.log('File written!');
+});</code></pre>
+
+<h4>Core Module: http</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>const http = require('http');
+
+const server = http.createServer((req, res) => {
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'text/plain');
+  res.end('Hello, World!');
+});
+
+server.listen(3000, () => {
+  console.log('Server running at http://localhost:3000/');
+});</code></pre>
+
+<h4>Node.js Event Loop</h4>
+
+<p>Node.js is built on the event loop - callbacks run in order:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>1. Timers (setTimeout, setInterval)
+2. Pending callbacks 
+3. Idle/Prepare
+4. Poll (new I/O events)
+5. Check (setImmediate)
+6. Close callbacks</code></pre>
+
+<h4>What You'll Learn</h4>
+
+<ul>
+  <li><strong>Modules:</strong> require() and exports</li>
+  <li><strong>NPM:</strong> Package manager and dependencies</li>
+  <li><strong>File System:</strong> Read/write files</li>
+  <li><strong>HTTP:</strong> Create web servers</li>
+  <li><strong>Express:</strong> Build web frameworks</li>
+  <li><strong>Databases:</strong> Connect and query databases</li>
+  <li><strong>APIs:</strong> Build REST APIs</li>
+  <li><strong>Async:</strong> Promises, async/await</li>
+</ul>
+
+<p>Node.js opens the door to full-stack development with JavaScript!</p>
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Intro</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Intro</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Nodejs</h4>
+  <ul>
+    <li>Event loop and asynchronous patterns</li>
+    <li>Modules (CommonJS/ESM) and package management</li>
+    <li>Streams and buffers</li>
+    <li>File system and process APIs</li>
+    <li>Express and HTTP servers</li>
+    <li>Middleware and routing</li>
+    <li>Error handling and logging</li>
+    <li>Testing and debugging</li>
+    <li>Performance and clustering</li>
+    <li>Deployment and environment management</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

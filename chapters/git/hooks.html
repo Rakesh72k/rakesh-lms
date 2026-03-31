@@ -1,0 +1,134 @@
+<h3>Git Hooks for Automation</h3>
+
+<p>Git hooks are scripts that run at specific points in the Git workflow. They automate tasks like checking code quality before committing.</p>
+
+<h4>Common Hooks</h4>
+
+<table>
+  <tr>
+    <th>Hook</th>
+    <th>When It Runs</th>
+    <th>Use Case</th>
+  </tr>
+  <tr>
+    <td>pre-commit</td>
+    <td>Before commit is created</td>
+    <td>Lint code, run tests</td>
+  </tr>
+  <tr>
+    <td>commit-msg</td>
+    <td>When commit message is written</td>
+    <td>Validate message format</td>
+  </tr>
+  <tr>
+    <td>post-commit</td>
+    <td>After commit is created</td>
+    <td>Notifications</td>
+  </tr>
+  <tr>
+    <td>pre-push</td>
+    <td>Before push to remote</td>
+    <td>Run final checks</td>
+  </tr>
+  <tr>
+    <td>post-merge</td>
+    <td>After merge completes</td>
+    <td>Update dependencies</td>
+  </tr>
+</table>
+
+<h4>Creating Hooks</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* .git/hooks/pre-commit */
+#!/bin/bash
+
+echo "Running linter..."
+npm run lint
+
+if [ $? -ne 0 ]; then
+  echo "Linting failed, aborting commit"
+  exit 1
+fi
+
+echo "lint passed"
+exit 0
+
+/* Make executable */
+chmod +x .git/hooks/pre-commit
+
+/* Using Husky for easier management */
+npm install husky
+npx husky install
+npx husky add .husky/pre-commit "npm run lint"</code></pre>
+
+<h4>Commit Message Hook</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* .github/hooks/commit-msg */
+#!/bin/bash
+
+MSG=$(cat $1)
+
+/* Enforce format: type: description */
+if ! [[ $MSG =~ ^(feat|fix|docs|style|refactor|test|chore): ]]; then
+  echo "Commit message must start with type: (feat|fix|docs|style|refactor|test|chore)"
+  exit 1
+fi</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Use Husky for consistent hooks across team</li>
+  <li>Keep hooks fast (they block operations)</li>
+  <li>Document hooks in README</li>
+  <li>Don't bypass hooks unnecessarily (git commit --no-verify)</li>
+  <li>Version control hooks in repo</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Hooks</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Hooks</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Git</h4>
+  <ul>
+    <li>Repository basics and commits</li>
+    <li>Branching strategies</li>
+    <li>Merging vs rebasing</li>
+    <li>Resolving conflicts</li>
+    <li>Pull requests and code review</li>
+    <li>Hooks and automation</li>
+    <li>Stash and temporary changes</li>
+    <li>Submodules and subtrees</li>
+    <li>Tags and releases</li>
+    <li>Workflows and CI integration</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

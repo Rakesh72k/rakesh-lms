@@ -1,0 +1,495 @@
+<h3>Git Branching and Workflows: Mastering Parallel Development</h3>
+<p>Branching is one of Git's most powerful features. Branches allow developers to work on different features simultaneously without interfering with each other or the production code. This chapter explores branching deeply, from basic concepts to advanced workflow patterns.</p>
+
+<h4>The Fundamental Problem: Why Branches Matter</h4>
+
+<p><strong>Scenario: Team Without Branching</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Imagine a team working without branches, all on main: */
+
+Main branch timeline:
+  Commit 1: Alice adds login feature
+  Commit 2: Bob fixes authentication bug
+  Commit 3: Charlie adds dashboard
+  Commit 4: Alice's login breaks because of Bob's fix
+  Commit 5: Bob's fix breaks because of Charlie's dashboard
+  
+  Result: CHAOS! Features conflict, builds break constantly, nobody can deploy
+</code></pre>
+
+<p><strong>Solution: Branches</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Same team WITH branches: */
+
+Main branch (production - always stable):
+  Commit 1: Initial setup
+  Commit 5: Merge feature/login
+  Commit 10: Merge feature/dashboard
+  
+Alice's branch (feature/login):
+  Works independently, nobody interferes
+  Can complete at her own pace
+  
+Bob's branch (feature/auth-fix):
+  Works independently
+  His fix doesn't affect anything else
+  
+Charlie's branch (feature/dashboard):
+  Works independently
+  Can refactor as much as needed
+  
+Result: Parallel development, clean history, stable main branch
+</code></pre>
+
+<p><strong>Key Benefits:</strong></p>
+
+<ul>
+  <li><strong>Isolation:</strong> Your code changes don't affect teammates immediately</li>
+  <li><strong>Safety:</strong> Main branch stays stable and deployable</li>
+  <li><strong>Experimentation:</strong> Try ideas, fail safely, delete the branch</li>
+  <li><strong>Code Review:</strong> Pull requests let teammates review before merging</li>
+  <li><strong>History:</strong> Each feature has its own commit history</li>
+</ul>
+
+<h4>Basic Branching Concepts</h4>
+
+<p><strong>What is a Branch?</strong> A branch is a lightweight pointer to a specific commit. Think of it as a "label" on a snapshot of your code. The beauty of Git branches is that creating a new branch doesn't copy the entire repository—it just creates a reference to a commit.</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Before you create any branches, you have one: main (or master) */
+main:   → Commit A → Commit B → Commit C
+
+/* When you create a new branch, you're just making a label: */
+git branch feature/login
+
+main:          → Commit A → Commit B → Commit C
+feature/login: → Commit A → Commit B → Commit C (same commits!)
+
+/* Both branches point to the same commit C. When you switch to 
+   feature/login and make new commits, the branch moves forward: */
+
+git checkout feature/login
+/* Make changes */
+git commit -m "Add login form"
+
+main:          → Commit A → Commit B → Commit C
+feature/login: → Commit A → Commit B → Commit C → Commit D → Commit E
+
+/* Now they have different histories! Your new code is isolated. */</code></pre>
+
+<p><strong>HEAD: The Current Branch</strong> HEAD is a special pointer that shows which branch you're currently on:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Check what HEAD points to */
+cat .git/HEAD
+# Outputs: ref: refs/heads/feature/login
+
+/* If you're on main: */
+cat .git/HEAD
+# Outputs: ref: refs/heads/main</code></pre>
+
+<h4>Practical: Creating and Switching Branches</h4>
+
+<p><strong>Create a Branch:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Create a new branch (stays on current branch) */
+git branch feature/user-auth
+
+/* See all branches (* shows which you're on) */
+git branch -a
+# Outputs:
+#   feature/user-auth
+# * main
+#   origin/main
+#   origin/feature/payments
+
+/* Switch to the new branch */
+git checkout feature/user-auth
+
+/* Or: create AND switch in one command */
+git checkout -b feature/dark-mode
+
+/* Modern syntax (same thing, clearer intent) */
+git switch -c feature/notifications</code></pre>
+
+<p><strong>Make Changes on Your Branch:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* You're now on feature/user-auth branch */
+git branch
+# * feature/user-auth
+#   main
+
+/* Create/edit files normally */
+echo "export function login(email, password) { ... }" > auth.js
+
+/* Commit to your branch */
+git add .
+git commit -m "Add login form component"
+
+/* Your work is isolated. Main branch is unaffected! */</code></pre>
+
+<p><strong>Switch Back to Main:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Go back to main branch */
+git checkout main
+
+/* Your new files aren't here - they're on your feature branch */
+ls
+# auth.js doesn't exist here
+
+/* Go back to feature branch - it's still there */
+git checkout feature/user-auth
+ls
+# auth.js exists here!</code></pre>
+
+<h4>Deleting Branches</h4>
+
+<p><strong>Local Deletion (your computer):</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Delete a branch locally (safely - prevents data loss) */
+git branch -d feature/user-auth
+
+/* If branch has unmerged commits, Git warns you
+   If you're absolutely sure you want to delete it anyway: */
+git branch -D feature/user-auth
+
+/* Rename a branch */
+git branch -m feature/old-name feature/new-name</code></pre>
+
+<p><strong>Remote Deletion (GitHub/GitLab/etc):</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Delete branch on remote server */
+git push origin --delete feature/user-auth
+
+/* Or cleaner syntax: */
+git push -d origin feature/user-auth
+
+/* After deletion, clean up local branch references */
+git fetch --prune</code></pre>
+
+<h4>Merging: Combining Branches</h4>
+
+<p><strong>The Merge Process:</strong> Merging takes commits from one branch and integrates them into another. Most commonly, you merge feature branches into main when work is complete.</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Scenario: feature/user-auth is ready */
+
+Before merge:
+main:           A → B → C
+feature/user-auth: A → B → C → D → E (new commits)
+
+/* Merge feature into main */
+git checkout main
+git merge feature/user-auth
+
+After merge:
+main:           A → B → C → F (F is a merge commit containing D + E)
+feature/user-auth: A → B → C → D → E (unchanged)
+
+/* Your feature is now in main! */</code></pre>
+
+<p><strong>Step-by-Step Merge Process:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* 1. Make sure main is up to date */
+git checkout main
+git pull
+
+/* 2. Make sure your feature branch has latest changes from main */
+git checkout feature/user-auth
+git merge main
+
+/* 3. If no conflicts, switch to main and merge feature */
+git checkout main
+git merge feature/user-auth
+
+/* 4. If you see "Fast-forward" or "Merge made", it's done! */
+# Result: main now includes all your feature commits
+
+/* 5. Delete the feature branch since it's merged */
+git branch -d feature/user-auth
+git push origin --delete feature/user-auth</code></pre>
+
+<h4>Merge Conflicts: When Git Can't Decide</h4>
+
+<p><strong>What Causes Conflicts?</strong> A merge conflict happens when:</p>
+
+<ul>
+  <li>Two branches modified the same line in the same file</li>
+  <li>Git doesn't know which version is correct</li>
+  <li>Git requires human decision</li>
+</ul>
+
+<p><strong>Conflict Example:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* File: app.js on main branch */
+const theme = 'light';
+
+/* File: app.js on feature/dark-mode branch */
+const theme = 'dark';
+
+/* When you merge, Git can't choose between 'light' and 'dark' */
+/* It marks the conflict: */
+
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+const theme = 'light';    /* Your change (on main) */
+=======
+const theme = 'dark';     /* Their change (from feature branch) */
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/dark-mode</code></pre>
+
+<p><strong>Resolving Merge Conflicts:</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* 1. Check which files have conflicts */
+git status
+# Modified: app.js
+
+/* 2. Open the file and look for conflict markers */
+# You'll see &lt;&lt;&lt;&lt;&lt;&lt;&lt;, =======, &gt;&gt;&gt;&gt;&gt;&gt;&gt;
+
+/* 3. Edit the file to resolve - decide what the final version should be */
+
+/* Option A: Keep only your version */
+const theme = 'light';
+
+/* Option B: Keep only their version */
+const theme = 'dark';
+
+/* Option C: Keep both (if it makes sense) */
+const defaultTheme = 'light';
+const userTheme = 'dark';
+
+/* Option D: Complete rewrite */
+const theme = getSavedTheme() || 'light';
+
+/* 4. Remove conflict markers completely */
+& /* 5. Stage the resolved file */
+git add app.js
+
+/* 6. Complete the merge */
+git commit -m "Resolved merge conflict in theme selection"
+
+/* Done! */</code></pre>
+
+<p><strong>Avoiding Conflicts:</strong></p>
+
+<ul>
+  <li>Keep branches short-lived (merge within days)</li>
+  <li>Communicate with teammates about what you're changing</li>
+  <li>Merge main into your feature branch regularly</li>
+  <li>Keep different parts of code in different files when possible</li>
+</ul>
+
+<h4>Branching Strategies: Popular Workflow Patterns</h4>
+
+<p><strong>Strategy 1: Git Flow (Complex but Organized)</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/*
+  Branches:
+  main - Production releases only
+  develop - Integration branch for features
+  feature/* - Individual feature branches
+  release/* - Release preparation
+  hotfix/* - Emergency production fixes
+*/
+
+Workflow:
+1. Feature work happens on feature/feature-name branches
+2. When feature is done, merge into develop
+3. When ready to release, create release/1.0 from develop
+4. Test and fix bugs on release branch
+5. When ready, merge to main and develop
+6. If production bug, create hotfix/bug-name from main
+7. Fix bug, merge to main and develop</code></pre>
+
+<p><strong>Strategy 2: GitHub Flow (Simple and Effective)</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/*
+  Only two branch types:
+  main - Always production-ready
+  feature/* - Feature branches
+*/
+
+Workflow:
+1. Create feature/my-feature from main
+2. Work, commit, push
+3. Create Pull Request on GitHub
+4. Team reviews and approves
+5. Merge to main (via the PR button)
+6. Deploy from main
+7. Delete feature branch
+
+This is the most popular modern workflow!
+</code></pre>
+
+<p><strong>Strategy 3: Trunk-Based Development (Minimalist)</strong></p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* 
+  Branches are very short-lived (hours, not days/weeks)
+  Developers merge to main multiple times per day
+  Continuous deployment - features can go live continuously
+*/
+
+Workflow:
+1. Create feature branch
+2. Work for 1-2 hours max
+3. Merge to main immediately
+4. Deploy to production
+5. Repeat
+
+Requires: Strong testing culture, confident team, easy rollback capability
+</code></pre>
+
+<h4>Advanced Branching: Compare Branches</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* See what commits are on feature/dev but NOT on main */
+git log main..feature/dev
+
+/* See what commits are on main but NOT on feature/dev */
+git log feature/dev..main
+
+/* See all commits between two branches */
+git log main...feature/dev
+
+/* Show which branches contain a specific commit */
+git branch --contains abc123def
+
+/* Show branches that aren't merged to main yet */
+git branch --no-merged main</code></pre>
+
+<h4>Best Practices for Branching</h4>
+
+<table>
+  <tr>
+    <th>Best Practice</th>
+    <th>Why It Matters</th>
+    <th>Example</th>
+  </tr>
+  <tr>
+    <td><strong>Descriptive names</strong></td>
+    <td>Understand at a glance what branch does</td>
+    <td>feature/user-register, fix/login-timeout</td>
+  </tr>
+  <tr>
+    <td><strong>Short-lived branches</strong></td>
+    <td>Easier to merge, less chance of conflicts</td>
+    <td>Merge within 2-3 days</td>
+  </tr>
+  <tr>
+    <td><strong>Keep main stable</strong></td>
+    <td>Can deploy anytime, easy rollbacks</td>
+    <td>Run tests before merging to main</td>
+  </tr>
+  <tr>
+    <td><strong>One feature per branch</strong></td>
+    <td>Easier to understand, easier to revert</td>
+    <td>Don't mix login + payments in one branch</td>
+  </tr>
+  <tr>
+    <td><strong>Pull before merge</strong></td>
+    <td>Catch conflicts early, stay synchronized</td>
+    <td>git pull before git merge</td>
+  </tr>
+  <tr>
+    <td><strong>Delete merged branches</strong></td>
+    <td>Keeps repository clean and organized</td>
+    <td>Delete branch after merging</td>
+  </tr>
+</table>
+
+<h4>Common Workflow: Start to Finish</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* 1. Start new feature */
+git pull                          /* Update main */
+git checkout -b feature/payments  /* Create feature branch */
+
+/* 2. Work on feature */
+echo "Stripe integration..." > payments.js
+git add .
+git commit -m "Add Stripe payment integration"
+
+echo "Payment UI component" > PaymentForm.js
+git add .
+git commit -m "Create payment form component"
+
+/* 3. Push to remote */
+git push -u origin feature/payments
+
+/* 4. Stay updated - pull latest from main */
+git fetch
+git merge origin/main              /* In case main changed */
+
+/* 5. When done, switch to main and merge locally */
+git checkout main
+git pull                           /* Make sure main is up to date */
+git merge feature/payments         /* Merge feature in */
+
+/* 6. Everyone else gets the changes */
+git push                           /* Push to remote */
+
+/* 7. Clean up */
+git branch -d feature/payments
+git push -d origin feature/payments
+
+/* Success! Feature is merged and deployed! */</code></pre>
+
+<p><strong>Branching is one of Git's greatest strengths.</strong> It enables teams to work independently, experiment safely, and maintain code quality. Master these concepts, and you'll be able to manage complex projects with confidence.</p>
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Branching</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Branching</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Git</h4>
+  <ul>
+    <li>Repository basics and commits</li>
+    <li>Branching strategies</li>
+    <li>Merging vs rebasing</li>
+    <li>Resolving conflicts</li>
+    <li>Pull requests and code review</li>
+    <li>Hooks and automation</li>
+    <li>Stash and temporary changes</li>
+    <li>Submodules and subtrees</li>
+    <li>Tags and releases</li>
+    <li>Workflows and CI integration</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

@@ -1,0 +1,147 @@
+<h3>Regular Expressions</h3>
+<p>Regular expressions (regex) are patterns for matching and manipulating strings. They're powerful for validation and text processing.</p>
+
+<h4>Creating Regular Expressions</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Literal notation
+let pattern1 = /hello/;
+
+// Constructor
+let pattern2 = new RegExp('hello');
+
+// With flags
+let pattern3 = /hello/i; // i = case-insensitive
+let pattern4 = /hello/g; // g = global (all matches)
+let pattern5 = /hello/m; // m = multiline</code></pre>
+
+<h4>Pattern Characters</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Literal characters
+/abc/ // matches "abc"
+
+// Character classes
+/[abc]/ // matches a, b, or c
+/[^abc]/ // matches anything except a, b, c
+/[a-z]/ // matches lowercase letters
+/[0-9]/ // matches digits
+/\d/ // digit (same as [0-9])
+/\w/ // word character [a-zA-Z0-9_]
+/\s/ // whitespace
+
+// Quantifiers
+/a+/ // one or more
+/a*/ // zero or more
+/a?/ // zero or one
+/a{3}/ // exactly 3
+/a{2,4}/ // 2 to 4</code></pre>
+
+<h4>Common Patterns</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Email
+/^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+// URL
+/^https?:\/\/.+/
+
+// Phone number
+/^\d{3}-\d{3}-\d{4}$/
+
+// Password (min 8 chars, uppercase, lowercase, digit)
+/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/</code></pre>
+
+<h4>Matching Methods</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let str = 'Hello World';
+let pattern = /world/i;
+
+// test - returns true/false
+pattern.test(str); // true
+
+// match - returns matches
+str.match(/o/g); // ['o', 'o']
+
+// search - returns index
+str.search(/World/); // 6
+
+// includes - simple check
+str.includes('World'); // true</code></pre>
+
+<h4>Replace Methods</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let str = 'Hello World, Hello JavaScript';
+
+// replace - first match
+str.replace(/Hello/, 'Hi'); // 'Hi World, Hello JavaScript'
+
+// replaceAll - all matches
+str.replaceAll(/Hello/g, 'Hi'); // 'Hi World, Hi JavaScript'
+
+// replace with function
+str.replace(/Hello/g, () => 'Hi');</code></pre>
+
+<h4>Splitting Strings</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Simple split
+'a,b,c'.split(','); // ['a', 'b', 'c']
+
+// Regex split
+'a1b2c3'.split(/\d/); // ['a', 'b', 'c', '']
+
+// Regex with groups
+'a-b-c'.split(/(-)/); // ['a', '-', 'b', '-', 'c']</code></pre>
+
+<p>Regular expressions are powerful tools for text processing and validation!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Regex</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Regex</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Javascript</h4>
+  <ul>
+    <li>Variables, types and basic operators</li>
+    <li>Control flow: conditionals and loops</li>
+    <li>Functions and scope</li>
+    <li>Objects and arrays</li>
+    <li>DOM manipulation and events</li>
+    <li>Asynchronous JS: callbacks, promises, async/await</li>
+    <li>Fetch/API calls and JSON</li>
+    <li>Error handling and debugging</li>
+    <li>Modules and bundling basics</li>
+    <li>Performance and memory considerations</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

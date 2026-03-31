@@ -1,0 +1,412 @@
+<h3>CSS Selectors</h3>
+<p>Selectors are the foundation of CSS. They determine which HTML elements your styles apply to. Mastering selectors is crucial for efficient, maintainable CSS.</p>
+
+<h4>What is a Selector?</h4>
+<p>A selector targets one or more HTML elements to apply styles. Think of it as "what elements should I style?"</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* This is a selector */
+p {
+  color: blue;
+}</code></pre>
+
+<h4>Simple Selectors</h4>
+
+<h5>1. Element Selector</h5>
+<p>Targets all instances of an HTML element:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Targets ALL paragraphs */
+p {
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Targets ALL headings */
+h1, h2, h3 {
+  color: #0066cc;
+  font-weight: bold;
+}</code></pre>
+
+<h5>2. Class Selector</h5>
+<p>Targets elements with a specific class attribute:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* HTML */
+&lt;p class="highlight"&gt;Important text&lt;/p&gt;
+
+/* CSS - Note the dot notation */
+.highlight {
+  background-color: yellow;
+  font-weight: bold;
+}</code></pre>
+
+<p><strong>Why classes?</strong> You can apply the same style to multiple different elements without targeting everything.</p>
+
+<h5>3. ID Selector</h5>
+<p>Targets a single element with a specific ID (IDs should be unique):</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* HTML */
+&lt;div id="header"&gt;...&lt;/div&gt;
+
+/* CSS - Note the hash notation */
+#header {
+  background-color: #003366;
+  color: white;
+  padding: 20px;
+}</code></pre>
+
+<p><strong>Word of caution:</strong> IDs have high specificity, which can cause problems. Use IDs sparingly. Prefer classes for styling.</p>
+
+<h5>4. Universal Selector</h5>
+<p>Targets all elements on the page:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Resets all margins and padding */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* Targets all children of div */
+div * {
+  color: #333;
+}</code></pre>
+
+<h4>Attribute Selectors</h4>
+
+<p>Select elements based on their attributes:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Select all inputs */
+input {
+  padding: 10px;
+}
+
+/* Select specific input types */
+input[type="text"] {
+  border: 1px solid #ccc;
+}
+
+input[type="submit"] {
+  background-color: #0066cc;
+  color: white;
+  cursor: pointer;
+}
+
+/* Select links with href attribute */
+a[href] {
+  color: #0066cc;
+  text-decoration: underline;
+}
+
+/* Select images with alt attribute (accessibility) */
+img[alt] {
+  border: 1px solid #ddd;
+}
+
+/* Attribute contains value */
+input[placeholder*="search"] {
+  background-image: url('search-icon.png');
+}
+
+/* Attribute starts with value */
+a[href^="http"] {
+  color: red; /* External links */
+}
+
+/* Attribute ends with value */
+a[href$=".pdf"] {
+  background-image: url('pdf-icon.png');
+}</code></pre>
+
+<h4>Combinators - Combining Selectors</h4>
+
+<h5>Descendant Selector (space)</h5>
+<p>Targets elements nested inside other elements:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* All p tags inside div */
+div p {
+  color: #333;
+}
+
+/* All li inside ul inside nav */
+nav ul li {
+  list-style: none;
+}</code></pre>
+
+<h5>Child Selector (&gt;)</h5>
+<p>Targets direct children only (not nested deeper):</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Direct p children of div (not nested deeper) */
+div > p {
+  margin-bottom: 10px;
+}
+
+/* This won't match if p is nested in another div inside the parent div */</code></pre>
+
+<h5>Adjacent Sibling Selector (+)</h5>
+<p>Targets an element that immediately follows another:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* h2 that comes right after h1 */
+h1 + h2 {
+  margin-top: 0;
+}
+
+/* First p after h1 */
+h1 + p {
+  font-weight: bold;
+  margin-top: 10px;
+}</code></pre>
+
+<h5>General Sibling Selector (~)</h5>
+<p>Targets all siblings that follow (not necessarily adjacent):</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* All p that are siblings of h1 (anywhere after) */
+h1 ~ p {
+  margin: 15px 0;
+}</code></pre>
+
+<h4>Pseudo-Classes</h4>
+
+<p>Pseudo-classes select elements based on state or position:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* User interactions */
+a:hover {
+  color: #ff6b35;
+  text-decoration: none;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+input:focus {
+  outline: 2px solid #0066cc;
+  box-shadow: 0 0 5px rgba(0, 102, 204, 0.3);
+}
+
+/* Structural pseudo-classes */
+li:first-child {
+  font-weight: bold;
+}
+
+li:last-child {
+  margin-bottom: 0;
+}
+
+li:nth-child(2) {
+  /* Every 2nd item */
+  background-color: #f5f5f5;
+}
+
+li:nth-child(odd) {
+  background-color: white;
+}
+
+li:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* Type-specific */
+input:checked {
+  accent-color: #0066cc;
+}
+
+input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Empty element */
+p:empty {
+  display: none;
+}</code></pre>
+
+<h4>Pseudo-Elements</h4>
+
+<p>Pseudo-elements style specific parts of elements (not full elements):</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* First line of text */
+p::first-line {
+  font-weight: bold;
+  color: #0066cc;
+}
+
+/* First letter of text */
+p::first-letter {
+  font-size: 200%;
+  font-weight: bold;
+}
+
+/* Before and after content */
+blockquote::before {
+  content: '"';
+  color: #999;
+  font-size: 48px;
+}
+
+blockquote::after {
+  content: '"';
+  color: #999;
+  font-size: 48px;
+}
+
+/* Selection highlight */
+::selection {
+  background-color: #0066cc;
+  color: white;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+}</code></pre>
+
+<h4>Specificity Calculation</h4>
+
+<p>When multiple selectors target the same element, specificity determines which wins:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Specificity calculation: (ID, class, element) */
+
+p { }                    /* 0,0,1 - lowest */
+.class { }               /* 0,1,0 */
+p.class { }              /* 0,1,1 */
+#id { }                  /* 1,0,0 */
+#id.class { }            /* 1,1,0 */
+#id.class p { }          /* 1,1,1 */
+style="..."              /* 1,0,0,0 - inline */
+!important               /* Highest (avoid!) */</code></pre>
+
+<p><strong>Rule of thumb:</strong> Higher specificity wins. If tied, the last rule wins.</p>
+
+<h4>Selector Performance</h4>
+
+<p>Not all selectors have equal performance:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Fast selectors - use these */
+.class { }
+#id { }
+element { }
+
+/* Slow selectors - use sparingly */
+*[attr] { }
+.class[attr="value"] { }
+:hover { }
+
+/* Very slow - avoid */
+div div div div { }
+.class1 .class2 .class3 .class4 { }</code></pre>
+
+<h4>Common Selector Mistakes</h4>
+
+<ul>
+  <li><strong>Over-specificity:</strong> Using `#wrapper .container .content p { }` when `.content p { }` would work</li>
+  <li><strong>Confusing pseudo-classes with pseudo-elements:</strong> `:before` not `::before` (modern is ::)</li>
+  <li><strong>Forgetting specificity:</strong> Using `p { color: blue; }` then wondering why `.class p` doesn't override</li>
+  <li><strong>Using IDs excessively:</strong> Makes code hard to reuse and override</li>
+  <li><strong>Deep nesting:</strong> Makes CSS brittle and HTML-dependent</li>
+</ul>
+
+<h4>Selector Best Practices</h4>
+
+<ul>
+  <li><strong>Keep specificity low:</strong> Use classes, not IDs</li>
+  <li><strong>Avoid deep nesting:</strong> 3 levels max for maintainability</li>
+  <li><strong>Be explicit:</strong> `.btn-primary` is clearer than `.btn`</li>
+  <li><strong>Plan your selectors:</strong> Think about reusability</li>
+  <li><strong>Use modern syntax:</strong> `::before` not `:before`</li>
+  <li><strong>Comment complex selectors:</strong> Explain why you used them</li>
+</ul>
+
+<h4>Practical Example</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Navigation styling */
+nav {
+  background-color: #003366;
+  padding: 10px;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  display: flex;
+}
+
+nav li {
+  margin-right: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #ff6b35;
+}
+
+nav a:active {
+  color: #ffcc00;
+}</code></pre>
+
+<p>Selectors are your CSS superpower. The better you master them, the cleaner and more efficient your CSS will be!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Selectors</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Selectors</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Css</h4>
+  <ul>
+    <li>Selectors and combinators</li>
+    <li>Box model (content, padding, border, margin)</li>
+    <li>Specificity and the cascade</li>
+    <li>Layout systems: Flexbox and Grid</li>
+    <li>Responsive design and media queries</li>
+    <li>Typography, colors, and design tokens</li>
+    <li>Custom properties (CSS variables)</li>
+    <li>Transitions, animations and performance</li>
+    <li>Accessibility and contrast</li>
+    <li>Best practices and architecture</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

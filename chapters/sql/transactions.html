@@ -1,0 +1,187 @@
+<h3>Transactions and ACID in SQL</h3>
+
+<p>Transactions are the foundation of data integrity in databases. A transaction is a group of SQL operations that either all succeed together or all fail together—nothing in between. Think of transferring money from one bank account to another: you need to debit one account AND credit another, or neither. You can't have one succeed and one fail.</p>
+
+<h4>What is a Transaction?</h4>
+
+<p>A transaction bundles multiple SQL statements into a single atomic unit. Either all statements execute successfully, or if any error occurs, all changes are rolled back (undone).</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Transfer $100 from account A to account B */
+BEGIN TRANSACTION;
+
+UPDATE accounts SET balance = balance - 100 WHERE account_id = 1;
+UPDATE accounts SET balance = balance + 100 WHERE account_id = 2;
+
+COMMIT; /* All changes saved */
+
+/* If error occurs before COMMIT: */
+/* ROLLBACK; All changes are undone */</code></pre>
+
+<h4>ACID Properties</h4>
+
+<p>ACID is the guarantee that transactions are reliable and trustworthy:</p>
+
+<table>
+  <tr>
+    <th>Property</th>
+    <th>Meaning</th>
+    <th>Example</th>
+  </tr>
+  <tr>
+    <td><strong>Atomicity</strong></td>
+    <td>All or nothing - transaction succeeds or fails completely</td>
+    <td>Money transfer: both updates succeed or both fail</td>
+  </tr>
+  <tr>
+    <td><strong>Consistency</strong></td>
+    <td>Database moves from one valid state to another</td>
+    <td>Total account balance never changes during transfer</td>
+  </tr>
+  <tr>
+    <td><strong>Isolation</strong></td>
+    <td>Transactions don't interfere with each other</td>
+    <td>Two transfers don't affect each other</td>
+  </tr>
+  <tr>
+    <td><strong>Durability</strong></td>
+    <td>Committed data survives failures</td>
+    <td>After COMMIT, data persists even if system crashes</td>
+  </tr>
+</table>
+
+<h4>Transaction Syntax</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Start transaction */
+BEGIN TRANSACTION;
+
+/* Or in some databases */
+START TRANSACTION;
+BEGIN;
+
+/* Multiple statements */
+INSERT INTO orders (customer_id, total) VALUES (5, 250);
+INSERT INTO order_items (order_id, product_id, quantity) VALUES (LAST_INSERT_ID(), 10, 2);
+UPDATE inventory SET quantity = quantity - 2 WHERE product_id = 10;
+
+/* Commit - save all changes */
+COMMIT;
+
+/* Or rollback - undo everything */
+ROLLBACK;</code></pre>
+
+<h4>Savepoints</h4>
+
+<p>Savepoints let you rollback only part of a transaction:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>BEGIN TRANSACTION;
+
+INSERT INTO customers VALUES (1, 'John', 'john@example.com');
+
+SAVEPOINT after_customer;
+
+/* Something goes wrong with order */
+INSERT INTO orders VALUES (1, 1, NULL); /* Error: NULL not allowed */
+
+/* Rollback only to savepoint, keeping customer */
+ROLLBACK TO SAVEPOINT after_customer;
+
+/* Customer is saved, order wasn't inserted */
+COMMIT;</code></pre>
+
+<h4>Isolation Levels</h4>
+
+<table>
+  <tr>
+    <th>Level</th>
+    <th>Description</th>
+    <th>Safety</th>
+  </tr>
+  <tr>
+    <td>READ UNCOMMITTED</td>
+    <td>Can read uncommitted changes from other transactions</td>
+    <td>Lowest - dirty reads possible</td>
+  </tr>
+  <tr>
+    <td>READ COMMITTED</td>
+    <td>Can only read committed changes</td>
+    <td>Medium - safer</td>
+  </tr>
+  <tr>
+    <td>REPEATABLE READ</td>
+    <td>Data doesn't change within a transaction</td>
+    <td>High - very safe</td>
+  </tr>
+  <tr>
+    <td>SERIALIZABLE</td>
+    <td>Transactions run sequentially, completely isolated</td>
+    <td>Highest - but slowest</td>
+  </tr>
+</table>
+
+<h4>Common Mistakes</h4>
+
+<ul>
+  <li><strong>Forgetting to commit:</strong> Changes aren't saved</li>
+  <li><strong>Long transactions:</strong> Lock resources for too long</li>
+  <li><strong>Not handling errors:</strong> Need to rollback on error</li>
+  <li><strong>Nested transactions incorrectly:</strong> Not all databases support nested transactions</li>
+</ul>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Keep transactions short and focused</li>
+  <li>Commit frequently to release locks</li>
+  <li>Always have error handling with ROLLBACK</li>
+  <li>Use appropriate isolation levels for your needs</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Transactions</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Transactions</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Sql</h4>
+  <ul>
+    <li>Normalization and schema design</li>
+    <li>Joins and relational queries</li>
+    <li>Indexes and performance</li>
+    <li>Transactions and isolation levels</li>
+    <li>Aggregation and GROUP BY</li>
+    <li>CTEs and subqueries</li>
+    <li>Query optimization and EXPLAIN</li>
+    <li>Constraints and data integrity</li>
+    <li>Views and materialized views</li>
+    <li>Window functions and analytics</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

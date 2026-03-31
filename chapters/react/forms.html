@@ -1,0 +1,259 @@
+<h3>Forms and Input Handling in React</h3>
+
+<p>Handling forms is necessary for almost every application. React provides a pattern for managing form state and validating input efficiently.</p>
+
+<h4>Controlled Components</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>import { useState } from 'react';
+
+function LoginForm() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log('Login:', email, password);
+  };
+  
+  return (
+    &lt;form onSubmit={handleSubmit}&gt;
+      &lt;input
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder="Enter email"
+      /&gt;
+      &lt;input
+        type="password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        placeholder="Enter password"
+      /&gt;
+      &lt;button type="submit"&gt;Login&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+
+<h4>Multiple Form Fields</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>function UserForm() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    age: '',
+    country: ''
+  });
+  
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+  
+  return (
+    &lt;form&gt;
+      &lt;input
+        type="text"
+        name="name"
+        value={formData.name}
+        onChange={handleChange}
+        placeholder="Name"
+      /&gt;
+      &lt;input
+        type="email"
+        name="email"
+        value={formData.email}
+        onChange={handleChange}
+        placeholder="Email"
+      /&gt;
+      &lt;input
+        type="number"
+        name="age"
+        value={formData.age}
+        onChange={handleChange}
+        placeholder="Age"
+      /&gt;
+      &lt;select name="country" value={formData.country} onChange={handleChange}&gt;
+        &lt;option value=""&gt;Select country&lt;/option&gt;
+        &lt;option value="USA"&gt;USA&lt;/option&gt;
+        &lt;option value="UK"&gt;UK&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+
+<h4>Checkboxes and Radio Buttons</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>function Preferences() {
+  const [preferences, setPreferences] = useState({
+    newsletter: false,
+    notifications: true,
+    frequency: 'weekly'
+  });
+  
+  const handleCheckbox = (e) => {
+    const { name, checked } = e.target;
+    setPreferences(prev => ({
+      ...prev,
+      [name]: checked
+    }));
+  };
+  
+  return (
+    &lt;&gt;
+      &lt;label&gt;
+        &lt;input
+          type="checkbox"
+          name="newsletter"
+          checked={preferences.newsletter}
+          onChange={handleCheckbox}
+        /&gt;
+        Subscribe to newsletter
+      &lt;/label&gt;
+      
+      &lt;label&gt;
+        &lt;input
+          type="radio"
+          name="frequency"
+          value="daily"
+          checked={preferences.frequency === 'daily'}
+          onChange={(e) => setPreferences(p => ({ ...p, frequency: e.target.value }))}
+        /&gt;
+        Daily
+      &lt;/label&gt;
+      
+      &lt;label&gt;
+        &lt;input
+          type="radio"
+          name="frequency"
+          value="weekly"
+          checked={preferences.frequency === 'weekly'}
+          onChange={(e) => setPreferences(p => ({ ...p, frequency: e.target.value }))}
+        /&gt;
+        Weekly
+      &lt;/label&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+
+<h4>Form Validation</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>function RegisterForm() {
+  const [formData, setFormData] = useState({ email: '', password: '' });
+  const [errors, setErrors] = useState({});
+  
+  const validate = () => {
+    const newErrors = {};
+    
+    if (!formData.email) {
+      newErrors.email = 'Email is required';
+    } else if (!formData.email.includes('@')) {
+      newErrors.email = 'Invalid email format';
+    }
+    
+    if (!formData.password) {
+      newErrors.password = 'Password is required';
+    } else if (formData.password.length < 8) {
+      newErrors.password = 'Password must be at least 8 characters';
+    }
+    
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+  
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (validate()) {
+      console.log('Form is valid, submit:', formData);
+    }
+  };
+  
+  return (
+    &lt;form onSubmit={handleSubmit}&gt;
+      &lt;div&gt;
+        &lt;input
+          type="email"
+          value={formData.email}
+          onChange={(e) => setFormData(p => ({ ...p, email: e.target.value }))}
+        /&gt;
+        {errors.email && &lt;span className="error"&gt;{errors.email}&lt;/span&gt;}
+      &lt;/div&gt;
+      
+      &lt;div&gt;
+        &lt;input
+          type="password"
+          value={formData.password}
+          onChange={(e) => setFormData(p => ({ ...p, password: e.target.value }))}
+        /&gt;
+        {errors.password && &lt;span className="error"&gt;{errors.password}&lt;/span&gt;}
+      &lt;/div&gt;
+      
+      &lt;button type="submit"&gt;Register&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Use controlled components (prefer state over DOM)</li>
+  <li>Validate input on change and on submit</li>
+  <li>Show validation errors clearly</li>
+  <li>Use single state object for related fields</li>
+  <li>Provide useful placeholder text</li>
+  <li>Disable submit button during submission</li>
+  <li>Clear form after successful submission</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Forms</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Forms</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — React</h4>
+  <ul>
+    <li>Components and props</li>
+    <li>State management and hooks</li>
+    <li>Lifecycle and effects (useEffect)</li>
+    <li>Context and providers</li>
+    <li>Performance: memoization and code-splitting</li>
+    <li>Routing and navigation</li>
+    <li>Forms and controlled components</li>
+    <li>Testing React components</li>
+    <li>State management patterns (Redux, Zustand)</li>
+    <li>Accessibility in React</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

@@ -1,0 +1,414 @@
+<h3>CSS Grid</h3>
+<p>CSS Grid is a powerful two-dimensional layout system for creating complex, responsive layouts with explicit control over rows and columns. While Flexbox handles one-dimensional layouts elegantly, Grid excels at sophisticated multi-dimensional page designs.</p>
+
+<h4>Grid vs Flexbox</h4>
+
+<table>
+  <tr>
+    <th>Aspect</th>
+    <th>Flexbox</th>
+    <th>Grid</th>
+  </tr>
+  <tr>
+    <td>Dimensions</td>
+    <td>1D (row or column)</td>
+    <td>2D (rows AND columns)</td>
+  </tr>
+  <tr>
+    <td>Direction</td>
+    <td>Main and cross axis</td>
+    <td>Rows and columns</td>
+  </tr>
+  <tr>
+    <td>Best for</td>
+    <td>Components, navigation</td>
+    <td>Page layouts, dashboards</td>
+  </tr>
+  <tr>
+    <td>Content-driven</td>
+    <td>Yes (items determine size)</td>
+    <td>Layout-driven (tracks determine size)</td>
+  </tr>
+</table>
+
+<p><strong>Use both:</strong> Flexbox for component layouts, Grid for page structure.</p>
+
+<h4>Grid Basics</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* HTML */
+&lt;div class="grid"&gt;
+  &lt;div class="item"&gt;1&lt;/div&gt;
+  &lt;div class="item"&gt;2&lt;/div&gt;
+  &lt;div class="item"&gt;3&lt;/div&gt;
+  &lt;div class="item"&gt;4&lt;/div&gt;
+&lt;/div&gt;
+
+/* CSS */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;  /* 2 equal columns */
+  grid-template-rows: auto auto;    /* 2 rows, auto height */
+  gap: 20px;
+}</code></pre>
+
+<h4>Grid Template Columns</h4>
+
+<h5>Fixed Sizes</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* All columns 200px wide */
+grid-template-columns: 200px 200px 200px;
+
+/* Different sizes */
+grid-template-columns: 100px 200px 300px;</code></pre>
+
+<h5>Flexible Units (fr)</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* fr = fraction of available space */
+
+/* Two equal columns taking all space */
+grid-template-columns: 1fr 1fr;
+
+/* Two columns, ratio 1:2 */
+grid-template-columns: 1fr 2fr;
+
+/* Three equal columns */
+grid-template-columns: repeat(3, 1fr);</code></pre>
+
+<h5>Mixed Sizes</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Sidebar (200px) + main content (flexible) */
+grid-template-columns: 200px 1fr;
+
+/* Multiple fixed and flexible */
+grid-template-columns: 100px 1fr 1fr 100px;</code></pre>
+
+<h5>Auto-fit and Auto-fill</h5>
+<p>Automatically create columns based on available space:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Responsive grid: as many columns as fit */
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+/* Difference: auto-fit collapses empty tracks */
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+/* auto-fill creates empty tracks */
+grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+
+/* Practical responsive grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* On large screen: 4 columns, medium: 2-3, mobile: 1 */</code></pre>
+
+<h4>Grid Template Rows</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Fixed heights */
+grid-template-rows: 60px 1fr 40px;  /* Header, content, footer */
+
+/* Auto height */
+grid-template-rows: auto auto auto;
+
+/* Flexible heights */
+grid-template-rows: 1fr 2fr 1fr;
+
+/* Mixed */
+grid-template-rows: 100px 1fr auto;</code></pre>
+
+<h4>Gap</h4>
+
+<p>Space between grid items:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Same gap for rows and columns */
+gap: 20px;
+
+/* Different gaps */
+gap: 20px 30px;  /* row-gap column-gap */
+
+/* Individual */
+row-gap: 20px;
+column-gap: 30px;</code></pre>
+
+<h4>Placing Items in Grid</h4>
+
+<h5>Grid Lines</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Grid has numbered lines (start from 1) */
+/* 3 columns = lines 1, 2, 3, 4 */
+
+.item {
+  grid-column: 1 / 3;  /* Start line 1, end line 3 (span 2) */
+  grid-row: 1 / 2;     /* Start line 1, end line 2 (span 1) */
+}</code></pre>
+
+<h5>Span Syntax</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.item {
+  grid-column: span 2;  /* Span 2 columns */
+  grid-row: span 3;     /* Span 3 rows */
+}</code></pre>
+
+<h5>Shorthand</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.item {
+  grid-column: 1 / span 2;  /* Start at 1, span 2 */
+  grid-row: 2 / 4;          /* Lines 2 to 4 */
+}</code></pre>
+
+<h4>Grid Template Areas</h4>
+
+<p>Visual, semantic way to define grid layout:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Define the layout */
+.page {
+  display: grid;
+  grid-template-columns: 200px 1fr 200px;
+  grid-template-rows: 60px 1fr 40px;
+  gap: 10px;
+  
+  grid-template-areas:
+    "header header header"
+    "sidebar main aside"
+    "footer footer footer";
+}
+
+/* Assign areas to elements */
+header { grid-area: header; }
+nav { grid-area: sidebar; }
+main { grid-area: main; }
+aside { grid-area: aside; }
+footer { grid-area: footer; }
+
+/* Much clearer than grid-column/row! */</code></pre>
+
+<h5>Responsive Grid Areas</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Desktop layout */
+@media (min-width: 1024px) {
+  .page {
+    grid-template-areas:
+      "header header header"
+      "sidebar main aside"
+      "footer footer footer";
+  }
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+  .page {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "main"
+      "aside"
+      "footer";
+  }
+}</code></pre>
+
+<h4>Alignment</h4>
+
+<h5>Justify Items (Horizontal)</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.container {
+  display: grid;
+  grid-template-columns: repeat(3, 200px);
+  
+  /* Items at start of their cells */
+  justify-items: start;
+  
+  /* Items centered in their cells */
+  justify-items: center;
+  
+  /* Items end of their cells */
+  justify-items: end;
+  
+  /* Items fill their cells */
+  justify-items: stretch;
+}</code></pre>
+
+<h5>Align Items (Vertical)</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.container {
+  display: grid;
+  grid-template-rows: repeat(3, 200px);
+  
+  align-items: start;    /* Top */
+  align-items: center;   /* Middle */
+  align-items: end;      /* Bottom */
+  align-items: stretch;  /* Fill */
+}</code></pre>
+
+<h5>Individual Item Alignment</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.item {
+  justify-self: center;  /* Horizontal alignment for this item */
+  align-self: center;    /* Vertical alignment for this item */
+}</code></pre>
+
+<h4>Minmax Function</h4>
+
+<p>Set minimum and maximum track sizes:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Column at least 200px, up to 1fr */
+grid-template-columns: minmax(200px, 1fr);
+
+/* Responsive columns with minimums */
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+/* Works for rows too */
+grid-template-rows: minmax(100px, auto);</code></pre>
+
+<h4>Practical Grid Layouts</h4>
+
+<h5>Simple Page Layout</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.page {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: 60px 1fr 40px;
+  min-height: 100vh;
+  gap: 0;
+}
+
+header { grid-column: 1 / -1; }  /* -1 means last line */
+footer { grid-column: 1 / -1; }
+sidebar { grid-row: 2 / 3; }
+main { grid-row: 2 / 3; }</code></pre>
+
+<h5>Dashboard Layout</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.widget { background: white; border: 1px solid #ddd; }</code></pre>
+
+<h5>Magazine Layout</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.magazine {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+
+.hero { grid-column: 1 / -1; }     /* Full width */
+.main { grid-column: 1 / 9; }      /* 8 columns */
+.sidebar { grid-column: 9 / -1; }  /* 4 columns */</code></pre>
+
+<h4>Grid Auto Placement</h4>
+
+<p>By default, items auto-place in grid if you don't specify position:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 200px;  /* Auto-placed rows are 200px */
+}
+
+/* Items automatically fill the grid */</code></pre>
+
+<h4>Common Grid Units</h4>
+
+<table>
+  <tr>
+    <th>Unit</th>
+    <th>Meaning</th>
+    <th>Example</th>
+  </tr>
+  <tr>
+    <td>px</td>
+    <td>Pixels (fixed)</td>
+    <td>200px</td>
+  </tr>
+  <tr>
+    <td>fr</td>
+    <td>Fraction (flexible)</td>
+    <td>1fr, 2fr</td>
+  </tr>
+  <tr>
+    <td>%</td>
+    <td>Percentage</td>
+    <td>50%</td>
+  </tr>
+  <tr>
+    <td>auto</td>
+    <td>Automatic</td>
+    <td>auto</td>
+  </tr>
+  <tr>
+    <td>minmax()</td>
+    <td>Min and max</td>
+    <td>minmax(200px, 1fr)</td>
+  </tr>
+</table>
+
+<h4>Grid Debugging</h4>
+
+<p>Browser DevTools show grid lines and areas visually, making debugging easy.</p>
+
+<h4>Browser Support</h4>
+
+<p>CSS Grid has excellent support in all modern browsers (since 2017+).</p>
+
+<p>CSS Grid is one of the most powerful layout tools ever created. Master it along with Flexbox, and you can build any layout!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Grid</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Grid</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Css</h4>
+  <ul>
+    <li>Selectors and combinators</li>
+    <li>Box model (content, padding, border, margin)</li>
+    <li>Specificity and the cascade</li>
+    <li>Layout systems: Flexbox and Grid</li>
+    <li>Responsive design and media queries</li>
+    <li>Typography, colors, and design tokens</li>
+    <li>Custom properties (CSS variables)</li>
+    <li>Transitions, animations and performance</li>
+    <li>Accessibility and contrast</li>
+    <li>Best practices and architecture</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

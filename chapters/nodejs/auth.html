@@ -1,0 +1,219 @@
+<h3>Authentication and JWT in Node.js</h3>
+
+<p>Authentication verifies that a user is who they claim to be. JWT (JSON Web Tokens) is a modern, secure way to handle authentication in APIs without storing session data on the server.</p>
+
+<h4>Authentication Methods</h4>
+
+<table>
+  <tr>
+    <th>Method</th>
+    <th>How It Works</th>
+    <th>Use Case</th>
+  </tr>
+  <tr>
+    <td>Basic Auth</td>
+    <td>Username + password in header</td>
+    <td>Simple APIs, not secure (use HTTPS)</td>
+  </tr>
+  <tr>
+    <td>Sessions</td>
+    <td>Store session ID, lookup on server</td>
+    <td>Traditional web apps</td>
+  </tr>
+  <tr>
+    <td>JWT</td>
+    <td>Self-contained token with data</td>
+    <td>Modern APIs, mobile apps</td>
+  </tr>
+  <tr>
+    <td>OAuth</td>
+    <td>Delegate to provider (Google, GitHub)</td>
+    <td>Third-party login</td>
+  </tr>
+</table>
+
+<h4>JWT Structure</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* JWT has 3 parts separated by dots: */
+/* header.payload.signature */
+
+/* Example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8 */
+
+/* Decoded:
+Header: { "alg": "HS256", "typ": "JWT" }
+Payload: { "sub": "1234567890", "name": "John Doe" }
+Signature: Generated using secret key
+*/</code></pre>
+
+<h4>Implementing JWT</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Install jwt library */
+npm install jsonwebtoken
+
+/* Generate token on login */
+const jwt = require('jsonwebtoken');
+
+app.post('/login', (req, res) => {
+  const user = { id: 1, email: 'john@example.com' };
+  
+  const token = jwt.sign(
+    { userId: user.id, email: user.email },
+    'your-secret-key',
+    { expiresIn: '24h' }
+  );
+  
+  res.json({ token });
+});
+
+/* Verify token in middleware */
+const authMiddleware = (req, res, next) => {
+  const token = req.headers.authorization?.split(' ')[1];
+  
+  if (!token) {
+    return res.status(401).json({ error: 'No token' });
+  }
+  
+  try {
+    const decoded = jwt.verify(token, 'your-secret-key');
+    req.user = decoded;
+    next();
+  } catch (err) {
+    res.status(401).json({ error: 'Invalid token' });
+  }
+};
+
+/* Protect routes */
+app.get('/profile', authMiddleware, (req, res) => {
+  res.json({ user: req.user });
+});</code></pre>
+
+<h4>Password Security</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Hash passwords with bcrypt */
+npm install bcrypt
+
+const bcrypt = require('bcrypt');
+
+/* Register user */
+app.post('/register', async (req, res) => {
+  const { email, password } = req.body;
+  
+  const hashedPassword = await bcrypt.hash(password, 10);
+  const user = await User.create({ email, password: hashedPassword });
+  
+  res.status(201).json({ user });
+});
+
+/* Login - verify password */
+app.post('/login', async (req, res) => {
+  const { email, password } = req.body;
+  
+  const user = await User.findOne({ email });
+  if (!user) {
+    return res.status(401).json({ error: 'Invalid credentials' });
+  }
+  
+  const isValid = await bcrypt.compare(password, user.password);
+  if (!isValid) {
+    return res.status(401).json({ error: 'Invalid credentials' });
+  }
+  
+  const token = jwt.sign({ userId: user.id }, 'secret', { expiresIn: '24h' });
+  res.json({ token });
+});</code></pre>
+
+<h4>OAuth2 Flow</h4>
+
+<p>OAuth2 lets users login with Google, GitHub, etc:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Using Passport for OAuth */
+npm install passport passport-google-oauth20
+
+const passport = require('passport');
+const GoogleStrategy = require('passport-google-oauth20').Strategy;
+
+passport.use(new GoogleStrategy({
+  clientID: process.env.GOOGLE_CLIENT_ID,
+  clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+  callbackURL: '/auth/google/callback'
+}, (accessToken, refreshToken, profile, done) => {
+  /* Find or create user */
+  const user = { id: profile.id, email: profile.emails[0].value };
+  done(null, user);
+}));
+
+app.get('/auth/google',
+  passport.authenticate('google', { scope: ['profile', 'email'] })
+);
+
+app.get('/auth/google/callback',
+  passport.authenticate('google', { failureRedirect: '/login' }),
+  (req, res) => {
+    const token = jwt.sign(req.user, 'secret');
+    res.json({ token });
+  }
+);</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Always use HTTPS for authentication endpoints</li>
+  <li>Store JWT in secure cookies or localStorage (with caution)</li>
+  <li>Set reasonable token expiration times (24h - 7 days)</li>
+  <li>Use strong secrets (32+ random characters)</li>
+  <li>Never store passwords in plain text</li>
+  <li>Hash passwords with bcrypt or Argon2</li>
+  <li>Implement refresh tokens for long sessions</li>
+  <li>Rate limit login attempts</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Auth</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Auth</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Nodejs</h4>
+  <ul>
+    <li>Event loop and asynchronous patterns</li>
+    <li>Modules (CommonJS/ESM) and package management</li>
+    <li>Streams and buffers</li>
+    <li>File system and process APIs</li>
+    <li>Express and HTTP servers</li>
+    <li>Middleware and routing</li>
+    <li>Error handling and logging</li>
+    <li>Testing and debugging</li>
+    <li>Performance and clustering</li>
+    <li>Deployment and environment management</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

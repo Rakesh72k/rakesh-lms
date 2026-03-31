@@ -1,0 +1,180 @@
+<h3>Props and Component Communication in React</h3>
+
+<p>Props (properties) are how components communicate with each other. They allow you to pass data from parent to child components and make components reusable by customizing  their behavior through props.</p>
+
+<h4>What are Props?</h4>
+
+<p>Props are immutable values passed to components:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Parent component passes props */
+function App() {
+  return &lt;User name="John" age={25} email="john@example.com" /&gt;;
+}
+
+/* Child component receives props */
+function User(props) {
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Name: {props.name}&lt;/p&gt;
+      &lt;p&gt;Age: {props.age}&lt;/p&gt;
+      &lt;p&gt;Email: {props.email}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+<h4>Destructuring Props</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Extract specific props */
+function User({ name, age, email }) {
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Name: {name}&lt;/p&gt;
+      &lt;p&gt;Age: {age}&lt;/p&gt;
+      &lt;p&gt;Email: {email}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+/* With default values */
+function User({ name = "Unknown", age = 0, email = "N/A" }) {
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Name: {name}&lt;/p&gt;
+      &lt;p&gt;Age: {age}&lt;/p&gt;
+      &lt;p&gt;Email: {email}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+<h4>Passing Functions as Props</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Parent passes function */
+function App() {
+  const handleClick = (name) => {
+    console.log(\`\${name} was clicked!\`);
+  };
+  
+  return &lt;Button label="Click me" onClick={() => handleClick('my button')} /&gt;;
+}
+
+/* Child calls function */
+function Button({ label, onClick }) {
+  return &lt;button onClick={onClick}&gt;{label}&lt;/button&gt;;
+}</code></pre>
+
+<h4>PropTypes Validation</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Install prop-types */
+npm install prop-types
+
+/* Validate component props */
+import PropTypes from 'prop-types';
+
+function User({ name, age, email, isActive }) {
+  return (
+    &lt;div&gt;
+      &lt;p&gt;{name}&lt;/p&gt;
+      &lt;p&gt;Age: {age}&lt;/p&gt;
+      &lt;p&gt;{isActive ? 'Active' : 'Inactive'}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+User.propTypes = {
+  name: PropTypes.string.isRequired,        /* Required string */
+  age: PropTypes.number,                    /* Optional number */
+  email: PropTypes.string,                  /* Optional string */
+  isActive: PropTypes.bool.isRequired,      /* Required boolean */
+  roles: PropTypes.arrayOf(PropTypes.string), /* Array of strings */
+  metadata: PropTypes.object,               /* Object */
+  callback: PropTypes.func                  /* Function */
+};</code></pre>
+
+<h4>Composition Pattern</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Reusable Card component */
+function Card({ title, children, footer }) {
+  return (
+    &lt;div className="card"&gt;
+      &lt;div className="card-header"&gt;{title}&lt;/div&gt;
+      &lt;div className="card-body"&gt;{children}&lt;/div&gt;
+      {footer && &lt;div className="card-footer"&gt;{footer}&lt;/div&gt;}
+    &lt;/div&gt;
+  );
+}
+
+/* Use composition */
+function App() {
+  return (
+    &lt;Card 
+      title="User Profile" 
+      footer="Edited 2 hours ago"
+    &gt;
+      &lt;p&gt;This is the card content&lt;/p&gt;
+      &lt;p&gt;Flexible and reusable!&lt;/p&gt;
+    &lt;/Card&gt;
+  );
+}</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Props are read-only, never modify them</li>
+  <li>Use PropTypes to validate props in development</li>
+  <li>Destructure props for cleaner code</li>
+  <li>Pass functions as props for callbacks</li>
+  <li>Use composition over deeply nested props</li>
+  <li>Document what props components expect</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Props</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Props</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — React</h4>
+  <ul>
+    <li>Components and props</li>
+    <li>State management and hooks</li>
+    <li>Lifecycle and effects (useEffect)</li>
+    <li>Context and providers</li>
+    <li>Performance: memoization and code-splitting</li>
+    <li>Routing and navigation</li>
+    <li>Forms and controlled components</li>
+    <li>Testing React components</li>
+    <li>State management patterns (Redux, Zustand)</li>
+    <li>Accessibility in React</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

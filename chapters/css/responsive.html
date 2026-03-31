@@ -1,0 +1,146 @@
+<h3>Responsive Design</h3>
+<p>Responsive design ensures your website looks great on all devices, from mobile phones to large desktop monitors.</p>
+
+<h4>Mobile-First Approach</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Start with mobile styles */
+body {
+  font-size: 14px;
+  padding: 10px;
+}
+
+.container {
+  width: 100%;
+}
+
+/* Then add styles for larger screens */
+@media (min-width: 768px) {
+  body {
+    font-size: 16px;
+    padding: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    font-size: 18px;
+    padding: 40px;
+  }
+}</code></pre>
+
+<h4>Flexible Units</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Percentage */
+.container { width: 80%; }
+
+/* Relative to font size */
+p { margin: 1.5em; }
+
+/* Viewport units */
+.full-screen { width: 100vw; height: 100vh; }
+
+/* Flexible */
+img { max-width: 100%; height: auto; }</code></pre>
+
+<h4>Common Breakpoints</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Mobile */
+@media (max-width: 480px) { }
+
+/* Tablet */
+@media (min-width: 481px) and (max-width: 768px) { }
+
+/* Desktop */
+@media (min-width: 769px) { }
+
+/* Large Desktop */
+@media (min-width: 1024px) { }</code></pre>
+
+<h4>Responsive Typography</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>h1 {
+  font-size: 20px;
+}
+
+@media (min-width: 768px) {
+  h1 { font-size: 28px; }
+}
+
+@media (min-width: 1200px) {
+  h1 { font-size: 36px; }
+}
+
+/* Or use viewport width */
+h1 { font-size: clamp(20px, 5vw, 48px); }</code></pre>
+
+<h4>Responsive Images</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Ensure images scale */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Different images for different sizes */
+@media (max-width: 600px) {
+  .banner { background-image: url('small.jpg'); }
+}
+@media (min-width: 601px) {
+  .banner { background-image: url('large.jpg'); }
+}</code></pre>
+
+<p>Responsive design is essential for modern web development!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Responsive</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Responsive</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Css</h4>
+  <ul>
+    <li>Selectors and combinators</li>
+    <li>Box model (content, padding, border, margin)</li>
+    <li>Specificity and the cascade</li>
+    <li>Layout systems: Flexbox and Grid</li>
+    <li>Responsive design and media queries</li>
+    <li>Typography, colors, and design tokens</li>
+    <li>Custom properties (CSS variables)</li>
+    <li>Transitions, animations and performance</li>
+    <li>Accessibility and contrast</li>
+    <li>Best practices and architecture</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

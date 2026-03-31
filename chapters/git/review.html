@@ -1,0 +1,160 @@
+<h3>Code Review Best Practices</h3>
+
+<p>Code reviews improve quality, share knowledge, and catch bugs before deployment. Effective reviews require good communication and clear standards.</p>
+
+<h4>Pull Request Checklist</h4>
+
+<ul>
+  <li>Single responsibility (one feature per PR)</li>
+  <li>Descriptive title and description</li>
+  <li>All tests passing</li>
+  <li>No console errors/warnings</li>
+  <li>Code follows style guide</li>
+  <li>No hardcoded values (use config)</li>
+  <li>Comments for complex logic</li>
+  <li>Performance considered</li>
+</ul>
+
+<h4>Writing Effective PRs</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Good PR description */
+## Description
+Fixed login button alignment on mobile devices
+
+## Changes
+- Adjusted flexbox properties
+- Added media query for screens < 768px
+- Updated styling in auth.css
+
+## Testing
+- Tested on iPhone 12 (375px width)
+- Tested on iPad (768px width)
+- Verified existing tests still pass
+
+## Checklist
+- [ ] My code follows style guidelines
+- [ ] I've tested my changes
+- [ ] No breaking changes
+- [ ] Updated documentation if needed
+
+Fixes #234</code></pre>
+
+<h4>Reviewing Code</h4>
+
+<table>
+  <tr>
+    <th>Type</th>
+    <th>Severity</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>Blocker</td>
+    <td>High</td>
+    <td>Security, data loss, breaks functionality</td>
+  </tr>
+  <tr>
+    <td>Major</td>
+    <td>High</td>
+    <td>Logic errors, performance issues</td>
+  </tr>
+  <tr>
+    <td>Minor</td>
+    <td>Low</td>
+    <td>Style, naming, code clarity</td>
+  </tr>
+  <tr>
+    <td>Nit</td>
+    <td>Low</td>
+    <td>Nice-to-have suggestions</td>
+  </tr>
+</table>
+
+<h4>Constructive Feedback</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* BAD: Dismissive */
+"This is wrong"
+
+/* GOOD: Specific with reasoning */
+"This regex won't handle hyphens in emails. Could we use a library or add test cases for edge cases?"
+
+/* BAD: Demanding */
+"Fix this now"
+
+/* GOOD: Collaborative */
+"I'm concerned about performance here. Have you considered using pagination instead of loading all 10k records?"
+
+/* BAD: Vague */
+"Make this better"
+
+/* GOOD: Clear suggestion */
+"This variable name 'x' isn't descriptive. Consider naming it 'userCount' for clarity."</code></pre>
+
+<h4>Automated Checks</h4>
+
+<ul>
+  <li>Linting and formatting checks</li>
+  <li>Automated tests on every PR</li>
+  <li>Code coverage requirements</li>
+  <li>Security scanning</li>
+  <li>Performance regression detection</li>
+</ul>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Review PRs promptly (same day if possible)</li>
+  <li>Be respectful and encourage learning</li>
+  <li>Approve if code meets standards</li>
+  <li>Request changes clearly</li>
+  <li>Celebrate good solutions</li>
+  <li>Learn from reviews</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Review</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Review</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Git</h4>
+  <ul>
+    <li>Repository basics and commits</li>
+    <li>Branching strategies</li>
+    <li>Merging vs rebasing</li>
+    <li>Resolving conflicts</li>
+    <li>Pull requests and code review</li>
+    <li>Hooks and automation</li>
+    <li>Stash and temporary changes</li>
+    <li>Submodules and subtrees</li>
+    <li>Tags and releases</li>
+    <li>Workflows and CI integration</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

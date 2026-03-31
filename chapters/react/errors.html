@@ -1,0 +1,192 @@
+<h3>Error Boundaries in React</h3>
+
+<p>Error Boundaries catch errors that occur in component's render phase, lifecycle methods, and constructors. They prevent the entire app from crashing when one component has an error.</p>
+
+<h4>Creating Error Boundaries</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>import { Component } from 'react';
+
+class ErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, error: null };
+  }
+  
+  static getDerivedStateFromError(error) {
+    return { hasError: true, error };
+  }
+  
+  componentDidCatch(error, errorInfo) {
+    console.error('Error caught:', error, errorInfo);
+    /* Log to error reporting service */
+  }
+  
+  render() {
+    if (this.state.hasError) {
+      return (
+        &lt;div className="error-page"&gt;
+          &lt;h1&gt;Something went wrong&lt;/h1&gt;
+          &lt;p&gt;{this.state.error?.message}&lt;/p&gt;
+          &lt;button onClick={() => window.location.reload()}&gt;
+            Refresh page
+          &lt;/button&gt;
+        &lt;/div&gt;
+      );
+    }
+    
+    return this.props.children;
+  }
+}
+
+/* Use it in app */
+function App() {
+  return (
+    &lt;ErrorBoundary&gt;
+      &lt;MainApp /&gt;
+    &lt;/ErrorBoundary&gt;
+  );
+}</code></pre>
+
+<h4>Granular Error Boundaries</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>function App() {
+  return (
+    &lt;div&gt;
+      &lt;header&gt;
+        &lt;ErrorBoundary&gt;
+          &lt;Navigation /&gt;
+        &lt;/ErrorBoundary&gt;
+      &lt;/header&gt;
+      
+      &lt;main&gt;
+        &lt;ErrorBoundary&gt;
+          &lt;Sidebar /&gt;
+        &lt;/ErrorBoundary&gt;
+        
+        &lt;ErrorBoundary&gt;
+          &lt;MainContent /&gt;
+        &lt;/ErrorBoundary&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  );
+}
+
+/* If one error boundary fails, others still work */</code></pre>
+
+<h4>What Error Boundaries Don't Catch</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Event handlers - use try/catch */
+function ClickHandler() {
+  return (
+    &lt;button onClick={() => {
+      try {
+        riskyFunction();
+      } catch (error) {
+        console.error(error);
+      }
+    }}&gt;
+      Click me
+    &lt;/button&gt;
+  );
+}
+
+/* Async code - use try/catch with async/await */
+function AsyncComponent() {
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const data = await fetch('/api/data');
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    fetchData();
+  }, []);
+}
+
+/* Server-side rendering - use error boundary on server */
+/* Promise rejections - use unhandledrejection listener */</code></pre>
+
+<h4>Error Reporting</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>class ErrorBoundary extends Component {
+  componentDidCatch(error, errorInfo) {
+    /* Send to error tracking service (Sentry, etc) */
+    fetch('/api/errors', {
+      method: 'POST',
+      body: JSON.stringify({
+        message: error.toString(),
+        stack: error.stack,
+        componentStack: errorInfo.componentStack,
+        timestamp: new Date()
+      })
+    });
+  }
+  
+  render() {
+    /* ... */
+  }
+}</code></pre>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li>Place error boundaries strategically</li>
+  <li>Have multiple boundaries for fine-grained control</li>
+  <li>Log every error for debugging</li>
+  <li>Use try/catch for async and event handlers</li>
+  <li>Show user-friendly error messages</li>
+  <li>Provide recovery options (reload, navigate home)</li>
+  <li>Use error tracking service in production</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Errors</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Errors</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — React</h4>
+  <ul>
+    <li>Components and props</li>
+    <li>State management and hooks</li>
+    <li>Lifecycle and effects (useEffect)</li>
+    <li>Context and providers</li>
+    <li>Performance: memoization and code-splitting</li>
+    <li>Routing and navigation</li>
+    <li>Forms and controlled components</li>
+    <li>Testing React components</li>
+    <li>State management patterns (Redux, Zustand)</li>
+    <li>Accessibility in React</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

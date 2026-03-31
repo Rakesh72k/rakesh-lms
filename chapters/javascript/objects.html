@@ -1,0 +1,156 @@
+<h3>Objects and Arrays</h3>
+<p>Objects and arrays are fundamental data structures for organizing and manipulating complex data in JavaScript.</p>
+
+<h4>Objects</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Object literal
+let person = {
+  name: 'John',
+  age: 30,
+  email: 'john@example.com',
+  greet: function() {
+    return `Hello, I'm ${this.name}`;
+  }
+};
+
+// Accessing properties
+console.log(person.name); // John
+console.log(person['age']); // 30
+
+// Modifying properties
+person.age = 31;
+person['city'] = 'New York';
+
+// Adding new property
+person.job = 'Developer';</code></pre>
+
+<h4>Arrays</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Array literal
+let colors = ['red', 'green', 'blue'];
+
+// Accessing elements
+console.log(colors[0]); // 'red'
+
+// Array length
+console.log(colors.length); // 3
+
+// Adding elements
+colors.push('yellow'); // Add to end
+colors.unshift('orange'); // Add to beginning
+colors[colors.length] = 'purple'; // Add to end
+
+// Removing elements
+colors.pop(); // Remove from end
+colors.shift(); // Remove from beginning</code></pre>
+
+<h4>Array Methods</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let numbers = [1, 2, 3, 4, 5];
+
+// forEach - iterate
+numbers.forEach(n => console.log(n * 2));
+
+// map - transform
+let doubled = numbers.map(n => n * 2);
+
+// filter - select
+let evens = numbers.filter(n => n % 2 === 0);
+
+// reduce - combine
+let sum = numbers.reduce((acc, n) => acc + n, 0);
+
+// find - find first match
+let firstEven = numbers.find(n => n % 2 === 0);
+
+// includes - check if exists
+console.log(numbers.includes(3)); // true</code></pre>
+
+<h4>Object Methods</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>let user = {
+  name: 'John',
+  age: 30,
+  skills: ['HTML', 'CSS', 'JavaScript']
+};
+
+// Object.keys - get keys
+console.log(Object.keys(user)); // ['name', 'age', 'skills']
+
+// Object.values - get values
+console.log(Object.values(user)); // ['John', 30, [...]]
+
+// Object.entries - get key-value pairs
+console.log(Object.entries(user)); // [['name', 'John'], ...]
+
+// Object.assign - merge objects
+let newUser = Object.assign({}, user, { city: 'NYC' });</code></pre>
+
+<h4>Destructuring</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Array destructuring
+let [first, second, ...rest] = [1, 2, 3, 4, 5];
+
+// Object destructuring
+let { name, age } = { name: 'John', age: 30, city: 'NYC' };
+let { name: userName } = user; // Rename property
+
+// Function parameters
+function printUser({ name, age }) {
+  console.log(`${name} is ${age}`);
+}</code></pre>
+
+<p>Objects and arrays are powerful tools for organizing and manipulating data!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Objects</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Objects</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Javascript</h4>
+  <ul>
+    <li>Variables, types and basic operators</li>
+    <li>Control flow: conditionals and loops</li>
+    <li>Functions and scope</li>
+    <li>Objects and arrays</li>
+    <li>DOM manipulation and events</li>
+    <li>Asynchronous JS: callbacks, promises, async/await</li>
+    <li>Fetch/API calls and JSON</li>
+    <li>Error handling and debugging</li>
+    <li>Modules and bundling basics</li>
+    <li>Performance and memory considerations</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

@@ -1,0 +1,82 @@
+<h3>Advanced Decorators</h3>
+
+<p><strong>Chapter Overview:</strong> Explore factory decorators, class decorators, property decorators, and parameter decorators for advanced metaprogramming patterns.</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Decorator factory */
+function LogLevel(level: "info" | "warn" | "error") {
+  return function (target: any, propertyKey: string, descriptor: PropertyDescriptor) {
+    const originalMethod = descriptor.value;
+
+    descriptor.value = function (...args: any[]) {
+      console.log(`[${level}] Calling ${propertyKey}`);
+      return originalMethod.apply(this, args);
+    };
+
+    return descriptor;
+  };
+}
+
+class Service {
+  @LogLevel("info")
+  getUser(): string {
+    return "User";
+  }
+
+  @LogLevel("error")
+  saveUser(): void {
+    console.log("Saving...");
+  }
+}
+
+const service = new Service();
+service.getUser();  /* [info] Calling getUser */
+service.saveUser();  /* [error] Calling saveUser */</code></pre>
+
+<p><strong>oppty techhub - by rakesh k</strong></p>
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Advanced Decorators</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Advanced Decorators</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Typescript</h4>
+  <ul>
+    <li>Basic types and annotations</li>
+    <li>Interfaces and type aliases</li>
+    <li>Generics and reusable types</li>
+    <li>Union, intersection, and mapped types</li>
+    <li>Type guards and narrowing</li>
+    <li>Utility types and mapped helpers</li>
+    <li>Configuration (tsconfig) and compiler options</li>
+    <li>Integrating with JS projects</li>
+    <li>Advanced patterns and decorators</li>
+    <li>Tooling and editor integration</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

@@ -1,0 +1,184 @@
+<h3>Database Design and Normalization</h3>
+
+<p>Database design is about organizing tables and relationships efficiently to minimize redundancy and ensure data integrity. Normalization is a systematic process of breaking down larger tables into smaller ones with proper relationships.</p>
+
+<h4>Why Database Design Matters</h4>
+
+<p>Poor design causes:</p>
+<ul>
+  <li>Data redundancy (same data in multiple places)</li>
+  <li>Update anomalies (changing one place but not another)</li>
+  <li>Slow queries (unnecessary complexity)</li>
+  <li>Data inconsistency (conflicting information)</li>
+</ul>
+
+<h4>Normalization Forms</h4>
+
+<table>
+  <tr>
+    <th>Form</th>
+    <th>Rule</th>
+    <th>Example</th>
+  </tr>
+  <tr>
+    <td>1NF (First Normal Form)</td>
+    <td>Remove repeating groups - atomic values only</td>
+    <td>No comma-separated lists in columns</td>
+  </tr>
+  <tr>
+    <td>2NF (Second Normal Form)</td>
+    <td>1NF + Remove partial dependencies</td>
+    <td>Non-key columns depend on entire primary key</td>
+  </tr>
+  <tr>
+    <td>3NF (Third Normal Form)</td>
+    <td>2NF + Remove transitive dependencies</td>
+    <td>Non-key columns depend only on primary key</td>
+  </tr>
+</table>
+
+<h4>Design Example: Before Normalization</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* BAD: Not normalized */
+CREATE TABLE Orders (
+  order_id INT PRIMARY KEY,
+  customer_id INT,
+  customer_name VARCHAR(100),
+  customer_email VARCHAR(100),
+  customer_phone VARCHAR(20),
+  product_ids VARCHAR(100),     /* Multiple products! */
+  product_names VARCHAR(500),   /* Repeating data */
+  status VARCHAR(50)
+);
+
+/* Problems:
+- Customer data repeated in every order
+- Can't store multiple products without violating 1NF
+- Updating customer phone requires changing multiple rows
+*/</code></pre>
+
+<h4>After Normalization</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* GOOD: Properly normalized */
+CREATE TABLE Customers (
+  customer_id INT PRIMARY KEY,
+  name VARCHAR(100),
+  email VARCHAR(100),
+  phone VARCHAR(20)
+);
+
+CREATE TABLE Orders (
+  order_id INT PRIMARY KEY,
+  customer_id INT,
+  status VARCHAR(50),
+  FOREIGN KEY (customer_id) REFERENCES Customers(customer_id)
+);
+
+CREATE TABLE OrderItems (
+  order_item_id INT PRIMARY KEY,
+  order_id INT,
+  product_id INT,
+  quantity INT,
+  FOREIGN KEY (order_id) REFERENCES Orders(order_id),
+  FOREIGN KEY (product_id) REFERENCES Products(product_id)
+);
+
+CREATE TABLE Products (
+  product_id INT PRIMARY KEY,
+  name VARCHAR(100),
+  price DECIMAL(10, 2)
+);
+
+/* Benefits:
+- Customer data stored once
+- Multiple products per order handled easily
+- Updating customer phone changes only one row
+*/</code></pre>
+
+<h4>Denormalization Trade-offs</h4>
+
+<p>Sometimes you break normalization rules for performance:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Normalized: Requires JOINs (slower for reporting) */
+SELECT o.order_id, c.name, COUNT(oi.product_id)
+FROM Orders o
+JOIN Customers c ON o.customer_id = c.customer_id
+JOIN OrderItems oi ON o.order_id = oi.order_id
+GROUP BY o.order_id;
+
+/* Denormalized: Duplicate some data (faster queries) */
+ALTER TABLE Orders ADD COLUMN customer_name VARCHAR(100);
+UPDATE Orders SET customer_name = (SELECT name FROM Customers...);
+
+/* Now simpler query */
+SELECT order_id, customer_name FROM Orders;</code></pre>
+
+<h4>When to Denormalize</h4>
+
+<ul>
+  <li>Reporting databases (JOINs are slow)</li>
+  <li>Data that changes rarely</li>
+  <li>Performance critical operations</li>
+  <li>After proving normalization is the bottleneck</li>
+</ul>
+
+<h4>Database Design Best Practices</h4>
+
+<ul>
+  <li>Start with 3NF (normalized)</li>
+  <li>Use descriptive table and column names</li>
+  <li>Always include primary keys</li>
+  <li>Use foreign keys to maintain referential integrity</li>
+  <li>Test queries before finalizing design</li>
+  <li>Document relationship diagrams (ER diagrams)</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Design</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Design</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Sql</h4>
+  <ul>
+    <li>Normalization and schema design</li>
+    <li>Joins and relational queries</li>
+    <li>Indexes and performance</li>
+    <li>Transactions and isolation levels</li>
+    <li>Aggregation and GROUP BY</li>
+    <li>CTEs and subqueries</li>
+    <li>Query optimization and EXPLAIN</li>
+    <li>Constraints and data integrity</li>
+    <li>Views and materialized views</li>
+    <li>Window functions and analytics</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

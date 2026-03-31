@@ -1,0 +1,174 @@
+<h3>Query Optimization in SQL</h3>
+
+<p>Query optimization is the art and science of writing SQL that performs well. A slow query on large datasets can bring down an entire application. Understanding how to write efficient queries is critical.</p>
+
+<h4>Common Performance Problems</h4>
+
+<table>
+  <tr>
+    <th>Problem</th>
+    <th>Impact</th>
+    <th>Solution</th>
+  </tr>
+  <tr>
+    <td>Full table scans</td>
+    <td>Read millions of rows</td>
+    <td>Add indexes</td>
+  </tr>
+  <tr>
+    <td>N+1 queries</td>
+    <td>Hundreds of database hits</td>
+    <td>Use JOINs</td>
+  </tr>
+  <tr>
+    <td>Selecting all columns</td>
+    <td>Transfer unnecessary data</td>
+    <td>Name specific columns</td>
+  </tr>
+  <tr>
+    <td>Complex calculations</td>
+    <td>CPU bottleneck</td>
+    <td>Simplify or use materialized views</td>
+  </tr>
+</table>
+
+<h4>Using EXPLAIN to Analyze Queries</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* See how database executes query */
+EXPLAIN SELECT * FROM orders WHERE customer_id = 5;
+
+/* Result shows: */
+/* - Rows examined: 1000000 (full scan!) */
+/* - Type: ALL (full table scan) */
+/* - Key: NULL (no index used) */
+
+/* After adding index */
+CREATE INDEX idx_customer_id ON orders(customer_id);
+
+EXPLAIN SELECT * FROM orders WHERE customer_id = 5;
+
+/* Result shows: */
+/* - Rows examined: 50 (only matching rows) */
+/* - Type: ref (index used) */
+/* - Key: idx_customer_id */</code></pre>
+
+<h4>Optimization Techniques</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* BAD: Selecting unnecessary columns */
+SELECT * FROM orders WHERE customer_id = 5;
+
+/* GOOD: Only needed columns */
+SELECT order_id, total, status FROM orders WHERE customer_id = 5;
+
+/* BAD: N+1 problem - multiple queries */
+SELECT * FROM customers;
+/* Then in code: for each customer, query their orders */
+
+/* GOOD: Single JOIN query */
+SELECT c.*, o.order_id, o.total
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id;
+
+/* BAD: Calculations in WHERE */
+SELECT * FROM orders WHERE YEAR(order_date) = 2024;
+
+/* GOOD: Use date range (indexes work better) */
+SELECT * FROM orders 
+WHERE order_date >= '2024-01-01' 
+  AND order_date < '2025-01-01';</code></pre>
+
+<h4>JOIN Optimization</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Inefficient: Multiple JOINs */
+SELECT * FROM orders o
+JOIN order_items oi ON o.order_id = oi.order_id
+JOIN products p ON oi.product_id = p.product_id
+WHERE p.category = 'Electronics';
+
+/* Better: Filter early if possible */
+SELECT * FROM orders o
+JOIN order_items oi ON o.order_id = oi.order_id
+JOIN (SELECT * FROM products WHERE category = 'Electronics') p 
+  ON oi.product_id = p.product_id;</code></pre>
+
+<h4>Indexing Best Practices</h4>
+
+<ul>
+  <li>Index columns used in WHERE clauses</li>
+  <li>Index foreign key columns</li>
+  <li>Index columns in ORDER BY</li>
+  <li>Use composite indexes for common WHERE combinations</li>
+  <li>Avoid indexing columns with low selectivity</li>
+</ul>
+
+<h4>Monitoring and Tuning</h4>
+
+<ul>
+  <li>Use EXPLAIN ANALYZE regularly</li>
+  <li>Monitor slow query logs</li>
+  <li>Profile real-world usage patterns</li>
+  <li>Test queries with realistic data volumes</li>
+  <li>Cache results when appropriate</li>
+</ul>
+
+<h4>Query Optimization Checklist</h4>
+
+<ul>
+  <li>☐ Use EXPLAIN to identify full table scans</li>
+  <li>☐ Add indexes to WHERE/JOIN columns</li>
+  <li>☐ Only select needed columns</li>
+  <li>☐ Use JOINs instead of multiple queries</li>
+  <li>☐ Filter data as early as possible</li>
+  <li>☐ Use LIMIT when appropriate</li>
+  <li>☐ Test with realistic data volumes</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Optimization</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Optimization</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Sql</h4>
+  <ul>
+    <li>Normalization and schema design</li>
+    <li>Joins and relational queries</li>
+    <li>Indexes and performance</li>
+    <li>Transactions and isolation levels</li>
+    <li>Aggregation and GROUP BY</li>
+    <li>CTEs and subqueries</li>
+    <li>Query optimization and EXPLAIN</li>
+    <li>Constraints and data integrity</li>
+    <li>Views and materialized views</li>
+    <li>Window functions and analytics</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

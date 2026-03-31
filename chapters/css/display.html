@@ -1,0 +1,393 @@
+<h3>Display and Positioning</h3>
+<p>The display property determines how an element is rendered and laid out. Positioning allows precise placement of elements. These two properties control the entire layout engine in CSS and are fundamental to creating page structures.</p>
+
+<h4>The Display Property</h4>
+
+<p>Display determines how an element behaves in the document flow:</p>
+
+<h5>Block Display</h5>
+<p>Block elements take full width and create line breaks:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Default for: div, p, h1-h6, section, article, header, footer */
+div { display: block; }
+
+/* Characteristics: */
+/* - Takes full width of parent */
+/* - Starts on new line */
+/* - Respects width and height properties */
+/* - Respects all margin and padding */
+.section {
+  display: block;
+  width: 100%;
+  margin: 20px 0;
+  padding: 20px;
+}
+
+/* Common block elements */
+div, p, h1, h2, h3, section, article, header, footer, main, aside</code></pre>
+
+<h5>Inline Display</h5>
+<p>Inline elements only take necessary space:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Default for: span, a, strong, em, img, button */
+span { display: inline; }
+
+/* Characteristics: */
+/* - Only takes necessary width */
+/* - Doesn't force line breaks */
+/* - Ignores width and height */
+/* - Only respects left/right margin and padding */
+.highlight {
+  display: inline;
+  background-color: yellow;
+  margin: 0 5px;  /* left/right works */
+  padding: 0 5px; /* left/right works */
+  /* width: 100px; doesn't work */
+}
+
+/* Common inline elements */
+span, a, strong, em, small, img, button</code></pre>
+
+<h5>Inline-Block Display</h5>
+<p>Best of both worlds - inline location with block properties:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>img { display: inline-block; }
+
+/* Characteristics: */
+/* - Sits inline with other elements */
+/* - Respects width and height */
+/* - Respects all margin and padding */
+/* - Perfect for buttons, images, custom components */
+
+.button {
+  display: inline-block;
+  width: 120px;
+  height: 40px;
+  padding: 10px 20px;
+  margin: 5px;
+  background-color: #0066cc;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}</code></pre>
+
+<h5>None Display</h5>
+<p>Hides element and removes from layout:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.hidden { display: none; }
+
+/* Element is completely removed */
+/* No space is allocated for it */
+
+/* To hide but keep space: use visibility: hidden */</code></pre>
+
+<h5>Flex and Grid (Later Topics)</h5>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.container { display: flex; }   /* Flexible box layout */
+.grid { display: grid; }         /* Grid layout system */
+
+/* These are powerful and get their own dedicated chapters */</code></pre>
+
+<h4>The Position Property</h4>
+
+<p>Position determines how an element is placed:</p>
+
+<h5>Static (Default)</h5>
+<p>Elements flow normally in document:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>div { position: static; }  /* Default for all elements */
+
+/* Characteristics: */
+/* - Element flows in normal document flow */
+/* - top, bottom, left, right have no effect */
+/* - z-index is ignored */</code></pre>
+
+<h5>Relative Positioning</h5>
+<p>Element is positioned relative to where it would normally be:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>div {
+  position: relative;
+  top: 10px;      /* 10px below normal position */
+  left: 20px;     /* 20px right of normal position */
+}
+
+/* Characteristics: */
+/* - Element still takes up original space in layout */
+/* - Other elements don't move */
+/* - Useful for fine-tuning positions */
+/* - Creates positioning context for children's absolute positioning */
+
+.icon {
+  position: relative;
+  top: -5px;  /* Slightly higher than normal */
+  margin-right: 8px;
+}</code></pre>
+
+<h5>Absolute Positioning</h5>
+<p>Element is positioned relative to nearest positioned ancestor:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* HTML structure */
+&lt;div class="card"&gt;  &lt;!-- Must have position: relative --&gt;
+  &lt;div class="badge"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+/* CSS */
+.card {
+  position: relative;  /* Creates positioning context */
+  width: 300px;
+  height: 200px;
+}
+
+.badge {
+  position: absolute;  /* Positioned relative to .card */
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  background-color: red;
+}
+
+/* Characteristics: */
+/* - Element removed from normal document flow */
+/* - Positioned on nearest positioned parent */
+/* - If no positioned parent, uses document body */
+/* - Other elements ignore it */
+/* - Useful for overlays, badges, tooltips */</code></pre>
+
+<h5>Fixed Positioning</h5>
+<p>Element is positioned relative to viewport (stays in place when scrolling):</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background-color: #003366;
+  color: white;
+  z-index: 100;  /* Keep above other content */
+}
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 60px;  /* Below header */
+  width: 200px;
+  height: calc(100vh - 60px);
+  background-color: #f9f9f9;
+}
+
+/* Characteristics: */
+/* - Always visible, doesn't scroll */
+/* - Removed from normal document flow */
+/* - Relative to viewport, not parent */
+/* - Great for navigation, sidebars, modals */</code></pre>
+
+<h5>Sticky Positioning</h5>
+<p>Toggles between relative and fixed based on scroll position:</p>
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>th {
+  position: sticky;
+  top: 0;  /* Sticks when 0px from top */
+  background-color: white;
+  border-bottom: 1px solid #ddd;
+}
+
+/* HTML table with sticky headers */
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Name&lt;/th&gt;
+      &lt;th&gt;Email&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;!-- Rows scroll, headers stick --&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+/* Characteristics: */
+/* - Acts like relative when not at threshold */
+/* - Acts like fixed when threshold reached */
+/* - Stays within parent container */
+/* - Great for sticky headers and footers */</code></pre>
+
+<h4>Z-Index and Stacking Order</h4>
+
+<p>Z-index controls which element appears on top:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Higher z-index appears on top */
+.modal {
+  position: fixed;
+  z-index: 1000;  /* Very high, appears above everything */
+}
+
+.dropdown {
+  position: absolute;
+  z-index: 100;   /* High, appears above normal content */
+}
+
+.normal {
+  position: relative;
+  z-index: 1;     /* Low, appears below modal */
+}
+
+/* Rules: */
+/* - Only applies to positioned elements (not static) */
+/* - Higher number = appears on top */
+/* - Creates its own stacking context */
+/* - Default z-index is 0 */
+
+/* Common z-index levels */
+.dropdown { z-index: 100; }      /* Dropdown menus */
+.tooltip { z-index: 200; }       /* Tooltips */
+.modal-background { z-index: 500; }  /* Modal backdrop */
+.modal { z-index: 501; }         /* Modal */
+.notification { z-index: 1000; } /* Notifications */</code></pre>
+
+<h4>Visibility vs Display</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* display: none - Removed from layout */
+.hidden { display: none; }
+/* Element not rendered, space not allocated */
+
+/* visibility: hidden - Hidden but takes space */
+.phantom { visibility: hidden; }
+/* Element invisible but still occupies space */
+
+/* opacity: 0 - Transparent but interactive */
+.transparent { opacity: 0; }
+/* Element invisible but still interactable */
+/* Element still occupies space */
+
+.tooltip:hover + .explanation {
+  opacity: 1;  /* Fade in */
+}</code></pre>
+
+<h4>Practical Examples</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Sticky Navigation */
+nav {
+  position: sticky;
+  top: 0;
+  background-color: white;
+  border-bottom: 1px solid #ddd;
+  z-index: 100;
+}
+
+/* Modal Dialog */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 500;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  z-index: 501;
+}
+
+/* Badge on Card */
+.card {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  background-color: white;
+  border: 1px solid #ddd;
+}
+
+.card-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 40px;
+  height: 40px;
+  background-color: red;
+  color: white;
+  border-radius: 50%;
+}</code></pre>
+
+<h4>Common Positioning Mistakes</h4>
+
+<ul>
+  <li><strong>Absolute without relative parent:</strong> Element positions relative to body, not parent</li>
+  <li><strong>Forgetting z-index on overlays:</strong> Modal appears behind content</li>
+  <li><strong>Using position for layout:</strong> Use flexbox/grid instead</li>
+  <li><strong>Fixed elements not scrollable:</strong> Add overflow and max-height</li>
+  <li><strong>Sticky headers not working:</strong> Parent must not be overflow: hidden</li>
+</ul>
+
+<h4>Best Practices</h4>
+
+<ul>
+  <li><strong>Use semantic display:</strong> Block for blocks, inline for inline content</li>
+  <li><strong>Relative before absolute:</strong> Always set position: relative on parent</li>
+  <li><strong>Plan stacking order:</strong> Use consistent z-index levels</li>
+  <li><strong>Prefer flex/grid:</strong> For layout, not positioning</li>
+  <li><strong>Test all positions carefully:</strong> Different screen sizes may affect positioning</li>
+</ul>
+
+<p>Understanding display and positioning unlocks precise control over your layout!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Display</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Display</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Css</h4>
+  <ul>
+    <li>Selectors and combinators</li>
+    <li>Box model (content, padding, border, margin)</li>
+    <li>Specificity and the cascade</li>
+    <li>Layout systems: Flexbox and Grid</li>
+    <li>Responsive design and media queries</li>
+    <li>Typography, colors, and design tokens</li>
+    <li>Custom properties (CSS variables)</li>
+    <li>Transitions, animations and performance</li>
+    <li>Accessibility and contrast</li>
+    <li>Best practices and architecture</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

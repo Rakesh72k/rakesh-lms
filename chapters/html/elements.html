@@ -1,0 +1,199 @@
+<h3>HTML Elements and Attributes</h3>
+<p>Elements are the fundamental building blocks of HTML. Understanding how to use them correctly is essential for creating well-structured web pages. Each element consists of opening and closing tags that wrap content.</p>
+
+<h4>Understanding Element Anatomy</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>&lt;tagname attribute="value"&gt;Content goes here&lt;/tagname&gt;</code></pre>
+
+<p>An element consists of:</p>
+<ul>
+  <li><strong>Opening tag:</strong> &lt;tagname&gt; - signals the start</li>
+  <li><strong>Content:</strong> What goes inside the element</li>
+  <li><strong>Closing tag:</strong> &lt;/tagname&gt; - signals the end</li>
+  <li><strong>Attributes:</strong> Extra information about the element</li>
+</ul>
+
+<h4>Content Categories</h4>
+<p>HTML elements fall into categories based on how they interact with content:</p>
+
+<ul>
+  <li><strong>Block-level Elements:</strong> Take up full width, start new lines
+    <ul>
+      <li>&lt;div&gt;, &lt;p&gt;, &lt;h1&gt;-&lt;h6&gt;, &lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;, &lt;section&gt;, &lt;article&gt;</li>
+    </ul>
+  </li>
+  <li><strong>Inline Elements:</strong> Flow within text, only take needed width
+    <ul>
+      <li>&lt;span&gt;, &lt;a&gt;, &lt;strong&gt;, &lt;em&gt;, &lt;img&gt;, &lt;button&gt;</li>
+    </ul>
+  </li>
+  <li><strong>Inline-Block Elements:</strong> Hybrid behavior
+    <ul>
+      <li>&lt;img&gt;, &lt;button&gt;, &lt;input&gt;, &lt;video&gt;</li>
+    </ul>
+  </li>
+</ul>
+
+<h4>Common Block-Level Elements</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>&lt;h1&gt;...&lt;/h1&gt; - Main heading (use only once per page)
+&lt;h2&gt;...&lt;/h2&gt; - Section heading
+&lt;h3&gt;...&lt;/h3&gt; - Subsection heading
+&lt;h4&gt;...&lt;/h4&gt; - Sub-subsection heading
+&lt;h5&gt;...&lt;/h5&gt; - Rarely used
+&lt;h6&gt;...&lt;/h6&gt; - Least important heading
+
+&lt;p&gt;...&lt;/p&gt; - Paragraph (most common for text)
+&lt;div&gt;...&lt;/div&gt; - Generic container for grouping
+&lt;section&gt;...&lt;/section&gt; - Thematic grouping (semantic)
+&lt;article&gt;...&lt;/article&gt; - Self-contained content</code></pre>
+
+<h4>Common Inline Elements</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>&lt;a href="url"&gt;...&lt;/a&gt; - Hyperlink
+&lt;span&gt;...&lt;/span&gt; - Inline container
+&lt;strong&gt;...&lt;/strong&gt; - Strong importance (semantic bold)
+&lt;em&gt;...&lt;/em&gt; - Emphasis (semantic italic)
+&lt;img src="url" alt="text"&gt; - Image
+&lt;br&gt; - Line break (self-closing)
+&lt;code&gt;...&lt;/code&gt; - Inline code</code></pre>
+
+<h4>Attributes Explained</h4>
+<p>Attributes provide additional information about elements. They always exist in the opening tag.</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>&lt;!-- Global attributes (work on any element) --&gt;
+&lt;div id="main"&gt;...&lt;/div&gt; - Unique identifier
+&lt;p class="intro"&gt;...&lt;/p&gt; - CSS class for styling
+&lt;span title="tooltip"&gt;...&lt;/span&gt; - Tooltip on hover
+
+&lt;!-- Element-specific attributes --&gt;
+&lt;a href="https://example.com"&gt;Link&lt;/a&gt; - Link destination
+&lt;img src="photo.jpg" alt="Photo"&gt; - Image source and description
+&lt;button type="submit"&gt;Submit&lt;/button&gt; - Button type
+&lt;input type="email" name="email"&gt; - Input type and name</code></pre>
+
+<h4>Essential Global Attributes</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>&lt;!-- Identity and Class --&gt;
+id - Unique identifier per page (use sparingly)
+class - Class names for styling and scripting (reusable)
+
+&lt;!-- Accessibility --&gt;
+aria-label - Label for screen readers
+role - Defines semantic role
+title - Tooltip text on hover
+
+&lt;!-- Data and Events --&gt;
+data-* - Custom data attributes (e.g., data-user-id="123")
+onclick - JavaScript click handler
+onmouseover - JavaScript mouse hover handler
+
+&lt;!-- Styling --&gt;
+style - Inline styles (avoid when possible)
+class - Reference external CSS classes
+
+&lt;!-- Other --&gt;
+tabindex - Tab order for keyboard navigation
+contenteditable - Make element editable
+hidden - Hide element from display</code></pre>
+
+<h4>Self-Closing (Void) Elements</h4>
+<p>Some elements don't need closing tags because they don't contain content:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>&lt;img src="photo.jpg" alt="Photo"&gt;
+&lt;br&gt; - Line break
+&lt;hr&gt; - Horizontal rule
+&lt;input type="text"&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;link rel="stylesheet" href="style.css"&gt;
+&lt;!-- Note: These can technically have / but it's optional in HTML5 --&gt;</code></pre>
+
+<h4>Nesting and Hierarchy</h4>
+<p>Elements can be nested inside other elements, creating a hierarchy:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>&lt;!-- Proper nesting --&gt;
+&lt;div&gt;
+  &lt;h2&gt;Section Title&lt;/h2&gt;
+  &lt;p&gt;This is a &lt;strong&gt;paragraph&lt;/strong&gt; with nested elements.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- BAD: Improper nesting (don't do this!) --&gt;
+&lt;p&gt;This is a paragraph &lt;div&gt;with a div inside&lt;/p&gt;&lt;/div&gt;</code></pre>
+
+<h4>Common Mistakes with Elements</h4>
+
+<ul>
+  <li><strong>Not closing tags properly:</strong> Always close block elements</li>
+  <li><strong>Nesting incorrectly:</strong> Elements must close in order they opened</li>
+  <li><strong>Using div for everything:</strong> Semantic elements are better</li>
+  <li><strong>Wrong element types:</strong> Use &lt;button&gt; for buttons, not &lt;div&gt;</li>
+  <li><strong>Missing alt text:</strong> Always include for images</li>
+</ul>
+
+<h4>Element Guidelines</h4>
+
+<ul>
+  <li>Use &lt;a&gt; for navigation, not &lt;button&gt;</li>
+  <li>Use &lt;button&gt; for actions that happen on the page</li>
+  <li>Use semantic elements (&lt;nav&gt;, &lt;header&gt;, &lt;main&gt;, &lt;footer&gt;)</li>
+  <li>Use &lt;strong&gt; and &lt;em&gt; instead of &lt;b&gt; and &lt;i&gt;</li>
+  <li>Always include alt text for images</li>
+  <li>Use lists (&lt;ul&gt;, &lt;ol&gt;) for list content</li>
+</ul>
+
+<p>In the next chapter, we'll explore semantic HTML5 elements that give even more meaning to our content!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Elements</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Elements</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Html</h4>
+  <ul>
+    <li>Document structure and semantics</li>
+    <li>Head, meta tags, and SEO basics</li>
+    <li>Forms and input elements</li>
+    <li>Media: images, audio, video, and formats</li>
+    <li>Links, anchors, and navigation</li>
+    <li>Accessibility (ARIA, landmarks, semantic tags)</li>
+    <li>Tables and lists (when to use)</li>
+    <li>Document flow: block vs inline</li>
+    <li>Validation and DOCTYPE</li>
+    <li>Progressive enhancement principles</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

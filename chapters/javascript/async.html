@@ -1,0 +1,143 @@
+<h3>Asynchronous JavaScript</h3>
+<p>Asynchronous programming allows JavaScript to perform long-running operations without blocking the user interface.</p>
+
+<h4>Callbacks</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Function that takes a callback
+function fetchData(callback) {
+  setTimeout(function() {
+    const data = 'Hello from server';
+    callback(data);
+  }, 2000);
+}
+
+// Using callback
+fetchData(function(data) {
+  console.log(data);
+});</code></pre>
+
+<h4>Promises</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Create a promise
+let promise = new Promise(function(resolve, reject) {
+  setTimeout(function() {
+    resolve('Success!');
+    // reject('Error!');
+  }, 2000);
+});
+
+// Use promise
+promise
+  .then(function(result) {
+    console.log(result);
+  })
+  .catch(function(error) {
+    console.log(error);
+  })
+  .finally(function() {
+    console.log('Done');
+  });</code></pre>
+
+<h4>Async/Await</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Async function returns a promise
+async function getData() {
+  try {
+    const response = await fetch('data.json');
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Use async function
+getData().then(data => console.log(data));</code></pre>
+
+<h4>Promise Methods</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Wait for all promises
+Promise.all([promise1, promise2, promise3])
+  .then(results => console.log(results))
+  .catch(error => console.error(error));
+
+// Wait for first fulfilled
+Promise.race([promise1, promise2])
+  .then(result => console.log(result));
+
+// Always resolve (no error)
+Promise.allSettled([promise1, promise2])</code></pre>
+
+<h4>SetTimeout and SetInterval</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Run after delay
+setTimeout(function() {
+  console.log('After 2 seconds');
+}, 2000);
+
+// Run repeatedly
+let intervalId = setInterval(function() {
+  console.log('Every second');
+}, 1000);
+
+// Cancel interval
+clearInterval(intervalId);
+
+// Cancel timeout
+let timeoutId = setTimeout(handler, 5000);
+clearTimeout(timeoutId);</code></pre>
+
+<p>Asynchronous programming is essential for responsive web applications!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Async</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Async</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Javascript</h4>
+  <ul>
+    <li>Variables, types and basic operators</li>
+    <li>Control flow: conditionals and loops</li>
+    <li>Functions and scope</li>
+    <li>Objects and arrays</li>
+    <li>DOM manipulation and events</li>
+    <li>Asynchronous JS: callbacks, promises, async/await</li>
+    <li>Fetch/API calls and JSON</li>
+    <li>Error handling and debugging</li>
+    <li>Modules and bundling basics</li>
+    <li>Performance and memory considerations</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

@@ -1,0 +1,163 @@
+<h3>Git Workflows and Team Collaboration</h3>
+
+<p>Different workflows suit different team structures. Understanding Git Flow, Trunk-Based Development, and GitHub Flow helps teams collaborate effectively.</p>
+
+<h4>Git Flow</h4>
+
+<p>Complex workflow with multiple long-lived branches:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>main          (production releases)
+  └─ release  (release candidates)
+       └─ develop (integration)
+            ├─ feature/login
+            ├─ feature/payment
+            ├─ hotfix/security
+            └─ etc.
+
+/* Flow */
+1. Create feature branch from develop
+2. Work on feature
+3. Create Pull Request to develop
+4. Merge to develop when ready
+5. Create release branch when deploying
+6. Merge release to main (tag version)
+7. Hotfixes branch from main for emergencies</code></pre>
+
+<h4>GitHub Flow (Simple)</h4>
+
+<p>Simple workflow, single main branch:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>main
+ ├─ feature/login
+ ├─ feature/payment
+ ├─ fix/bug-report
+ └─ etc.
+
+/* Flow */
+1. Create feature branch from main
+2. Work on feature
+3. Create Pull Request for feedback
+4. Merge to main immediately (continuous deployment)
+5. Deploy from main</code></pre>
+
+<h4>Trunk-Based Development</h4>
+
+<p>Minimal branching, everyone commits to main frequently:</p>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>main (always production-ready)
+ ├─ short-lived branch (< 1 day)
+ ├─ another short branch
+ └─ etc.
+
+/* Requirements */
+- Feature flags for incomplete features
+- Continuous integration
+- Continuous deployment
+- Excellent testing coverage
+- Small, frequent commits</code></pre>
+
+<h4>Team Best Practices</h4>
+
+<ul>
+  <li>Establish workflow before starting project</li>
+  <li>Clear branch naming conventions</li>
+  <li>Require PR reviews</li>
+  <li>Automated tests on every PR</li>
+  <li>Regular communication</li>
+  <li>Consistent commit messages</li>
+  <li>Protect main branch from direct pushes</li>
+  <li>Regular syncs with remote main</li>
+</ul>
+
+<h4>Workflow Decision Tree</h4>
+
+<ul>
+  <li>Small team / startup? → GitHub Flow</li>
+  <li>Large team / complex releases? → Git Flow</li>
+  <li>Tech giant / rapid deployment? → Trunk-Based</li>
+  <li>Uncertain? → Start with GitHub Flow</li>
+</ul>
+
+<h4>Collaboration Example</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>/* Day 1 - Start feature */
+git checkout -b feature/user-profile
+git add .
+git commit -m "feat(profile): add user profile page"
+
+/* Day 2 - Push for review */
+git push origin feature/user-profile
+/* Create PR on GitHub */
+
+/* Day 3 - Address review feedback */
+git add .
+git commit -m "fix(profile): address review comments"
+git push origin feature/user-profile
+
+/* Day 4 - Merge and deploy */
+/* PR approved and merged to main */
+git checkout main
+git pull origin main
+/* Deploy to production */</code></pre>
+
+<h4>Communication Tips</h4>
+
+<ul>
+  <li>Use descriptive PR titles</li>
+  <li>Include rationale in PR description</li>
+  <li>Request reviews explicitly</li>
+  <li>Respond to feedback promptly</li>
+  <li>Thank reviewers</li>
+  <li>Share knowledge through code reviews</li>
+</ul>
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Workflows</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Workflows</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Git</h4>
+  <ul>
+    <li>Repository basics and commits</li>
+    <li>Branching strategies</li>
+    <li>Merging vs rebasing</li>
+    <li>Resolving conflicts</li>
+    <li>Pull requests and code review</li>
+    <li>Hooks and automation</li>
+    <li>Stash and temporary changes</li>
+    <li>Submodules and subtrees</li>
+    <li>Tags and releases</li>
+    <li>Workflows and CI integration</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>

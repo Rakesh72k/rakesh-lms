@@ -1,0 +1,143 @@
+<h3>JSON</h3>
+<p>JSON (JavaScript Object Notation) is a text format for exchanging data. It's the standard format for APIs and data storage.</p>
+
+<h4>JSON Basics</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Valid JSON (must use double quotes)
+{
+  "name": "John",
+  "age": 30,
+  "email": "john@example.com",
+  "isActive": true,
+  "skills": ["HTML", "CSS", "JavaScript"],
+  "address": {
+    "street": "123 Main St",
+    "city": "New York"
+  }
+}</code></pre>
+
+<h4>JSON Data Types</h4>
+<ul>
+  <li><strong>String:</strong> "text" (must use double quotes)</li>
+  <li><strong>Number:</strong> 42 or 3.14</li>
+  <li><strong>Boolean:</strong> true or false</li>
+  <li><strong>Array:</strong> [1, 2, 3]</li>
+  <li><strong>Object:</strong> { key: "value" }</li>
+  <li><strong>Null:</strong> null</li>
+</ul>
+
+<h4>JSON.stringify()</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Convert JavaScript to JSON string
+let person = {
+  name: 'John',
+  age: 30,
+  skills: ['HTML', 'CSS', 'JS']
+};
+
+let jsonString = JSON.stringify(person);
+console.log(jsonString);
+// {"name":"John","age":30,"skills":["HTML","CSS","JS"]}
+
+// Pretty print (with indentation)
+let prettyJson = JSON.stringify(person, null, 2);
+console.log(prettyJson);</code></pre>
+
+<h4>JSON.parse()</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Convert JSON string to JavaScript object
+let jsonString = '{"name":"John","age":30}';
+let person = JSON.parse(jsonString);
+
+console.log(person.name); // 'John'
+console.log(person.age); // 30</code></pre>
+
+<h4>Using with Fetch</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Receive JSON
+fetch(url)
+  .then(response => response.json()) // Automatically parses JSON
+  .then(data => console.log(data));
+
+// Send JSON
+fetch(url, {
+  method: 'POST',
+  body: JSON.stringify({ name: 'John', age: 30 })
+});</code></pre>
+
+<h4>Handling Errors</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Invalid JSON throws error
+try {
+  let result = JSON.parse('invalid json');
+} catch (error) {
+  console.error('Invalid JSON:', error);
+}
+
+// Provide default value
+let data = JSON.parse(jsonString || '{}');</code></pre>
+
+<h4>Common Patterns</h4>
+
+<p class="beginner-note">Beginner explanation: This example shows the simplest, most important behavior. Run it in the console and change values to experiment. <!-- code-explained-by-copilot --></p>
+<pre><code>// Store in localStorage
+let user = { name: 'John', age: 30 };
+localStorage.setItem('user', JSON.stringify(user));
+
+// Retrieve from localStorage
+let retrievedUser = JSON.parse(localStorage.getItem('user'));</code></pre>
+
+<p>JSON is the universal format for data exchange on the web!</p>
+
+
+<hr>
+<section class="expanded-explanation">
+  <h4>Further explanation — Json</h4>
+  <p>This section expands on the key ideas introduced above and provides concise, practical context so you can apply the concepts more effectively. Focus on the core problem solved by this topic, common pitfalls, and simple strategies to get unstuck quickly.</p>
+  <p>Practical tips:</p>
+  <ul>
+    <li>Start small: try one concrete example in the browser or a REPL to see behavior.</li>
+    <li>Relate the concept to real problems: think about why it matters in an application.</li>
+    <li>Watch for edge cases: consider empty inputs, very large inputs, and invalid data.</li>
+  </ul>
+  <p>Next steps: review the examples above, run them in your console, and modify inputs until you understand how each part responds. When comfortable, try combining two related lessons to build a small feature.</p>
+  <!-- expanded-by-copilot -->
+</section>
+
+<!-- qa-overview-inserted -->
+
+<hr>
+<section class="qa-overview">
+  <h4>High-level overview — Json</h4>
+  <p>This short, beginner-friendly summary highlights the main idea and when to use it. Read this first if you're new to the topic.</p>
+  <p>Key points:</p>
+  <ul>
+    <li>What problem this topic solves and why it matters.</li>
+    <li>Common pitfalls to avoid when applying it.</li>
+    <li>Quick tips to get started and test the concept in small steps.</li>
+  </ul>
+  <p>Try a small example from the page in your browser console; tweak inputs to see how behavior changes.</p>
+  
+<section class="key-concepts">
+  <h4>Key concepts — Javascript</h4>
+  <ul>
+    <li>Variables, types and basic operators</li>
+    <li>Control flow: conditionals and loops</li>
+    <li>Functions and scope</li>
+    <li>Objects and arrays</li>
+    <li>DOM manipulation and events</li>
+    <li>Asynchronous JS: callbacks, promises, async/await</li>
+    <li>Fetch/API calls and JSON</li>
+    <li>Error handling and debugging</li>
+    <li>Modules and bundling basics</li>
+    <li>Performance and memory considerations</li>
+  </ul>
+  <!-- key-concepts-by-copilot -->
+</section>
+<!-- qa-expanded-by-copilot -->
+</section>
